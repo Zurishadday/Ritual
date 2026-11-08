@@ -192,6 +192,20 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **O que fazer.** Divida o documento em suas peças com um script e entregue ao revisor cada peça sozinha, antes do documento inteiro. Peça uma tabela por peça: onde o trabalho acontece, o que ela dá por certo e se a peça diz isso. Pronto significa que cada peça lida sozinha passa, e não que uma regra de nível de documento ficou verde (ver a lição 13). Reler o todo depois de muitas correções é a lição 43, a outra metade disso; ver na tela como o leitor vê é a lição 41, e quem revisa não é quem escreveu (lição 28).
 
+### 86. Ao mostrar o progresso, separe o que se pode usar do que só está escrito
+
+`from: f600fded` · `by: ai`
+
+**A ideia.** “Pronto” significa coisas diferentes para quem constrói e para quem vai usar. Se um relatório de progresso mistura o que está escrito (planos, roteiros, especificações) com o que está construído (o que abre e pode ser usado), a pessoa acredita que vê algo que ainda não existe, e se perde quando não consegue encontrá-lo.
+
+**Exemplo.** Depois de vários dias de trabalho, um relatório dizia “todos os 16 capítulos, aprovados”. O dono pediu para ver o jogo desses capítulos e foi mostrada uma página antiga e uma única fase protótipo. Ele se perdeu (“quanto vocês trabalharam? Quero ver o jogo”): o que foi aprovado eram roteiros no papel, e só aquela fase tinha sido construída.
+
+**Pergunta detectora.** Do que eu chamo de “pronto”, o que pode ser aberto e usado hoje, e o que está só escrito? Eu disse isso com essas palavras antes de me pedirem para ver?
+
+**Sinal de alerta.** “Todos os 16 estão prontos” · “está aprovado” sem dizer em que forma · mostrar uma versão antiga para ilustrar uma nova.
+
+**O que fazer.** Em cada relatório de progresso, uma linha por camada: o que está escrito, o que está construído e o que pode ser usado, com o link para o que pode ser usado. Se uma versão antiga for mostrada para dar uma ideia, diga isso antes de mostrá-la. Descrever um sistema como ele funciona hoje é a lição 37; uma palavra com dois sentidos é a lição 2; o verbo que separa uma intenção de uma medição é a lição 19.
+
 ### AI-1. Se você restringe onde o modelo pode escrever, ele escreve onde você deixar
 
 `from: abeb61b2` · `by: ai`

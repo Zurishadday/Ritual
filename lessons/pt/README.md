@@ -18,6 +18,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **58.** [Uma instrução feita de várias peças é vista antes de ser montada](writing-and-docs.md#58-uma-instrução-feita-de-várias-peças-é-vista-antes-de-ser-montada)
 - **64.** [Ancore um conceito em algo que o leitor já viveu, e não em como ele é calculado](writing-and-docs.md#64-ancore-um-conceito-em-algo-que-o-leitor-já-viveu-e-não-em-como-ele-é-calculado)
 - **81.** [Cada peça é lida sozinha: revise na unidade em que o usuário vive](writing-and-docs.md#81-cada-peça-é-lida-sozinha-revise-na-unidade-em-que-o-usuário-vive)
+- **86.** [Ao mostrar o progresso, separe o que se pode usar do que só está escrito](writing-and-docs.md#86-ao-mostrar-o-progresso-separe-o-que-se-pode-usar-do-que-só-está-escrito)
 - **AI-1.** [Se você restringe onde o modelo pode escrever, ele escreve onde você deixar](writing-and-docs.md#ai-1-se-você-restringe-onde-o-modelo-pode-escrever-ele-escreve-onde-você-deixar)
 - **AI-2.** [Uma regra escrita como lista de verificação é executada como lista de verificação, mesmo depois de a outra pessoa ter respondido](writing-and-docs.md#ai-2-uma-regra-escrita-como-lista-de-verificação-é-executada-como-lista-de-verificação-mesmo-depois-de-a-outra-pessoa-ter-respondido)
 - **AI-4.** [As instruções de um modelo não trazem o próprio changelog](writing-and-docs.md#ai-4-as-instruções-de-um-modelo-não-trazem-o-próprio-changelog)
@@ -73,6 +74,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **66.** [Um script novo herda a configuração que o projeto já usa](scripts-and-files.md#66-um-script-novo-herda-a-configuração-que-o-projeto-já-usa)
 - **67.** [Um valor ajustado em uma amostra não serve para todas as amostras](scripts-and-files.md#67-um-valor-ajustado-em-uma-amostra-não-serve-para-todas-as-amostras)
 - **68.** [Uma etapa que lê além de uma borda vai antes da etapa que a corta](scripts-and-files.md#68-uma-etapa-que-lê-além-de-uma-borda-vai-antes-da-etapa-que-a-corta)
+- **84.** [Antes de uma nova tentativa automática, separe o erro que a espera resolve do que ela não resolve](scripts-and-files.md#84-antes-de-uma-nova-tentativa-automática-separe-o-erro-que-a-espera-resolve-do-que-ela-não-resolve)
 - **VIDEO-3.** [Colar clipes sobre silêncio digital expõe o ruído de fundo de cada um](scripts-and-files.md#video-3-colar-clipes-sobre-silêncio-digital-expõe-o-ruído-de-fundo-de-cada-um)
 - **WEB-1.** [Um armazenamento danificado não pode levar o próximo registro junto](scripts-and-files.md#web-1-um-armazenamento-danificado-não-pode-levar-o-próximo-registro-junto)
 
@@ -92,6 +94,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **73.** [Uma página que precisa convencer é desenhada a partir do que ela mostra](interface-and-design.md#73-uma-página-que-precisa-convencer-é-desenhada-a-partir-do-que-ela-mostra)
 - **77.** [Um gráfico animado não pode mentir no meio do caminho](interface-and-design.md#77-um-gráfico-animado-não-pode-mentir-no-meio-do-caminho)
 - **80.** [A aparência de um personagem não vem do rótulo do seu grupo](interface-and-design.md#80-a-aparência-de-um-personagem-não-vem-do-rótulo-do-seu-grupo)
+- **85.** [O que aparece ao passar o ponteiro tem que sumir quando ele sai](interface-and-design.md#85-o-que-aparece-ao-passar-o-ponteiro-tem-que-sumir-quando-ele-sai)
 - **VIDEO-1.** [Em um vídeo, cada ação cai quando a narração a nomeia](interface-and-design.md#video-1-em-um-vídeo-cada-ação-cai-quando-a-narração-a-nomeia)
 - **VIDEO-2.** [Em um vídeo, o que muda sem aparecer é marcado](interface-and-design.md#video-2-em-um-vídeo-o-que-muda-sem-aparecer-é-marcado)
 - **WEB-2.** [Um formulário público recebe robôs desde o primeiro dia](interface-and-design.md#web-2-um-formulário-público-recebe-robôs-desde-o-primeiro-dia)

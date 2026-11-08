@@ -58,7 +58,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 16. Le filtre de votre contrôle exclut généralement exactement ce qui compte
 
-`from: ef7dcfa7` · `by: ai`
+`from: fdb6779a` · `by: ai`
 
 **L'idée.** Chaque revue automatique filtre ce qui est « pertinent », et ce filtre peut la rendre aveugle précisément là où se trouve le problème.
 
@@ -68,11 +68,13 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Encore un exemple.** Pour savoir si quelqu'un avait modifié un texte, les espaces étaient ignorés. Cela laissait de côté justement le cas de la page qui expliquait comment mettre en forme ce texte avec des espaces et des sauts de ligne. Normaliser, c'est aussi filtrer. Et un test lancé pour une seule page a « réussi » sans rien tester : le filtre était une expression régulière appliquée aux noms de tests, et le titre de la page contenait des parenthèses, qui sont des caractères spéciaux dans une expression régulière ; le filtre ne correspondait à aucun test, et aucun n'a été exécuté.
 
-**Question détectrice.** Que laisse de côté mon filtre ? Notez-le avant de croire le résultat. Et combien en a-t-il sélectionné ? Zéro n'est pas une réussite.
+**Un quatrième exemple.** Une analyse d'accessibilité d'une bannière de consentement était limitée à un identifiant écrit de mémoire, qui appartenait au titre de la bannière. Elle a signalé zéro problème pour ce titre ; les boutons et la case à cocher n'ont jamais été analysés. Le problème n'est apparu que parce que, dans le même script, la recherche des boutons à l'intérieur de ce sélecteur a renvoyé une liste vide. Dans la même session, un filtre sur un journal de serveur cherchait le mot « cron », mais les lignes d'exécution planifiée affichent la planification (`*/5 * * * *`) : le résultat est revenu vide et se lisait presque comme « la tâche n'a pas tourné » (voir la leçon 1).
 
-**Signal d'alarme.** « Il a trouvé 48 différences, j'ai déjà la liste » · « le test passe par toutes » · « l'exécution filtrée a réussi ».
+**Question détectrice.** Que laisse de côté mon filtre ? Notez-le avant de croire le résultat. Et combien en a-t-il sélectionné ? Zéro n'est pas une réussite. Ce qu'il a sélectionné est-il bien ce que je voulais, et ai-je copié le sélecteur depuis la page ou de mémoire ?
 
-**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44).
+**Signal d'alarme.** « Il a trouvé 48 différences, j'ai déjà la liste » · « le test passe par toutes » · « l'exécution filtrée a réussi ». · « 0 problème » dans une analyse dont je n'ai pas compté la sélection.
+
+**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44). Avant de croire une vérification restreinte, affichez combien d'éléments ou de lignes elle a prises et l'un d'eux (sa balise ou son texte), avec le sélecteur ou le mot recopié de la page ou d'une vraie ligne de sortie (voir la leçon 29).
 
 ### 17. Du code qui compile n'est pas du code qui s'exécute
 
@@ -204,7 +206,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### EDU-1. Si la réponse est la même sans la compétence, l'exercice ne la mesure pas
 
-`from: 164808ab` · `by: ai`
+`from: df65d22e` · `by: ai`
 
 **L'idée.** Un exercice ne vérifie une compétence que si quelqu'un qui saute cette compétence obtient un résultat différent. Si le point de départ, un exemple ou un raccourci produit déjà la bonne réponse, l'exercice valide tout le monde. C'est la leçon 13 appliquée aux exercices : un contrôle n'a de valeur qu'une fois que vous l'avez vu rejeter l'erreur.
 
@@ -214,11 +216,13 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Encore un exemple.** Dans un cours avec des interfaces dessinées (un navigateur, une boîte de messagerie, un tableur), les exercices ne vérifiaient que l'état final, et d'autres chemins y menaient. Fermer la leçon et rester sur l'autre onglet validait « changer d'onglet » ; rouvrir un autre onglet validait « rouvrir la leçon » ; supprimer la cellule et tirer la poignée de recopie validait « copier la formule ». Et un compteur comptait deux fois un faux e-mail signalé puis supprimé.
 
-**Question détectrice.** Quel résultat obtient quelqu'un qui saute exactement ce que j'enseigne, ou qui rend l'exercice sans y toucher ? Est-il différent du bon ? Ai-je choisi un cas où les deux calculs tombent juste par hasard (le premier groupe, la première étape, le total) ?
+**Un quatrième exemple.** Dans un mini-jeu où les apprenants construisent des questions en anglais à partir d'une demande formulée dans leur langue, les quatre demandes d'habitude contenaient le mot qui signifie « souvent », et les quatre demandes du moment contenaient le mot qui signifie « maintenant ». La règle « usually → does, now → is » gagnait à chaque tour sans distinguer une habitude d'une action en cours. Un relecteur l'a repéré ; le test au hasard, lui, ne l'a pas vu, car il mesurait l'ordre des tuiles et non cette stratégie.
 
-**Signal d'alarme.** « Avec la bonne réponse, il donne le chiffre, donc ça marche. » · « De toute façon, ils feront le réglage. »
+**Question détectrice.** Quel résultat obtient quelqu'un qui saute exactement ce que j'enseigne, ou qui rend l'exercice sans y toucher ? Est-il différent du bon ? Ai-je choisi un cas où les deux calculs tombent juste par hasard (le premier groupe, la première étape, le total) ? Un seul mot de la consigne le donne-t-il à voir ?
 
-**Que faire.** Résolvez chaque exercice trois fois : sans y toucher, avec l'erreur la plus probable, et correctement. Seule la troisième version doit passer. Puis appliquez la même liste de raccourcis à chaque exercice : le nombre tapé à la main, le code de départ avec la réponse ajoutée à la fin, le symptôme corrigé à la main au lieu de la cause, le mot exigé employé à vide, et une exécution avec la mémoire laissée par une tentative précédente. Gardez toute tolérance inférieure à l'écart entre la réponse et l'erreur la plus probable, et écrivez trois formes correctes qu'un apprenant utiliserait, pour que le contrôle ne rejette pas ce qui est juste. Quand l'exercice se fait dans un autre outil et que seul un nombre tapé revient, demandez un nombre qui n'apparaît qu'après l'étape enseignée (un calcul que le réglage affecte), et non une valeur stockée dans le fichier ; ajoutez « le réglage sauté » aux raccourcis. Dans un exercice de tri, gardez tout identique, sauf la fonctionnalité enseignée. Dans une interface dessinée, vérifiez le chemin, pas seulement l'état final : l'action enseignée doit avoir lieu, donc fermer l'onglet de la leçon ne doit pas compter comme changer d'onglet. Et comptez chaque élément une fois, quoi qu'il lui arrive ensuite.
+**Signal d'alarme.** « Avec la bonne réponse, il donne le chiffre, donc ça marche. » · « De toute façon, ils feront le réglage. » · « L'indice de la consigne rend ça clair. »
+
+**Que faire.** Résolvez chaque exercice trois fois : sans y toucher, avec l'erreur la plus probable, et correctement. Seule la troisième version doit passer. Puis appliquez la même liste de raccourcis à chaque exercice : le nombre tapé à la main, le code de départ avec la réponse ajoutée à la fin, le symptôme corrigé à la main au lieu de la cause, le mot exigé employé à vide, et une exécution avec la mémoire laissée par une tentative précédente. Gardez toute tolérance inférieure à l'écart entre la réponse et l'erreur la plus probable, et écrivez trois formes correctes qu'un apprenant utiliserait, pour que le contrôle ne rejette pas ce qui est juste. Quand l'exercice se fait dans un autre outil et que seul un nombre tapé revient, demandez un nombre qui n'apparaît qu'après l'étape enseignée (un calcul que le réglage affecte), et non une valeur stockée dans le fichier ; ajoutez « le réglage sauté » aux raccourcis. Dans un exercice de tri, gardez tout identique, sauf la fonctionnalité enseignée. Dans une interface dessinée, vérifiez le chemin, pas seulement l'état final : l'action enseignée doit avoir lieu, donc fermer l'onglet de la leçon ne doit pas compter comme changer d'onglet. Et comptez chaque élément une fois, quoi qu'il lui arrive ensuite. Ajoutez « une règle qui ne lit que le mot-indice » aux raccourcis : chaque type de réponse a au moins une consigne sans son indice habituel, avec le sens exprimé autrement, et un test échoue si toutes les consignes d'un type partagent de nouveau un indice (compter un motif sur l'ensemble des consignes, c'est la leçon EDU-4).
 
 ### EDU-4. Si l'on peut deviner la bonne option à sa place, à sa longueur ou à son apparence, le quiz mesure la devinette
 

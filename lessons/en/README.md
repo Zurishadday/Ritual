@@ -16,6 +16,7 @@
 - **58.** [An instruction made of many pieces is seen before it is assembled](writing-and-docs.md#58-an-instruction-made-of-many-pieces-is-seen-before-it-is-assembled)
 - **64.** [Anchor a concept in something the reader has already experienced, not in how it is computed](writing-and-docs.md#64-anchor-a-concept-in-something-the-reader-has-already-experienced-not-in-how-it-is-computed)
 - **81.** [Each piece is read alone: review in the unit the user lives in](writing-and-docs.md#81-each-piece-is-read-alone-review-in-the-unit-the-user-lives-in)
+- **86.** [When showing progress, separate what can be used from what is only written](writing-and-docs.md#86-when-showing-progress-separate-what-can-be-used-from-what-is-only-written)
 - **AI-1.** [If you restrict where the model may write, it writes wherever you let it](writing-and-docs.md#ai-1-if-you-restrict-where-the-model-may-write-it-writes-wherever-you-let-it)
 - **AI-2.** [A rule written as a checklist gets executed as a checklist, even after the other person answered](writing-and-docs.md#ai-2-a-rule-written-as-a-checklist-gets-executed-as-a-checklist-even-after-the-other-person-answered)
 - **AI-4.** [A model's instructions don't carry their own changelog](writing-and-docs.md#ai-4-a-models-instructions-dont-carry-their-own-changelog)
@@ -71,6 +72,7 @@
 - **66.** [A new script inherits the setup the project already uses](scripts-and-files.md#66-a-new-script-inherits-the-setup-the-project-already-uses)
 - **67.** [A value tuned on one sample does not fit every sample](scripts-and-files.md#67-a-value-tuned-on-one-sample-does-not-fit-every-sample)
 - **68.** [A step that reads past an edge goes before the step that cuts it](scripts-and-files.md#68-a-step-that-reads-past-an-edge-goes-before-the-step-that-cuts-it)
+- **84.** [Before an automatic retry, tell the error that waiting fixes from the one it doesn't](scripts-and-files.md#84-before-an-automatic-retry-tell-the-error-that-waiting-fixes-from-the-one-it-doesnt)
 - **VIDEO-3.** [Pasting clips onto digital silence exposes their background noise](scripts-and-files.md#video-3-pasting-clips-onto-digital-silence-exposes-their-background-noise)
 - **WEB-1.** [A damaged store must not take the next record down with it](scripts-and-files.md#web-1-a-damaged-store-must-not-take-the-next-record-down-with-it)
 
@@ -90,6 +92,7 @@
 - **73.** [A page that has to persuade is designed from what it shows](interface-and-design.md#73-a-page-that-has-to-persuade-is-designed-from-what-it-shows)
 - **77.** [An animated chart must not lie halfway through](interface-and-design.md#77-an-animated-chart-must-not-lie-halfway-through)
 - **80.** [A character's look does not come from their group's label](interface-and-design.md#80-a-characters-look-does-not-come-from-their-groups-label)
+- **85.** [What appears on hover has to go away when the pointer leaves](interface-and-design.md#85-what-appears-on-hover-has-to-go-away-when-the-pointer-leaves)
 - **VIDEO-1.** [In a video, each action lands when the narration names it](interface-and-design.md#video-1-in-a-video-each-action-lands-when-the-narration-names-it)
 - **VIDEO-2.** [In a video, what changes without showing gets marked](interface-and-design.md#video-2-in-a-video-what-changes-without-showing-gets-marked)
 - **WEB-2.** [A public form gets bots from day one](interface-and-design.md#web-2-a-public-form-gets-bots-from-day-one)

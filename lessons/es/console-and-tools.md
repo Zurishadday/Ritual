@@ -24,7 +24,7 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 
 ### 29. Verifica el comando antes de pasárselo a otro
 
-`from: 730b276c` · `by: ai`
+`from: c5211260` · `by: ai`
 
 **La idea.** Quien ejecuta un comando ajeno lo hace a ciegas. Cada comando roto le gasta la confianza que le tendrá al siguiente.
 
@@ -32,11 +32,13 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 
 **Otro ejemplo.** Para ver un cambio, a una persona le pasaron `cd folder && npx next dev -p 3001`. Su terminal era Windows PowerShell 5.1, que rechaza `&&`. Arreglado y arrancado desde su propia terminal, el servidor respondía «not found»: las páginas a revisar solo se muestran con una variable de entorno que el comando no había puesto.
 
-**Pregunta detectora.** Cada nombre dentro de este comando, ¿lo leí hoy del sistema o lo escribí de memoria? ¿En qué shell y en qué carpeta lo van a correr, y lo corrí así?
+**Un ejemplo más.** Para publicar en producción, a una persona le dieron dos comandos que habían funcionado en la sesión del asistente. En su ventana fallaron los dos: un certificado que exigía el antivirus de la máquina estaba puesto, con dos variables de entorno, solo en la sesión del asistente.
 
-**Señal de alarma.** «Es el mismo comando de siempre» · `&&`, `export` o `$VAR` en un comando para Windows PowerShell.
+**Pregunta detectora.** Cada nombre dentro de este comando, ¿lo leí hoy del sistema o lo escribí de memoria? ¿En qué shell y en qué carpeta lo van a correr, y lo corrí así? ¿Depende de algo que solo mi sesión tiene puesto (una variable, un certificado, una bandera)?
 
-**Qué hacer.** Córrelo tú antes de pasarlo, y copia cada nombre (script, ruta, rama) del sistema, no de la memoria. Escríbelo en su shell (en PowerShell 5.1: `;` y `$env:NAME = 'value'`), y antes de pasar un enlace, pide esa dirección exacta y mira que responda lo esperado. Si lo arrancas para otra persona, arráncalo en su propia terminal, no como hijo de tu llamada a la herramienta (lección 69).
+**Señal de alarma.** «Es el mismo comando de siempre» · `&&`, `export` o `$VAR` en un comando para Windows PowerShell. · «Conmigo sí funcionó».
+
+**Qué hacer.** Córrelo tú antes de pasarlo, y copia cada nombre (script, ruta, rama) del sistema, no de la memoria. Escríbelo en su shell (en PowerShell 5.1: `;` y `$env:NAME = 'value'`), y antes de pasar un enlace, pide esa dirección exacta y mira que responda lo esperado. Si lo arrancas para otra persona, arráncalo en su propia terminal, no como hijo de tu llamada a la herramienta (lección 69). Escribe en el mismo bloque todo lo que tu sesión tenía puesto para él, y ejecútalo una vez en una ventana nueva que no tenga ninguna de tus variables.
 
 ### 44. Lo que recortas de la salida puede ser el veredicto
 

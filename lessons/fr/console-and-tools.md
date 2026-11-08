@@ -24,7 +24,7 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 ### 29. Vérifier la commande avant de la transmettre à quelqu'un d'autre
 
-`from: 730b276c` · `by: ai`
+`from: c5211260` · `by: ai`
 
 **L'idée.** Celui qui exécute la commande de quelqu'un d'autre le fait à l'aveugle. Chaque commande cassée entame la confiance qu'il aurait accordée à la suivante.
 
@@ -32,11 +32,13 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 **Autre exemple.** Pour voir une modification, une personne a reçu `cd folder && npx next dev -p 3001`. Son terminal était Windows PowerShell 5.1, qui refuse `&&`. Corrigée et lancée depuis son propre terminal, le serveur a répondu « not found » : les pages à examiner ne s'affichent qu'avec une variable d'environnement que la commande ne définissait pas.
 
-**Question détectrice.** Pour chaque nom de cette commande, l'ai-je lu aujourd'hui dans le système, ou l'ai-je tapé de mémoire ? Dans quel shell et dans quel dossier vont-ils l'exécuter, et l'ai-je exécutée ainsi ?
+**Encore un exemple.** Pour publier en production, une personne a reçu deux commandes qui avaient marché dans la session de l'assistant. Dans sa fenêtre, les deux ont échoué : un certificat exigé par l'antivirus de la machine n'était défini, par deux variables d'environnement, que dans la session de l'assistant.
 
-**Signal d'alarme.** « C'est la même commande que d'habitude. » · `&&`, `export` ou `$VAR` dans une commande destinée à Windows PowerShell 5.1.
+**Question détectrice.** Pour chaque nom de cette commande, l'ai-je lu aujourd'hui dans le système, ou l'ai-je tapé de mémoire ? Dans quel shell et dans quel dossier vont-ils l'exécuter, et l'ai-je exécutée ainsi ? Cela dépend-il de quelque chose que seule ma session a défini (une variable, un certificat, un indicateur) ?
 
-**Que faire.** Exécutez-la vous-même avant de la transmettre, et recopiez chaque nom (script, chemin, branche) depuis le système, pas depuis la mémoire. Écrivez-la dans leur shell (dans PowerShell 5.1 : `;` et `$env:NAME = 'value'`), et avant de transmettre un lien, demandez cette adresse exacte et vérifiez la réponse attendue. Si vous la lancez pour eux, lancez-la dans leur propre terminal, pas comme enfant de votre appel d'outil (voir la leçon 69).
+**Signal d'alarme.** « C'est la même commande que d'habitude. » · `&&`, `export` ou `$VAR` dans une commande destinée à Windows PowerShell 5.1. · « Ça a marché chez moi. »
+
+**Que faire.** Exécutez-la vous-même avant de la transmettre, et recopiez chaque nom (script, chemin, branche) depuis le système, pas depuis la mémoire. Écrivez-la dans leur shell (dans PowerShell 5.1 : `;` et `$env:NAME = 'value'`), et avant de transmettre un lien, demandez cette adresse exacte et vérifiez la réponse attendue. Si vous la lancez pour eux, lancez-la dans leur propre terminal, pas comme enfant de votre appel d'outil (voir la leçon 69). Écrivez dans le même bloc tout ce que votre session avait défini pour elle, et lancez-la une fois dans une fenêtre neuve qui n'a aucune de vos variables.
 
 ### 44. Ce que vous retirez de la sortie peut être le verdict
 

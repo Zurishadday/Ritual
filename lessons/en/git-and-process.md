@@ -22,7 +22,7 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 ### 9. One state lives in several records: move them together
 
-`origin: field · ~opus · 2026-08` · `groups: interface-and-design` · `seen: claude-opus-5-5 2026-10`
+`origin: field · ~opus · 2026-08` · `groups: interface-and-design, console-and-tools` · `seen: claude-opus-5-5 2026-10`
 
 **The idea.** Closing a pending item usually involves three places: the pending-items list, the test that watches it, and the document that describes it. If you move one, the others contradict it.
 
@@ -32,11 +32,13 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 **One more example.** A question box asked whether to publish a text, and showed the saved draft as its preview. The script that published built its own body from that draft: a prefix on the title, fields the draft didn't have. The person would have said yes to a text that was not the one that went out; a reviewer caught it before the first use, and the preview now comes from the same function that publishes.
 
-**Detector question.** What other places assert this state? Name them before saving. And what I send or save: does it come from the copy the person sees, or from one kept on the side?
+**A fourth example.** To store three API keys, a person was given only the command for the staging environment. The keys landed only there, and they had to go back to the provider's page to copy them again for production.
 
-**Warning sign.** "I'll update the other side later." · "The variable already has the text, I'll send that."
+**Detector question.** What other places assert this state? Name them before saving. And what I send or save: does it come from the copy the person sees, or from one kept on the side? A value the person hands me: how many places does it go to?
 
-**What to do.** The unit of work is the complete set, in the same change. What gets sent or saved comes from what the person sees, and every send or reset clears every copy at once, in one line of code.
+**Warning sign.** "I'll update the other side later." · "The variable already has the text, I'll send that." · "Staging first, production later."
+
+**What to do.** The unit of work is the complete set, in the same change. What gets sent or saved comes from what the person sees, and every send or reset clears every copy at once, in one line of code. A value that goes to several environments gets every environment's command together, while the person has the value in view.
 
 ### 30. Explain before acting, and wait for the yes
 

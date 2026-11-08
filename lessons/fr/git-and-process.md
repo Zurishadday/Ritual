@@ -22,7 +22,7 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 ### 9. Un état vit dans plusieurs fiches : déplacez-les ensemble
 
-`from: dbaa12af` · `by: ai`
+`from: 24d370c2` · `by: ai`
 
 **L'idée.** Clôturer un élément en attente implique généralement trois endroits : la liste des éléments en attente, le test qui le surveille et le document qui le décrit. Si vous en déplacez un seul, les autres le contredisent.
 
@@ -32,11 +32,13 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 **Encore un exemple.** Une boîte de question demandait s'il fallait publier un texte et affichait le brouillon enregistré comme aperçu. Le script qui publiait construisait son propre corps à partir de ce brouillon : un préfixe sur le titre, des champs que le brouillon n'avait pas. La personne aurait dit oui à un texte qui n'était pas celui qui a été publié ; un relecteur l'a repéré avant la première utilisation, et l'aperçu vient maintenant de la même fonction que celle qui publie.
 
-**Question détectrice.** Quels autres endroits affirment cet état ? Nommez-les avant d'enregistrer. Et ce que j'envoie ou enregistre : vient-il de la copie que voit la personne, ou de celle gardée à part ?
+**Un quatrième exemple.** Pour enregistrer trois clés d'API, une personne n'a reçu que la commande de l'environnement de préproduction. Les clés ne sont arrivées que là, et il a fallu retourner à la page du fournisseur pour les recopier pour la production.
 
-**Signal d'alarme.** « Je mettrai à jour l'autre côté plus tard. » · « La variable a déjà le texte, j'envoie celle-là. »
+**Question détectrice.** Quels autres endroits affirment cet état ? Nommez-les avant d'enregistrer. Et ce que j'envoie ou enregistre : vient-il de la copie que voit la personne, ou de celle gardée à part ? Une valeur que la personne me confie : combien d'endroits la reçoivent ?
 
-**Que faire.** L'unité de travail est l'ensemble complet, dans la même modification. Ce qui est envoyé ou enregistré vient de ce que voit la personne, et chaque envoi ou remise à zéro vide toutes les copies d'un seul coup, en une ligne de code.
+**Signal d'alarme.** « Je mettrai à jour l'autre côté plus tard. » · « La variable a déjà le texte, j'envoie celle-là. » · « D'abord la préproduction, la production plus tard. »
+
+**Que faire.** L'unité de travail est l'ensemble complet, dans la même modification. Ce qui est envoyé ou enregistré vient de ce que voit la personne, et chaque envoi ou remise à zéro vide toutes les copies d'un seul coup, en une ligne de code. Une valeur qui va à plusieurs environnements reçoit toutes les commandes des environnements ensemble, pendant que la personne a la valeur sous les yeux.
 
 ### 30. Expliquer avant d'agir, et attendre le oui
 

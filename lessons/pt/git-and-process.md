@@ -22,7 +22,7 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 ### 9. Um estado vive em vários registros: mova-os juntos
 
-`from: dbaa12af` · `by: ai`
+`from: 24d370c2` · `by: ai`
 
 **A ideia.** Fechar uma pendência costuma envolver três lugares: a lista de pendências, o teste que a vigia e o documento que a descreve. Se você mexe em um, os outros contradizem.
 
@@ -32,11 +32,13 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 **Mais um exemplo.** Uma caixa de pergunta perguntava se devia publicar um texto e mostrava o rascunho salvo como prévia. O script que publicava montava o próprio corpo a partir desse rascunho: um prefixo no título, campos que o rascunho não tinha. A pessoa teria dito sim a um texto que não era o que foi publicado; um revisor pegou isso antes do primeiro uso, e agora a prévia vem da mesma função que publica.
 
-**Pergunta detectora.** Que outros lugares afirmam este estado? Nomeie-os antes de salvar. E o que eu envio ou salvo: vem da cópia que a pessoa vê, ou de uma guardada à parte?
+**Um quarto exemplo.** Para guardar três chaves de API, a pessoa recebeu só o comando do ambiente de staging. As chaves foram parar só lá, e ela precisou voltar à página do provedor para copiá-las de novo para a produção.
 
-**Sinal de alerta.** “Atualizo o outro lado depois.” · “A variável já tem o texto, vou enviar essa.”
+**Pergunta detectora.** Que outros lugares afirmam este estado? Nomeie-os antes de salvar. E o que eu envio ou salvo: vem da cópia que a pessoa vê, ou de uma guardada à parte? Um valor que a pessoa me entrega: para quantos lugares ele vai?
 
-**O que fazer.** A unidade de trabalho é o conjunto completo, na mesma mudança. O que é enviado ou salvo vem do que a pessoa vê, e todo envio ou reset limpa todas as cópias de uma vez, numa só linha de código.
+**Sinal de alerta.** “Atualizo o outro lado depois.” · “A variável já tem o texto, vou enviar essa.” · “Primeiro o staging, depois a produção.”
+
+**O que fazer.** A unidade de trabalho é o conjunto completo, na mesma mudança. O que é enviado ou salvo vem do que a pessoa vê, e todo envio ou reset limpa todas as cópias de uma vez, numa só linha de código. Um valor que vai para vários ambientes recebe os comandos de todos os ambientes juntos, enquanto a pessoa tem o valor à vista.
 
 ### 30. Explique antes de agir, e espere o sim
 

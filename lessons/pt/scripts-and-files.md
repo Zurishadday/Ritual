@@ -224,6 +224,20 @@ O que vale quando um programa escreve, gera, transforma ou move arquivos e dados
 
 **O que fazer.** Antes de acrescentar uma etapa a uma cadeia de processamento, anote o que ela precisa como entrada e o que deixa como saída, e coloque-a onde a entrada ainda existe. Depois confira se ela mudou a saída (ver a lição 50) antes de pedir que alguém olhe ou ouça.
 
+### 84. Antes de uma nova tentativa automática, separe o erro que a espera resolve do que ela não resolve
+
+`from: 4f35350b` · `by: ai`
+
+**A ideia.** Um processo que tenta de novo sozinho a cada poucos minutos gasta as tentativas do provedor com um erro que a espera nunca vai resolver. Se o provedor limita as tentativas por item, esse item fica bloqueado por horas, e o motivo se perde se o log não guardar a mensagem do provedor.
+
+**Exemplo.** Uma tarefa agendada tentava a cada 10 minutos cadastrar uma pessoa em um serviço de reuniões. O serviço recusava porque faltava um campo obrigatório; o log guardava só o código de status, sem a mensagem, e a tarefa tratava aquilo como transitório. Em meia hora, gastou as 3 tentativas diárias que o serviço permite por endereço de e-mail, e o motivo (o campo faltando) só apareceu no dia seguinte, com outro endereço de teste.
+
+**Pergunta detectora.** Este erro some se eu esperar (rede, provedor fora do ar, limite por minuto), ou se repete igual em toda tentativa (dado faltando, uma permissão)? O provedor limita as tentativas por item ou por dia? Meu log guarda a mensagem do provedor, sem dados pessoais?
+
+**Sinal de alerta.** “Ele tenta de novo sozinho, vai passar.” · Uma linha de log que diz “respondeu 400” sem dizer por quê.
+
+**O que fazer.** Separe os erros em temporários (são repetidos) e permanentes (são marcados e param), leia na documentação do provedor os limites por item, e registre a mensagem de cada recusa com e-mails e nomes removidos. Repita à mão a primeira recusa antes de deixar a nova tentativa automática ligada. Uma verificação que rejeita a própria saída e tenta de novo é a lição 13; uma linha de log com status e sem motivo é a lição 1.
+
 ### VIDEO-3. Colar clipes sobre silêncio digital expõe o ruído de fundo de cada um
 
 `from: 1bd2ffe3` · `by: ai`

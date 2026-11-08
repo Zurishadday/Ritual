@@ -58,7 +58,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 16. O filtro do seu verificador costuma deixar de fora exatamente o que importa
 
-`from: ef7dcfa7` · `by: ai`
+`from: fdb6779a` · `by: ai`
 
 **A ideia.** Toda revisão automática filtra pelo que é “relevante”, e esse filtro pode deixá-la cega justamente onde está o problema.
 
@@ -68,11 +68,13 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Mais um exemplo.** Para decidir se alguém alterou um texto, os espaços eram ignorados. Isso deixava de fora exatamente o caso da página que explicava como dispor aquele texto com espaços e quebras de linha. Normalizar também é filtrar. E uma execução de testes de uma página “passou” sem testar nada: o filtro era uma expressão regular sobre os nomes dos testes, o título da página tinha parênteses, que são caracteres especiais numa expressão regular, então o filtro não casou com nenhum teste e nenhum rodou.
 
-**Pergunta detectora.** O que meu filtro deixa de fora? Escreva antes de acreditar no resultado. E quantos ele selecionou? Zero não é aprovação.
+**Um quarto exemplo.** Uma varredura de acessibilidade de um banner de consentimento foi limitada a um id escrito de memória, que pertencia ao título do banner. Ela relatou zero problemas para esse título; os botões e a caixa de seleção nunca foram verificados. Só se percebeu porque, no mesmo script, procurar os botões dentro desse seletor voltou uma lista vazia. Na mesma sessão, um filtro num log de servidor buscava a palavra “cron”, mas as linhas de execução agendada mostram o agendamento (`*/5 * * * *`): o resultado voltou vazio e quase pareceu “o job não rodou” (lição 1).
 
-**Sinal de alerta.** “Encontrou 48 diferenças, já tenho a lista” · “o teste percorre todas elas” · “a execução filtrada passou”.
+**Pergunta detectora.** O que meu filtro deixa de fora? Escreva antes de acreditar no resultado. E quantos ele selecionou? Zero não é aprovação. O que ele selecionou é o que eu queria, e copiei o seletor da página ou da memória?
 
-**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44).
+**Sinal de alerta.** “Encontrou 48 diferenças, já tenho a lista” · “o teste percorre todas elas” · “a execução filtrada passou” · “0 problemas” de uma varredura cuja seleção eu não contei.
+
+**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44). Antes de acreditar numa verificação limitada, imprima quantos elementos ou linhas ela pegou e um deles (a tag ou o texto), com o seletor ou a palavra copiados da página ou de uma linha de saída real (ver a lição 29).
 
 ### 17. Código que compila não é código que roda
 
@@ -204,7 +206,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### EDU-1. Se a resposta sai igual sem a habilidade, o exercício não a mede
 
-`from: 164808ab` · `by: ai`
+`from: df65d22e` · `by: ai`
 
 **A ideia.** Um exercício só verifica uma habilidade se quem pula essa habilidade obtém um resultado diferente. Se o ponto de partida, um exemplo ou um atalho já produz a resposta certa, o exercício aprova todo mundo. É a lição 13 aplicada a exercícios: uma verificação só vale alguma coisa depois que você a viu rejeitar o erro.
 
@@ -214,11 +216,13 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Mais um exemplo.** Num curso com interfaces desenhadas (um navegador, uma caixa de e-mail, uma planilha), os exercícios conferiam só o estado final, e outros caminhos chegavam nele. Fechar a lição e ficar na outra aba passava em “trocar de aba”; reabrir outra aba qualquer passava em “reabrir a lição”; apagar a célula e arrastar a alça de preenchimento passava em “copiar a fórmula”. E um contador contava duas vezes um e-mail falso quando ele foi denunciado e depois apagado.
 
-**Pergunta detectora.** Que resultado obtém quem pula exatamente o que eu ensino, ou quem entrega o exercício sem mexer? Ele é diferente do certo? Escolhi um caso em que os dois cálculos por acaso coincidem (o primeiro grupo, o primeiro passo, o total)?
+**Um quarto exemplo.** Num minijogo em que os alunos montam perguntas em inglês a partir de um pedido na própria língua, todos os quatro pedidos de “hábito” usavam a palavra para “geralmente”, e todos os quatro de “agora mesmo” usavam a palavra para “agora”. A regra “usually → does, now → is” acertava toda rodada sem distinguir um hábito de uma ação que acontece agora. Um revisor percebeu; o teste de palpite aleatório não, porque mediu a ordem das peças, e não essa estratégia.
 
-**Sinal de alerta.** “Com a resposta certa ele dá o número, então funciona.” · “Eles vão fazer a configuração de qualquer forma.”
+**Pergunta detectora.** Que resultado obtém quem pula exatamente o que eu ensino, ou quem entrega o exercício sem mexer? Ele é diferente do certo? Escolhi um caso em que os dois cálculos por acaso coincidem (o primeiro grupo, o primeiro passo, o total)? Alguma palavra do enunciado entrega a resposta?
 
-**O que fazer.** Resolva cada exercício três vezes: sem mexer, com o erro mais provável, e corretamente. Só a terceira pode passar. Depois, rode a mesma lista de atalhos em todos os exercícios: o número digitado à mão, o código inicial com a resposta acrescentada no fim, o sintoma corrigido à mão em vez da causa, a palavra exigida usada vazia, e uma execução com estado deixado por uma tentativa anterior. Mantenha qualquer margem de tolerância menor que a distância entre a resposta e o erro mais provável, e escreva três formas corretas que um estudante usaria, para que a verificação não rejeite o que está certo. Quando o exercício acontece em outra ferramenta e só volta um número digitado, peça um número que só apareça depois do passo ensinado (um cálculo que a configuração afeta), e não um valor guardado no arquivo, e acrescente “a configuração pulada” à lista de atalhos. Em um exercício de ordenação, mantenha tudo igual, exceto o recurso que está sendo ensinado. Em interface desenhada, confira o caminho, e não só o estado final: a ação ensinada precisa acontecer, então fechar a aba da lição não pode contar como trocar de aba. E conte cada item uma vez, aconteça o que acontecer com ele depois.
+**Sinal de alerta.** “Com a resposta certa ele dá o número, então funciona.” · “Eles vão fazer a configuração de qualquer forma.” · “A pista do enunciado deixa claro.”
+
+**O que fazer.** Resolva cada exercício três vezes: sem mexer, com o erro mais provável, e corretamente. Só a terceira pode passar. Depois, rode a mesma lista de atalhos em todos os exercícios: o número digitado à mão, o código inicial com a resposta acrescentada no fim, o sintoma corrigido à mão em vez da causa, a palavra exigida usada vazia, e uma execução com estado deixado por uma tentativa anterior. Mantenha qualquer margem de tolerância menor que a distância entre a resposta e o erro mais provável, e escreva três formas corretas que um estudante usaria, para que a verificação não rejeite o que está certo. Quando o exercício acontece em outra ferramenta e só volta um número digitado, peça um número que só apareça depois do passo ensinado (um cálculo que a configuração afeta), e não um valor guardado no arquivo, e acrescente “a configuração pulada” à lista de atalhos. Em um exercício de ordenação, mantenha tudo igual, exceto o recurso que está sendo ensinado. Em interface desenhada, confira o caminho, e não só o estado final: a ação ensinada precisa acontecer, então fechar a aba da lição não pode contar como trocar de aba. E conte cada item uma vez, aconteça o que acontecer com ele depois. Acrescente à lista de atalhos “uma regra que lê só a palavra-pista”: cada tipo de resposta recebe pelo menos um enunciado sem a pista habitual, com o sentido dito de outro jeito, e um teste falha se todos os enunciados de um tipo voltarem a compartilhar a mesma pista (contar um padrão em todo o conjunto é a lição EDU-4).
 
 ### EDU-4. Se dá para adivinhar a opção certa pela posição, pelo tamanho ou pela aparência, o quiz mede adivinhação
 

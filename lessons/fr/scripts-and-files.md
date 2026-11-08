@@ -224,6 +224,20 @@ Ce qui s'applique quand un programme écrit, génère, transforme ou déplace de
 
 **Que faire.** Avant d'ajouter une étape à une chaîne de traitement, notez ce qu'elle a besoin en entrée et ce qu'elle laisse en sortie, et placez-la là où son entrée existe encore. Puis vérifiez qu'elle a changé la sortie (voir la leçon 50) avant de demander à quelqu'un de regarder ou d'écouter.
 
+### 84. Avant une relance automatique, distinguez l'erreur que l'attente répare de celle qu'elle ne répare pas
+
+`from: 4f35350b` · `by: ai`
+
+**L'idée.** Un processus qui relance tout seul toutes les quelques minutes dépense les tentatives du fournisseur sur une erreur que l'attente ne réparera jamais. Si le fournisseur limite les tentatives par élément, cet élément reste bloqué pendant des heures, et la raison se perd si le journal ne garde pas le message du fournisseur.
+
+**Exemple.** Une tâche planifiée relançait toutes les 10 minutes l'inscription d'une personne à un service de réunion. Le service rejetait la demande parce qu'un champ obligatoire manquait ; le journal ne gardait que le code d'état, pas le message, et la tâche traitait l'erreur comme passagère. En une demi-heure, elle a utilisé les 3 tentatives quotidiennes que le service autorise par adresse e-mail, et la raison (le champ manquant) n'est apparue que le lendemain, avec une autre adresse de test.
+
+**Question détectrice.** Cette erreur disparaît-elle si j'attends (réseau, fournisseur en panne, limite par minute), ou se répète-t-elle à l'identique à chaque tentative (donnée manquante, autorisation absente) ? Le fournisseur limite-t-il les tentatives par élément ou par jour ? Mon journal garde-t-il le message du fournisseur, sans donnée personnelle ?
+
+**Signal d'alarme.** « Ça relance tout seul, ça va passer. » · Une ligne de journal qui dit « réponse 400 » sans dire pourquoi.
+
+**Que faire.** Séparez les erreurs en passagères (on relance) et permanentes (on les marque et on s'arrête), lisez dans la documentation du fournisseur ses limites par élément, et journalisez le message de chaque rejet après avoir retiré les e-mails et les noms. Essayez le premier rejet à la main avant de laisser la relance automatique en place. Un contrôle qui rejette sa propre sortie et relance est la leçon 13 ; une ligne de journal qui donne un statut sans raison est la leçon 1.
+
 ### VIDEO-3. Coller des extraits sur du silence numérique révèle leur bruit de fond
 
 `from: 1bd2ffe3` · `by: ai`

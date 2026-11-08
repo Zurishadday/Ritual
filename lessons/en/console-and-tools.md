@@ -32,15 +32,17 @@ What applies when you run commands, servers, tests, or captures, and when the to
 
 **Another example.** To see a change, a person was given `cd folder && npx next dev -p 3001`. Their terminal was Windows PowerShell 5.1, which rejects `&&`. Fixed and started from their own terminal, the server answered "not found": the pages under review only show with an environment variable the command didn't set.
 
-**Detector question.** For each name in this command, did I read it from the system today, or did I type it from memory? In which shell and folder will they run it, and did I run it that way?
+**One more example.** To publish to production, a person was given two commands that had worked in the assistant's session. In their window both failed: a certificate the machine's antivirus required was set, through two environment variables, only in the assistant's session.
 
-**Warning sign.** "It's the same command as always." · `&&`, `export` or `$VAR` in a command for Windows PowerShell.
+**Detector question.** For each name in this command, did I read it from the system today, or did I type it from memory? In which shell and folder will they run it, and did I run it that way? Does it depend on something only my session has set (a variable, a certificate, a flag)?
 
-**What to do.** Run it yourself before passing it on, and copy each name (script, path, branch) from the system, not from memory. Write it in their shell (in PowerShell 5.1: `;` and `$env:NAME = 'value'`), and before handing over a link, request that exact address and see the answer you expect. If you start it for them, start it in their own terminal, not as a child of your tool call (lesson 69).
+**Warning sign.** "It's the same command as always." · `&&`, `export` or `$VAR` in a command for Windows PowerShell. · "It ran for me."
+
+**What to do.** Run it yourself before passing it on, and copy each name (script, path, branch) from the system, not from memory. Write it in their shell (in PowerShell 5.1: `;` and `$env:NAME = 'value'`), and before handing over a link, request that exact address and see the answer you expect. If you start it for them, start it in their own terminal, not as a child of your tool call (lesson 69). Write in the same block everything your session had set for it, and run it once in a fresh window that has none of your variables.
 
 ### 44. What you cut from the output can be the verdict
 
-`origin: field · ~sonnet · 2026-09` · `groups: tests-and-checks` · `seen: claude-fable-5-1 2026-10`
+`origin: field · ~sonnet · 2026-09` · `groups: tests-and-checks` · `seen: claude-fable-5-1 2026-10, claude-opus-5-5 2026-11`
 
 **The idea.** Looking only at the last lines of a result, or piping it through another command, can throw away exactly the part that said "failed." A trimmed output from a failing test looks just like one from a test that passed.
 

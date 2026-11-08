@@ -133,19 +133,21 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 ### 49. Une règle générale ne doit pas écraser en silence les règles spécifiques
 
-`from: 681630b6` · `by: ai`
+`from: 36aff09b` · `by: ai`
 
-**L'idée.** Une règle qui s'applique à tout (un style global, une valeur par défaut) peut écraser ce que chaque élément a décidé pour lui-même, sans qu'aucun avertissement ne vous prévienne.
+**L'idée.** Une règle qui s'applique à tout (un style global, une valeur par défaut) peut écraser ce que chaque élément a décidé pour lui-même, sans qu'aucun avertissement ne vous prévienne. Elle échoue aussi dans l'autre sens : un style posé sur une boîte n'atteint pas les éléments qu'elle contient et qui gardent les leurs, et les boutons, les champs et les listes déroulantes prennent leur police du navigateur.
 
 **Exemple.** Le style de focus clavier, écrit pour tout le site, venait avec son propre rayon de bordure. Comme il était placé au-dessus des styles propres à chaque composant, un bouton en forme de pilule changeait de forme au focus clavier. Personne ne l'a remarqué, parce qu'à la souris le focus n'apparaît pas.
 
 **Autre exemple.** Un site d'apprentissage portait `noindex` dans sa mise en page racine, choisi quand il ne tournait qu'en local. Quand sa page d'inscription et sa page d'accueil ont été mises en ligne, les deux en ont hérité et n'ont pu apparaître dans les résultats de recherche tant que personne n'a demandé de travailler le référencement.
 
-**Question détectrice.** Cette règle générale touche-t-elle à quelque chose que chaque élément décide déjà pour lui-même ? En cas de conflit, laquelle l'emporte ? Ou un nouvel élément hérite-t-il d'une valeur par défaut choisie pour un rôle qui n'est pas le sien ?
+**Encore un exemple.** Un jeu de navigateur utilisait une police en pixels presque sans espace entre les mots, si bien que sa boîte de dialogue a reçu un `word-spacing` plus large. Les répliques des personnages se lisaient bien ; les options de réponse, qui étaient des boutons, sont sorties comme « Whereareyoufrom? ». Le propriétaire l'a repéré en jouant.
 
-**Signal d'alarme.** « Je l'ai rendu global pour ne pas avoir à le répéter. » · « La page est en production, donc elle est visible. »
+**Question détectrice.** Cette règle générale touche-t-elle à quelque chose que chaque élément décide déjà pour lui-même ? En cas de conflit, laquelle l'emporte ? Ou un nouvel élément hérite-t-il d'une valeur par défaut choisie pour un rôle qui n'est pas le sien ? Un style que je pose sur une boîte atteint-il chaque type d'enfant, contrôles compris ?
 
-**Que faire.** Laissez la règle générale ne toucher que ce qui lui appartient (le contour de focus, pas la forme). Si elle doit l'emporter volontairement, écrivez-le à côté. Et testez-la sur l'élément le plus différent, pas seulement sur le plus courant. Une nouvelle page publique déclare sa propre valeur (`index, follow`) et se vérifie dans le HTML et les en-têtes que renvoie le site en ligne (voir les leçons 7 et 18).
+**Signal d'alarme.** « Je l'ai rendu global pour ne pas avoir à le répéter. » · « La page est en production, donc elle est visible. » · « Je l'ai posé sur la boîte, tout en hérite. »
+
+**Que faire.** Laissez la règle générale ne toucher que ce qui lui appartient (le contour de focus, pas la forme). Si elle doit l'emporter volontairement, écrivez-le à côté. Et testez-la sur l'élément le plus différent, pas seulement sur le plus courant. Une nouvelle page publique déclare sa propre valeur (`index, follow`) et se vérifie dans le HTML et les en-têtes que renvoie le site en ligne (voir les leçons 7 et 18). Un style de texte destiné aux contrôles à l'intérieur d'une boîte se pose sur eux, ou se transmet avec `font: inherit` et `word-spacing: inherit` ; vérifiez-le sur une capture d'écran de chaque type d'enfant (le texte, chaque option, chaque champ).
 
 ### 57. Une touche n'arrive pas de la même façon sur chaque système
 
@@ -216,6 +218,20 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 **Signal d'alarme.** « C'est comme ça que quelqu'un de là-bas est. » · « Comme ça, on voit bien de quel pays il vient. »
 
 **Que faire.** Rédigez la fiche de chaque personnage (personnalité, âge, ce qu'il fait) avant son look, et décidez le look à partir de la fiche, pas du pays. Relisez tout le casting ensemble : il doit y avoir de la variété, et aucun groupe ne doit avoir un seul look. Faites-le relire par quelqu'un d'autre que l'auteur, avec cette question dans sa grille de relecture.
+
+### 85. Ce qui apparaît au survol doit disparaître quand le pointeur s'en va
+
+`from: 1b955f77` · `by: ai`
+
+**L'idée.** Un avis qui apparaît quand le pointeur entre (une traduction, une bulle d'aide, un menu) et qui n'a pas de sortie reste à l'écran et recouvre le reste. Pour la personne, passer la souris dessus est la demande ; s'en éloigner veut dire « c'est fait ».
+
+**Exemple.** Dans un jeu avec des dialogues en anglais, survoler un mot affichait sa traduction au-dessus de la boîte de dialogue. Quand le pointeur s'éloignait, la traduction restait ; le propriétaire a demandé qu'elle disparaisse toute seule. Le code avait l'entrée (`pointerenter`) et pas la sortie (`pointerleave`).
+
+**Question détectrice.** Ce que j'affiche quand le pointeur entre : qu'est-ce qui le cache quand il sort ? Et sur un téléphone, où il n'y a pas de pointeur, qu'est-ce qui l'affiche et qu'est-ce qui le cache ?
+
+**Signal d'alarme.** Un `onMouseEnter` ou `onPointerEnter` sans sa paire de sortie · « ça disparaît quand ils passent à autre chose ».
+
+**Que faire.** Écrivez chaque état avec son entrée et sa sortie ensemble. Distinguez ce qui est demandé volontairement (un bouton, une touche : cela reste jusqu'à ce qu'on le redemande) de ce qui apparaît au passage (cela part quand on s'éloigne). Sur écran tactile, un deuxième appui le retire. Testez : entrez, sortez, et vérifiez qu'il a disparu. Tester aussi l'autre chemin est la leçon 45 ; une remise à zéro qui vide chaque copie est la leçon 9.
 
 ### VIDEO-1. Dans une vidéo, chaque action tombe au moment où la narration la nomme
 

@@ -18,6 +18,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **58.** [Une consigne faite de plusieurs morceaux se voit avant d'être assemblée](writing-and-docs.md#58-une-consigne-faite-de-plusieurs-morceaux-se-voit-avant-dêtre-assemblée)
 - **64.** [Ancrer un concept dans ce que le lecteur a déjà vécu, pas dans la façon dont il se calcule](writing-and-docs.md#64-ancrer-un-concept-dans-ce-que-le-lecteur-a-déjà-vécu-pas-dans-la-façon-dont-il-se-calcule)
 - **81.** [Chaque pièce se lit seule : relire dans l'unité que vit l'utilisateur](writing-and-docs.md#81-chaque-pièce-se-lit-seule--relire-dans-lunité-que-vit-lutilisateur)
+- **86.** [En montrant l'avancement, séparez ce qui peut être utilisé de ce qui n'est qu'écrit](writing-and-docs.md#86-en-montrant-lavancement-séparez-ce-qui-peut-être-utilisé-de-ce-qui-nest-quécrit)
 - **AI-1.** [Si vous restreignez l'endroit où le modèle peut écrire, il écrit là où vous le laissez](writing-and-docs.md#ai-1-si-vous-restreignez-lendroit-où-le-modèle-peut-écrire-il-écrit-là-où-vous-le-laissez)
 - **AI-2.** [Une règle écrite en liste de contrôle s'exécute comme une liste, même après que l'autre personne a répondu](writing-and-docs.md#ai-2-une-règle-écrite-en-liste-de-contrôle-sexécute-comme-une-liste-même-après-que-lautre-personne-a-répondu)
 - **AI-4.** [Les consignes d'un modèle ne portent pas leur propre journal des modifications](writing-and-docs.md#ai-4-les-consignes-dun-modèle-ne-portent-pas-leur-propre-journal-des-modifications)
@@ -73,6 +74,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **66.** [Un nouveau script hérite de la configuration que le projet utilise déjà](scripts-and-files.md#66-un-nouveau-script-hérite-de-la-configuration-que-le-projet-utilise-déjà)
 - **67.** [Une valeur réglée sur un échantillon ne convient pas à tous les échantillons](scripts-and-files.md#67-une-valeur-réglée-sur-un-échantillon-ne-convient-pas-à-tous-les-échantillons)
 - **68.** [Une étape qui lit au-delà d'un bord passe avant l'étape qui le coupe](scripts-and-files.md#68-une-étape-qui-lit-au-delà-dun-bord-passe-avant-létape-qui-le-coupe)
+- **84.** [Avant une relance automatique, distinguez l'erreur que l'attente répare de celle qu'elle ne répare pas](scripts-and-files.md#84-avant-une-relance-automatique-distinguez-lerreur-que-lattente-répare-de-celle-quelle-ne-répare-pas)
 - **VIDEO-3.** [Coller des extraits sur du silence numérique révèle leur bruit de fond](scripts-and-files.md#video-3-coller-des-extraits-sur-du-silence-numérique-révèle-leur-bruit-de-fond)
 - **WEB-1.** [Un stockage endommagé ne doit pas entraîner l'enregistrement suivant avec lui](scripts-and-files.md#web-1-un-stockage-endommagé-ne-doit-pas-entraîner-lenregistrement-suivant-avec-lui)
 
@@ -92,6 +94,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **73.** [Une page qui doit convaincre se conçoit à partir de ce qu'elle montre](interface-and-design.md#73-une-page-qui-doit-convaincre-se-conçoit-à-partir-de-ce-quelle-montre)
 - **77.** [Un graphique animé ne doit pas mentir à mi-parcours](interface-and-design.md#77-un-graphique-animé-ne-doit-pas-mentir-à-mi-parcours)
 - **80.** [Le look d'un personnage ne vient pas de l'étiquette de son groupe](interface-and-design.md#80-le-look-dun-personnage-ne-vient-pas-de-létiquette-de-son-groupe)
+- **85.** [Ce qui apparaît au survol doit disparaître quand le pointeur s'en va](interface-and-design.md#85-ce-qui-apparaît-au-survol-doit-disparaître-quand-le-pointeur-sen-va)
 - **VIDEO-1.** [Dans une vidéo, chaque action tombe au moment où la narration la nomme](interface-and-design.md#video-1-dans-une-vidéo-chaque-action-tombe-au-moment-où-la-narration-la-nomme)
 - **VIDEO-2.** [Dans une vidéo, ce qui change sans être montré est signalé](interface-and-design.md#video-2-dans-une-vidéo-ce-qui-change-sans-être-montré-est-signalé)
 - **WEB-2.** [Un formulaire public reçoit des robots dès le premier jour](interface-and-design.md#web-2-un-formulaire-public-reçoit-des-robots-dès-le-premier-jour)

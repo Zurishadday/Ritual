@@ -192,6 +192,20 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 **Qué hacer.** Divide el documento en sus piezas con un script y dale al revisor cada pieza sola, antes que el conjunto. Pide una tabla por pieza: dónde ocurre el trabajo, qué da por sabido, si la pieza lo dice. Terminado significa que cada pieza leída sola pasa, no que una regla a nivel de documento se ponga en verde (ver la lección 13). Releer el conjunto tras muchas correcciones es la lección 43, la otra mitad de esto; ver la pantalla como la lee quien la usa es la lección 41, y quien revisa no es quien escribió (la lección 28).
 
+### 86. Al mostrar avance, separa lo que se puede usar de lo que solo está escrito
+
+`from: f600fded` · `by: ai`
+
+**La idea.** «Terminado» significa cosas distintas para quien construye y para quien lo va a usar. Si un reporte de avance mezcla lo que está escrito (planes, guiones, especificaciones) con lo que está construido (lo que abre y se puede usar), la persona cree que ya puede ver algo que todavía no existe, y se pierde cuando no lo encuentra.
+
+**Ejemplo.** Tras varios días de trabajo, un reporte decía «los 16 capítulos, aprobados». El dueño pidió ver el juego de esos capítulos y le mostraron una página vieja y un solo nivel de prototipo. Se perdió («¿cuánto han trabajado? Quiero ver el juego»): lo aprobado eran guiones en papel, y solo ese nivel estaba construido.
+
+**Pregunta detectora.** De lo que llamo «terminado», ¿qué se puede abrir y usar hoy, y qué solo está escrito? ¿Lo dije con esas palabras antes de que me pidieran verlo?
+
+**Señal de alarma.** «Los 16 están listos» · «está aprobado» sin decir qué forma tiene · mostrar una versión vieja para ilustrar una nueva.
+
+**Qué hacer.** En cada reporte de avance, una fila por capa: qué está escrito, qué está construido y qué se puede usar, con el enlace a lo que se puede usar. Si para dar una idea se muestra una versión vieja, dilo antes de mostrarla. Describir un sistema tal como funciona hoy es la lección 37; una palabra con dos significados es la lección 2; el verbo que distingue una intención de una medición es la lección 19.
+
 ### AI-1. Si restringes dónde puede escribir el modelo, escribe donde lo dejes
 
 `from: abeb61b2` · `by: ai`

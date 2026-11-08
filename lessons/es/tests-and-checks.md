@@ -58,7 +58,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 16. El filtro de tu verificador suele excluir justo lo que importa
 
-`from: ef7dcfa7` · `by: ai`
+`from: fdb6779a` · `by: ai`
 
 **La idea.** Toda revisión automática filtra lo «relevante», y ese filtro puede dejarla ciega exactamente donde está el problema.
 
@@ -68,11 +68,13 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Un ejemplo más.** Para decidir si alguien cambió un texto, se ignoraron los espacios. Eso dejó fuera justo el caso de la página que explicaba cómo acomodar ese texto con espacios y saltos de línea. Normalizar también es filtrar. Y una corrida de pruebas para una página «pasó» sin probar nada: el filtro era una expresión regular sobre los nombres de las pruebas, y el título de la página tenía paréntesis, que son caracteres especiales en una expresión regular; el filtro no coincidió con ninguna prueba y no corrió ninguna.
 
-**Pregunta detectora.** ¿Qué deja fuera mi filtro? Escríbelo antes de creerle al resultado. ¿Y cuántas seleccionó? Cero no es un pase.
+**Un cuarto ejemplo.** Un escaneo de accesibilidad de un aviso de consentimiento se limitó a un id escrito de memoria, que correspondía al encabezado del aviso. Reportó cero problemas para ese encabezado; los botones y la casilla nunca se revisaron. Lo delató solo que, en el mismo script, buscar los botones dentro de ese selector devolvió una lista vacía. En la misma sesión, un filtro de un registro del servidor buscaba la palabra «cron», pero las líneas de ejecuciones programadas imprimen el horario (`*/5 * * * *`): el resultado volvió vacío y casi se leyó como «el trabajo no corrió» (ver la 1).
 
-**Señal de alarma.** «Encontró 48 diferencias, ya tengo la lista» · «la prueba recorre todas» · «la corrida filtrada pasó».
+**Pregunta detectora.** ¿Qué deja fuera mi filtro? Escríbelo antes de creerle al resultado. ¿Y cuántas seleccionó? Cero no es un pase. ¿Lo que seleccionó es lo que quería, y copié el selector de la página o de memoria?
 
-**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44).
+**Señal de alarma.** «Encontró 48 diferencias, ya tengo la lista» · «la prueba recorre todas» · «la corrida filtrada pasó» · «0 problemas» de un escaneo cuya selección no conté.
+
+**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44). Antes de creerle a una revisión acotada, imprime cuántos elementos o líneas tomó y uno de ellos (su etiqueta o su texto), con el selector o la palabra copiados de la página o de una línea de salida real (ver la 29).
 
 ### 17. Que el código compile no es que corra
 
@@ -204,7 +206,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### EDU-1. Si la respuesta sale igual sin la habilidad, el ejercicio no la mide
 
-`from: 164808ab` · `by: ai`
+`from: df65d22e` · `by: ai`
 
 **La idea.** Un ejercicio comprueba una habilidad solo si quien se la salta obtiene otro resultado. Si el punto de partida, un ejemplo o un atajo ya dan la respuesta correcta, el ejercicio aprueba a todos. Es la lección 13 aplicada a ejercicios: una revisión vale algo solo después de verla rechazar el error.
 
@@ -214,11 +216,13 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Un ejemplo más.** En un curso con interfaces dibujadas (un navegador, una bandeja de correo, una hoja de cálculo), los ejercicios revisaban solo el estado final, y otros caminos llegaban a él. Cerrar la lección y quedarse en la otra pestaña pasó «cambiar de pestaña»; reabrir otra pestaña pasó «reabrir la lección»; borrar la celda y arrastrar el controlador de relleno pasó «copiar la fórmula». Y un contador contó dos veces un correo falso cuando se reportó y después se borró.
 
-**Pregunta detectora.** ¿Qué resultado obtiene quien omite justo lo que enseño, o quien entrega el ejercicio sin tocarlo? ¿Es distinto del correcto? ¿Elegí un caso donde los dos cálculos coinciden por casualidad (el primer grupo, el primer paso, el total)?
+**Un cuarto ejemplo.** En un minijuego donde quien aprende arma preguntas en inglés a partir de una petición en su propio idioma, las cuatro peticiones de «hábito» usaban la palabra «usually» y las cuatro de «ahora mismo» usaban la palabra «now». La regla «usually → does, now → is» ganaba cada ronda sin distinguir un hábito de una acción que pasa ahora. Lo atrapó un revisor; la prueba de respuestas al azar no, porque medía el orden de las fichas, no esta estrategia.
 
-**Señal de alarma.** «Con la respuesta correcta da el número, ya funciona» · «De todos modos van a hacer la configuración».
+**Pregunta detectora.** ¿Qué resultado obtiene quien omite justo lo que enseño, o quien entrega el ejercicio sin tocarlo? ¿Es distinto del correcto? ¿Elegí un caso donde los dos cálculos coinciden por casualidad (el primer grupo, el primer paso, el total)? ¿Una sola palabra de la consigna lo delata?
 
-**Qué hacer.** Resuelve cada ejercicio tres veces: sin tocarlo, con el error más probable y bien. Solo la tercera debe pasar. Prueba en todos la misma lista de atajos: el número tecleado, el código de partida con la respuesta agregada al final, el síntoma corregido a mano en lugar de la causa, la palabra exigida usada vacía, y una corrida con la memoria de un intento anterior. Deja la tolerancia más chica que la distancia entre la respuesta y el error probable, y escribe tres formas correctas que usaría un estudiante, para no rechazar lo que está bien. Cuando la práctica ocurre en otra herramienta y solo vuelve un número tecleado, pide uno que aparezca solo después del paso enseñado (un cálculo al que afecta la configuración), no un valor guardado en el archivo, y agrega «la configuración omitida» a los atajos. En un ejercicio de ordenar, mantén igual todo excepto la función que se enseña. En una interfaz dibujada, revisa el camino, no solo el estado final: la acción enseñada tiene que ocurrir, así que cerrar la pestaña de la lección no debe contar como cambiar de pestaña. Y cuenta cada elemento una sola vez, pase lo que pase después.
+**Señal de alarma.** «Con la respuesta correcta da el número, ya funciona» · «De todos modos van a hacer la configuración» · «La pista de la consigna lo deja claro».
+
+**Qué hacer.** Resuelve cada ejercicio tres veces: sin tocarlo, con el error más probable y bien. Solo la tercera debe pasar. Prueba en todos la misma lista de atajos: el número tecleado, el código de partida con la respuesta agregada al final, el síntoma corregido a mano en lugar de la causa, la palabra exigida usada vacía, y una corrida con la memoria de un intento anterior. Deja la tolerancia más chica que la distancia entre la respuesta y el error probable, y escribe tres formas correctas que usaría un estudiante, para no rechazar lo que está bien. Cuando la práctica ocurre en otra herramienta y solo vuelve un número tecleado, pide uno que aparezca solo después del paso enseñado (un cálculo al que afecta la configuración), no un valor guardado en el archivo, y agrega «la configuración omitida» a los atajos. En un ejercicio de ordenar, mantén igual todo excepto la función que se enseña. En una interfaz dibujada, revisa el camino, no solo el estado final: la acción enseñada tiene que ocurrir, así que cerrar la pestaña de la lección no debe contar como cambiar de pestaña. Y cuenta cada elemento una sola vez, pase lo que pase después. Agrega a los atajos «una regla que lee solo la palabra clave»: cada tipo de respuesta tiene al menos una consigna sin su palabra clave habitual, con el significado dicho de otra forma, y una prueba falla si todas las consignas de un tipo comparten otra vez una palabra clave (contar un patrón en todo el conjunto es la lección EDU-4).
 
 ### EDU-4. Si adivinas la correcta por su lugar, su largo o su aspecto, el quiz mide la suerte
 

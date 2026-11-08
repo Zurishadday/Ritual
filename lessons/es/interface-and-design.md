@@ -133,19 +133,21 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 ### 49. Una regla general no debe ganarle en silencio a las particulares
 
-`from: 681630b6` · `by: ai`
+`from: 36aff09b` · `by: ai`
 
-**La idea.** Una regla que aplica a todo (un estilo global, un valor por defecto) puede pisar lo que cada pieza decidió para sí, sin que nada avise.
+**La idea.** Una regla que aplica a todo (un estilo global, un valor por defecto) puede pisar lo que cada pieza decidió para sí, sin que nada avise. También falla al revés: un estilo puesto en una caja no llega a las piezas de dentro que ya tienen el suyo, y los botones, campos y selectores toman la tipografía del navegador.
 
 **Ejemplo.** El estilo del foco del teclado, escrito para todo el sitio, traía su propio redondeo de borde. Como quedaba por encima de los estilos de cada componente, un botón en forma de píldora cambiaba de forma al enfocarlo con el teclado. Nadie lo notó, porque con el ratón el foco no aparece.
 
 **Otro ejemplo.** Un sitio de aprendizaje tenía `noindex` en su diseño raíz, puesto cuando solo corría en local. Cuando su página de registro y su página principal salieron en línea, ambas heredaron la marca y no podían aparecer en los resultados de búsqueda hasta que alguien pidiera trabajar en la búsqueda.
 
-**Pregunta detectora.** ¿Esta regla general toca algo que cada pieza ya decide por su cuenta? Si chocan, ¿cuál gana? ¿O una pieza nueva hereda un valor por defecto elegido para un trabajo que no es el suyo?
+**Un ejemplo más.** Un juego de navegador usaba una fuente de píxeles con casi nada de espacio entre palabras, así que su cuadro de diálogo recibió un `word-spacing` mayor. Las líneas de los personajes se leían bien; las opciones de respuesta, que eran botones, salían como «Whereareyoufrom?». Lo encontró el dueño jugando.
 
-**Señal de alarma.** «Lo puse global para no repetirlo». · «La página está en producción, así que es visible».
+**Pregunta detectora.** ¿Esta regla general toca algo que cada pieza ya decide por su cuenta? Si chocan, ¿cuál gana? ¿O una pieza nueva hereda un valor por defecto elegido para un trabajo que no es el suyo? ¿Un estilo que pongo en una caja llega a cada tipo de hijo, también a los controles?
 
-**Qué hacer.** Que la regla general toque solo lo suyo (el contorno del foco, no la forma). Si debe ganar a propósito, escríbelo junto a ella. Y pruébala en la pieza más distinta, no solo en la común. Una página pública nueva declara su propio valor (`index, follow`) y se revisa en el HTML y en las cabeceras que sirve el sitio en línea (ver las lecciones 7 y 18).
+**Señal de alarma.** «Lo puse global para no repetirlo». · «La página está en producción, así que es visible». · «Lo puse en la caja, todo lo hereda».
+
+**Qué hacer.** Que la regla general toque solo lo suyo (el contorno del foco, no la forma). Si debe ganar a propósito, escríbelo junto a ella. Y pruébala en la pieza más distinta, no solo en la común. Una página pública nueva declara su propio valor (`index, follow`) y se revisa en el HTML y en las cabeceras que sirve el sitio en línea (ver las lecciones 7 y 18). Un estilo de texto pensado para los controles dentro de una caja se pone en ellos, o se pasa con `font: inherit` y `word-spacing: inherit`; revísalo en una captura de cada tipo de hijo (el texto, cada opción, cada campo).
 
 ### 57. Una tecla llega distinta en cada sistema
 
@@ -216,6 +218,20 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 **Señal de alarma.** «Así se ve la gente de allá» · «así se entiende de qué país es».
 
 **Qué hacer.** Escribe la ficha de cada personaje (personalidad, edad, a qué se dedica) antes que su aspecto, y decide el aspecto a partir de la ficha, no del país. Revisa todo el reparto junto: debe haber variedad, y ningún grupo debe tener un solo aspecto. Que lo revise alguien distinto del autor, con esta pregunta en su rúbrica.
+
+### 85. Lo que aparece al pasar el puntero tiene que irse cuando el puntero se va
+
+`from: 1b955f77` · `by: ai`
+
+**La idea.** Un aviso que aparece al entrar el puntero (una traducción, una burbuja de ayuda, un menú) y no tiene salida se queda en pantalla tapando lo demás. Para la persona, pasar el puntero es la petición; alejarse quiere decir «listo».
+
+**Ejemplo.** En un juego con diálogos en inglés, al pasar el puntero sobre una palabra aparecía su traducción encima del cuadro de diálogo. Al alejarse el puntero, la traducción se quedaba, y el dueño pidió que se fuera sola. El código tenía la entrada (`pointerenter`) y no la salida (`pointerleave`).
+
+**Pregunta detectora.** ¿Qué muestro al entrar el puntero, y qué lo oculta cuando el puntero sale? Y en un celular, donde no hay puntero, ¿qué lo muestra y qué lo oculta?
+
+**Señal de alarma.** Un `onMouseEnter` o `onPointerEnter` sin su par de salida · «se quita cuando la persona sigue de largo».
+
+**Qué hacer.** Escribe cada estado con su entrada y su salida juntas. Distingue lo que se pide a propósito (un botón, una tecla: se queda hasta pedir otra vez) de lo que aparece al pasar (se va al salir). En pantalla táctil, un segundo toque lo quita. Pruébalo: entra, sal, y comprueba que ya no está. Probar también el otro camino es la lección 45; un reinicio que limpia todas las copias es la lección 9.
 
 ### VIDEO-1. En un video, cada acción cae cuando la narración la nombra
 

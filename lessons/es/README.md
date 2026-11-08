@@ -18,6 +18,7 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **58.** [Una instrucción hecha de muchas piezas se ve antes de armarla](writing-and-docs.md#58-una-instrucción-hecha-de-muchas-piezas-se-ve-antes-de-armarla)
 - **64.** [Ancla un concepto en algo que el lector ya vivió, no en cómo se calcula](writing-and-docs.md#64-ancla-un-concepto-en-algo-que-el-lector-ya-vivió-no-en-cómo-se-calcula)
 - **81.** [Cada pieza se lee sola: revisa en la unidad en que vive el usuario](writing-and-docs.md#81-cada-pieza-se-lee-sola-revisa-en-la-unidad-en-que-vive-el-usuario)
+- **86.** [Al mostrar avance, separa lo que se puede usar de lo que solo está escrito](writing-and-docs.md#86-al-mostrar-avance-separa-lo-que-se-puede-usar-de-lo-que-solo-está-escrito)
 - **AI-1.** [Si restringes dónde puede escribir el modelo, escribe donde lo dejes](writing-and-docs.md#ai-1-si-restringes-dónde-puede-escribir-el-modelo-escribe-donde-lo-dejes)
 - **AI-2.** [Una regla escrita como lista se ejecuta como lista, aun después de que la otra persona respondió](writing-and-docs.md#ai-2-una-regla-escrita-como-lista-se-ejecuta-como-lista-aun-después-de-que-la-otra-persona-respondió)
 - **AI-4.** [Las instrucciones de un modelo no llevan su propio registro de cambios](writing-and-docs.md#ai-4-las-instrucciones-de-un-modelo-no-llevan-su-propio-registro-de-cambios)
@@ -73,6 +74,7 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **66.** [Un script nuevo hereda la configuración que el proyecto ya usa](scripts-and-files.md#66-un-script-nuevo-hereda-la-configuración-que-el-proyecto-ya-usa)
 - **67.** [Un valor ajustado en una muestra no sirve para todas las muestras](scripts-and-files.md#67-un-valor-ajustado-en-una-muestra-no-sirve-para-todas-las-muestras)
 - **68.** [Un paso que lee más allá de un borde va antes del paso que lo corta](scripts-and-files.md#68-un-paso-que-lee-más-allá-de-un-borde-va-antes-del-paso-que-lo-corta)
+- **84.** [Antes de un reintento automático, distingue el error que la espera arregla del que no](scripts-and-files.md#84-antes-de-un-reintento-automático-distingue-el-error-que-la-espera-arregla-del-que-no)
 - **VIDEO-3.** [Pegar clips sobre silencio digital deja al descubierto su ruido de fondo](scripts-and-files.md#video-3-pegar-clips-sobre-silencio-digital-deja-al-descubierto-su-ruido-de-fondo)
 - **WEB-1.** [Un almacenamiento dañado no debe arrastrar consigo el registro siguiente](scripts-and-files.md#web-1-un-almacenamiento-dañado-no-debe-arrastrar-consigo-el-registro-siguiente)
 
@@ -92,6 +94,7 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **73.** [Una página que tiene que convencer se diseña a partir de lo que muestra](interface-and-design.md#73-una-página-que-tiene-que-convencer-se-diseña-a-partir-de-lo-que-muestra)
 - **77.** [Una gráfica animada no debe mentir a mitad de camino](interface-and-design.md#77-una-gráfica-animada-no-debe-mentir-a-mitad-de-camino)
 - **80.** [El aspecto de un personaje no sale de la etiqueta de su grupo](interface-and-design.md#80-el-aspecto-de-un-personaje-no-sale-de-la-etiqueta-de-su-grupo)
+- **85.** [Lo que aparece al pasar el puntero tiene que irse cuando el puntero se va](interface-and-design.md#85-lo-que-aparece-al-pasar-el-puntero-tiene-que-irse-cuando-el-puntero-se-va)
 - **VIDEO-1.** [En un video, cada acción cae cuando la narración la nombra](interface-and-design.md#video-1-en-un-video-cada-acción-cae-cuando-la-narración-la-nombra)
 - **VIDEO-2.** [En un video, lo que cambia sin mostrarse se marca](interface-and-design.md#video-2-en-un-video-lo-que-cambia-sin-mostrarse-se-marca)
 - **WEB-2.** [Un formulario público recibe robots desde el primer día](interface-and-design.md#web-2-un-formulario-público-recibe-robots-desde-el-primer-día)

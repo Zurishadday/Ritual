@@ -22,7 +22,7 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 ### 9. Un estado vive en varios registros: muévelos juntos
 
-`from: dbaa12af` · `by: ai`
+`from: 24d370c2` · `by: ai`
 
 **La idea.** Cerrar un pendiente suele implicar tres lugares: el registro de pendientes, la prueba que lo vigila y el documento que lo describe. Si mueves uno, los otros contradicen.
 
@@ -32,11 +32,13 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 **Un ejemplo más.** Un cuadro de confirmación preguntaba si se publicaba un texto, y mostraba el borrador guardado como vista previa. El script que publicaba armaba su propio cuerpo a partir de ese borrador: un prefijo en el título, campos que el borrador no tenía. La persona habría dicho que sí a un texto que no era el que salía; un revisor lo atrapó antes del primer uso, y ahora la vista previa sale de la misma función que publica.
 
-**Pregunta detectora.** ¿Qué otros lugares afirman este estado? Nómbralos antes de guardar. ¿Y lo que envío o guardo: sale de la copia que ve la persona, o de una que se guarda aparte?
+**Un cuarto ejemplo.** Para guardar tres claves de API, a una persona le dieron solo el comando del entorno de pruebas. Las claves quedaron solo ahí, y tuvo que volver a la página del proveedor para copiarlas otra vez para producción.
 
-**Señal de alarma.** «Luego actualizo el otro lado» · «La variable ya tiene el texto, enviaré eso».
+**Pregunta detectora.** ¿Qué otros lugares afirman este estado? Nómbralos antes de guardar. ¿Y lo que envío o guardo: sale de la copia que ve la persona, o de una que se guarda aparte? Un valor que me da la persona: ¿a cuántos lugares llega?
 
-**Qué hacer.** La unidad de trabajo es el conjunto completo, en el mismo cambio. Lo que se envía o se guarda sale de lo que la persona ve, y cada envío o reinicio limpia todas las copias a la vez, en una sola línea de código.
+**Señal de alarma.** «Luego actualizo el otro lado» · «La variable ya tiene el texto, enviaré eso» · «Primero staging, producción después».
+
+**Qué hacer.** La unidad de trabajo es el conjunto completo, en el mismo cambio. Lo que se envía o se guarda sale de lo que la persona ve, y cada envío o reinicio limpia todas las copias a la vez, en una sola línea de código. Un valor que va a varios entornos recibe todos sus comandos juntos, mientras la persona tiene el valor a la vista.
 
 ### 30. Explica antes de hacer y espera el sí
 

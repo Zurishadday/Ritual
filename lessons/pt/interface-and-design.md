@@ -133,19 +133,21 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 ### 49. Uma regra geral não pode vencer em silêncio as específicas
 
-`from: 681630b6` · `by: ai`
+`from: 36aff09b` · `by: ai`
 
-**A ideia.** Uma regra que vale para tudo (um estilo global, um valor padrão) pode sobrescrever o que cada peça decidiu para si mesma, sem que nada avise.
+**A ideia.** Uma regra que vale para tudo (um estilo global, um valor padrão) pode sobrescrever o que cada peça decidiu para si mesma, sem que nada avise. Também falha ao contrário: um estilo definido numa caixa não chega às peças de dentro que têm o seu próprio, e botões, campos de texto e listas de seleção pegam a fonte do navegador.
 
 **Exemplo.** O estilo de foco do teclado, escrito para o site inteiro, vinha com seu próprio raio de borda. Como ficava acima dos estilos de cada componente, um botão em formato de pílula mudava de forma ao receber foco pelo teclado. Ninguém notou, porque com o mouse o foco não aparece.
 
 **Outro exemplo.** Um site de aprendizado trazia `noindex` no layout raiz, escolhido quando ele só rodava localmente. Quando a página de inscrição e a página inicial foram para o ar, as duas herdaram a marcação e não podiam aparecer nos resultados de busca até alguém pedir um trabalho de busca.
 
-**Pergunta detectora.** Esta regra geral mexe em algo que cada peça já decide para si? Se elas entram em conflito, qual vence? Ou uma peça nova herda um padrão escolhido para um trabalho que não é o dela?
+**Mais um exemplo.** Um jogo de navegador usava uma fonte pixelada com quase nenhum espaço entre as palavras, então a caixa de diálogo recebeu um `word-spacing` maior. As falas dos personagens ficaram bem; as opções de resposta, que eram botões, saíram como “Whereareyoufrom?”. O dono percebeu jogando.
 
-**Sinal de alerta.** “Deixei global para não ter que repetir.” · “A página está em produção, então está visível.”
+**Pergunta detectora.** Esta regra geral mexe em algo que cada peça já decide para si? Se elas entram em conflito, qual vence? Ou uma peça nova herda um padrão escolhido para um trabalho que não é o dela? Um estilo que eu defino numa caixa chega a todo tipo de filho, inclusive os controles?
 
-**O que fazer.** Deixe a regra geral mexer só no que é dela (o contorno do foco, e não a forma). Se ela deve vencer de propósito, escreva isso ao lado. E teste na peça mais diferente, e não só na comum. Uma página pública nova declara o próprio valor (`index, follow`) e é conferida no HTML e nos cabeçalhos que o site no ar entrega (ver as lições 7 e 18).
+**Sinal de alerta.** “Deixei global para não ter que repetir.” · “A página está em produção, então está visível.” · “Defini na caixa, tudo herda.”
+
+**O que fazer.** Deixe a regra geral mexer só no que é dela (o contorno do foco, e não a forma). Se ela deve vencer de propósito, escreva isso ao lado. E teste na peça mais diferente, e não só na comum. Uma página pública nova declara o próprio valor (`index, follow`) e é conferida no HTML e nos cabeçalhos que o site no ar entrega (ver as lições 7 e 18). Um estilo de texto pensado para os controles dentro de uma caixa é definido neles, ou repassado com `font: inherit` e `word-spacing: inherit`; confira numa captura de tela de cada tipo de filho (o texto, cada opção, cada campo).
 
 ### 57. Uma tecla chega de forma diferente em cada sistema
 
@@ -216,6 +218,20 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 **Sinal de alerta.** “É assim que alguém de lá é” · “assim fica claro de qual país ele é.”
 
 **O que fazer.** Escreva a ficha de cada personagem (personalidade, idade, o que faz) antes da aparência, e decida a aparência pela ficha, não pelo país. Revise o elenco inteiro junto: deve haver variedade, e nenhum grupo deve ter uma aparência única. Peça que alguém que não seja o autor revise, com esta pergunta nos critérios de avaliação.
+
+### 85. O que aparece ao passar o ponteiro tem que sumir quando ele sai
+
+`from: 1b955f77` · `by: ai`
+
+**A ideia.** Um aviso que aparece quando o ponteiro entra (uma tradução, um balão de ajuda, um menu) e não tem saída fica na tela cobrindo o resto. Para a pessoa, passar o ponteiro é o pedido; afastar é o sinal de “pronto”.
+
+**Exemplo.** Em um jogo com diálogos em inglês, passar o ponteiro sobre uma palavra mostrava a tradução acima da caixa de diálogo. Quando o ponteiro saía, a tradução ficava, e o dono pediu que ela sumisse sozinha. O código tinha a entrada (`pointerenter`) e não a saída (`pointerleave`).
+
+**Pergunta detectora.** O que eu mostro quando o ponteiro entra: o que esconde isso quando ele sai? E no celular, onde não há ponteiro, o que mostra e o que esconde?
+
+**Sinal de alerta.** Um `onMouseEnter` ou `onPointerEnter` sem o par de saída · “ele some quando a pessoa seguir em frente”.
+
+**O que fazer.** Escreva cada estado junto com a sua entrada e a sua saída. Distinga o que é pedido de propósito (um botão, uma tecla: fica até ser pedido de novo) do que aparece ao passar (sai ao afastar). No toque, um segundo toque remove. Teste: entre, saia e confira que sumiu. Testar o outro caminho também é a lição 45; um reset que limpa todas as cópias é a lição 9.
 
 ### VIDEO-1. Em um vídeo, cada ação cai quando a narração a nomeia
 

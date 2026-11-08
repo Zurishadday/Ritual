@@ -192,6 +192,20 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Que faire.** Découpez le document en pièces avec un script et donnez au relecteur chaque pièce seule, avant le tout. Demandez un tableau par pièce : où se passe le travail, ce que la pièce tient pour acquis, et si elle le dit. Fini veut dire que chaque pièce lue seule passe, et non qu'une règle au niveau du document devient verte (voir la leçon 13). Relire l'ensemble après de nombreuses corrections relève de la leçon 43, l'autre moitié de ce sujet ; le voir à l'écran comme le lecteur le voit, de la leçon 41, et celui qui relit n'est pas celui qui a écrit (leçon 28).
 
+### 86. En montrant l'avancement, séparez ce qui peut être utilisé de ce qui n'est qu'écrit
+
+`from: f600fded` · `by: ai`
+
+**L'idée.** « Terminé » ne veut pas dire la même chose pour celui qui construit et pour celui qui va utiliser. Si un point d'avancement mélange ce qui est écrit (plans, scripts, spécifications) avec ce qui est construit (ce qui s'ouvre et s'utilise), la personne croit voir quelque chose qui n'existe pas encore, et se perd quand elle ne le trouve pas.
+
+**Exemple.** Après plusieurs jours de travail, un compte rendu disait « les 16 chapitres, approuvés ». Le propriétaire a demandé à voir le jeu de ces chapitres ; on lui a montré une vieille page et un seul niveau prototype. Il s'est perdu (« combien de travail as-tu fait ? Je veux voir le jeu ») : ce qui était approuvé, c'étaient des scripts sur papier, et un seul niveau avait été construit.
+
+**Question détectrice.** De ce que j'appelle « terminé », qu'est-ce qui peut être ouvert et utilisé aujourd'hui, et qu'est-ce qui n'est qu'écrit ? L'ai-je dit en ces termes avant qu'on me demande de voir ?
+
+**Signal d'alarme.** « Les 16 sont terminés » · « c'est approuvé » sans dire sous quelle forme · montrer une ancienne version pour illustrer une nouvelle.
+
+**Que faire.** Dans chaque compte rendu d'avancement, une ligne par couche : ce qui est écrit, ce qui est construit et ce qui peut être utilisé, avec le lien vers ce qui peut être utilisé. Si une ancienne version est montrée pour donner une idée, dites-le avant de la montrer. Décrire un système tel qu'il fonctionne aujourd'hui est la leçon 37 ; un mot qui a deux sens est la leçon 2 ; le verbe qui distingue une intention d'une mesure est la leçon 19.
+
 ### AI-1. Si vous restreignez l'endroit où le modèle peut écrire, il écrit là où vous le laissez
 
 `from: abeb61b2` · `by: ai`

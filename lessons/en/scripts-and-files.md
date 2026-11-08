@@ -224,6 +224,20 @@ What applies when a program writes, generates, transforms, or moves files and da
 
 **What to do.** Before adding a step to a processing chain, write down what it needs as input and what it leaves as output, and place it where its input still exists. Then check that it changed the output (lesson 50) before asking anyone to look or listen.
 
+### 84. Before an automatic retry, tell the error that waiting fixes from the one it doesn't
+
+`origin: field · claude-opus-5-5 · 2026-11` · `groups: console-and-tools`
+
+**The idea.** A process that retries on its own every few minutes spends the provider's attempts on an error that waiting will never fix. If the provider caps attempts per item, that item stays blocked for hours, and the reason is lost if the log doesn't keep the provider's message.
+
+**Example.** A scheduled job retried every 10 minutes to register a person in a meeting service. The service rejected it because a required field was missing; the log kept only the status code, not the message, and the job treated it as transient. In half an hour it used the 3 daily attempts the service allows per email address, and the reason (the missing field) only showed up the next day, with another test address.
+
+**Detector question.** Does this error go away if I wait (network, provider down, per-minute limit), or does it repeat the same on every attempt (missing data, a permission)? Does the provider cap attempts per item or per day? Does my log keep the provider's message, without personal data?
+
+**Warning sign.** "It retries on its own, it'll go through." · A log line that says "responded 400" without saying why.
+
+**What to do.** Split errors into transient (retried) and permanent (marked and stopped), read the provider's per-item limits in its documentation, and log each rejection's message with emails and names removed. Try the first rejection by hand before leaving the automatic retry on. A check that rejects its own output and retries is lesson 13; a log line with a status and no reason is lesson 1.
+
 ### VIDEO-3. Pasting clips onto digital silence exposes their background noise
 
 `origin: field · claude-opus-5-5 · 2026-10` · `packages: video`

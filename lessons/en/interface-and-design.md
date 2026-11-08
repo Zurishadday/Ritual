@@ -134,17 +134,19 @@ What applies when a person is going to see or use what you build: screens, compo
 
 `origin: field · ~sonnet · 2026-09` · `packages: web` · `seen: claude-sonnet-5-5 2026-10, claude-opus-5-5 2026-11`
 
-**The idea.** A rule that applies to everything (a global style, a default value) can override what each piece decided for itself, without anything warning you.
+**The idea.** A rule that applies to everything (a global style, a default value) can override what each piece decided for itself, without anything warning you. It also fails the other way round: a style set on a box does not reach the pieces inside it that keep their own, and buttons, inputs and selects take their font from the browser.
 
 **Example.** The keyboard focus style, written for the whole site, came with its own border radius. Because it ranked above each component's own styles, a pill-shaped button changed shape when focused with the keyboard. Nobody noticed, because with the mouse the focus doesn't appear.
 
 **Another example.** A learning site carried `noindex` in its root layout, chosen when it only ran locally. When its sign-up page and home page went live, both inherited it and could not appear in search results until someone asked for search work.
 
-**Detector question.** Does this general rule touch something each piece already decides for itself? If they clash, which one wins? Or does a new piece inherit a default chosen for a job that isn't its own?
+**One more example.** A browser game used a pixel font with almost no space between words, so its dialog box got a larger `word-spacing`. The characters' lines read fine; the answer options, which were buttons, came out as "Whereareyoufrom?". The owner found it while playing.
 
-**Warning sign.** "I made it global so I wouldn't have to repeat it." · "The page is in production, so it is visible."
+**Detector question.** Does this general rule touch something each piece already decides for itself? If they clash, which one wins? Or does a new piece inherit a default chosen for a job that isn't its own? Does a style I set on a box reach every kind of child, controls included?
 
-**What to do.** Let the general rule touch only what's its own (the focus outline, not the shape). If it should win on purpose, write that down next to it. And test it on the most different piece, not only the common one. A new public page declares its own value (`index, follow`) and is checked in the HTML and headers the live site serves (see lessons 7 and 18).
+**Warning sign.** "I made it global so I wouldn't have to repeat it." · "The page is in production, so it is visible." · "I set it on the box, everything inherits it."
+
+**What to do.** Let the general rule touch only what's its own (the focus outline, not the shape). If it should win on purpose, write that down next to it. And test it on the most different piece, not only the common one. A new public page declares its own value (`index, follow`) and is checked in the HTML and headers the live site serves (see lessons 7 and 18). A text style meant for the controls inside a box is set on them, or passed on with `font: inherit` and `word-spacing: inherit`; check it in a screenshot of each kind of child (the text, each option, each field).
 
 ### 57. A key arrives differently on each system
 
@@ -215,6 +217,20 @@ What applies when a person is going to see or use what you build: screens, compo
 **Warning sign.** "That's how someone from there looks" · "so it's clear which country they're from".
 
 **What to do.** Write each character's sheet (personality, age, what they do) before their look, and decide the look from the sheet, not from the country. Review the whole cast together: there should be variety, and no group should have a single look. Have someone other than the author review it, with this question in their rubric.
+
+### 85. What appears on hover has to go away when the pointer leaves
+
+`origin: field · claude-opus-5-5 · 2026-11`
+
+**The idea.** A notice that appears when the pointer enters (a translation, a help bubble, a menu) and has no exit stays on screen covering the rest. For the person, hovering is the request; moving away means "done".
+
+**Example.** In a game with English dialogs, hovering a word showed its translation above the dialog box. When the pointer moved away, the translation stayed, and the owner asked for it to go away by itself. The code had the entry (`pointerenter`) and not the exit (`pointerleave`).
+
+**Detector question.** What I show when the pointer enters: what hides it when the pointer leaves? And on a phone, where there is no pointer, what shows it and what hides it?
+
+**Warning sign.** An `onMouseEnter` or `onPointerEnter` without its leaving pair · "it goes away when they move on".
+
+**What to do.** Write each state with its entry and its exit together. Tell apart what is asked for on purpose (a button, a key: it stays until asked again) from what appears on passing (it leaves on leaving). On touch, a second tap removes it. Test it: enter, leave, and check that it is gone. Testing the other path too is lesson 45; a reset that clears every copy is lesson 9.
 
 ### VIDEO-1. In a video, each action lands when the narration names it
 

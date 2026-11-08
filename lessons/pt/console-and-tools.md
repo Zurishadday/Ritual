@@ -24,7 +24,7 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 ### 29. Confira o comando antes de entregá-lo a alguém
 
-`from: 730b276c` · `by: ai`
+`from: c5211260` · `by: ai`
 
 **A ideia.** Quem roda um comando de outra pessoa o faz às cegas. Cada comando quebrado gasta a confiança que a pessoa daria ao próximo.
 
@@ -32,11 +32,13 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 **Outro exemplo.** Para ver uma mudança, uma pessoa recebeu `cd folder && npx next dev -p 3001`. O terminal dela era o Windows PowerShell 5.1, que rejeita `&&`. Corrigido e iniciado no próprio terminal dela, o servidor respondeu “not found”: as páginas em revisão só aparecem com uma variável de ambiente que o comando não definia.
 
-**Pergunta detectora.** Para cada nome neste comando, eu li do sistema hoje, ou digitei de memória? Em qual shell e em qual pasta a pessoa vai rodá-lo, e eu rodei assim?
+**Mais um exemplo.** Para publicar em produção, uma pessoa recebeu dois comandos que tinham funcionado na sessão do assistente. Na janela dela, os dois falharam: um certificado exigido pelo antivírus da máquina estava definido, por duas variáveis de ambiente, só na sessão do assistente.
 
-**Sinal de alerta.** “É o mesmo comando de sempre.” · `&&`, `export` ou `$VAR` num comando para o Windows PowerShell.
+**Pergunta detectora.** Para cada nome neste comando, eu li do sistema hoje, ou digitei de memória? Em qual shell e em qual pasta a pessoa vai rodá-lo, e eu rodei assim? Depende de algo que só a minha sessão definiu (uma variável, um certificado, uma flag)?
 
-**O que fazer.** Rode você mesmo antes de passar adiante, e copie cada nome (script, caminho, branch) do sistema, não da memória. Escreva no shell dela (no PowerShell 5.1: `;` e `$env:NAME = 'value'`), e antes de passar um link, peça exatamente esse endereço e veja a resposta que você espera. Se você o iniciar para ela, inicie-o no próprio terminal dela, e não como filho da chamada da sua ferramenta (lição 69).
+**Sinal de alerta.** “É o mesmo comando de sempre.” · `&&`, `export` ou `$VAR` num comando para o Windows PowerShell. · “Rodou aqui para mim.”
+
+**O que fazer.** Rode você mesmo antes de passar adiante, e copie cada nome (script, caminho, branch) do sistema, não da memória. Escreva no shell dela (no PowerShell 5.1: `;` e `$env:NAME = 'value'`), e antes de passar um link, peça exatamente esse endereço e veja a resposta que você espera. Se você o iniciar para ela, inicie-o no próprio terminal dela, e não como filho da chamada da sua ferramenta (lição 69). Escreva no mesmo bloco tudo o que a sua sessão tinha definido para ele, e rode uma vez numa janela nova, que não tenha nenhuma das suas variáveis.
 
 ### 44. O que você corta da saída pode ser o veredito
 

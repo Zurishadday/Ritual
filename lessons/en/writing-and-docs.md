@@ -192,6 +192,20 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **What to do.** Split the document into its pieces with a script and give the reviewer each piece alone, before the whole. Ask for a table per piece: where the work happens, what it takes for granted, whether the piece says it. Done means every piece read alone passes, not that a document-level rule turns green (see lesson 13). Rereading the whole after many corrections is lesson 43, the other half of this; seeing it on screen as the reader does is lesson 41, and whoever reviews is not whoever wrote it (lesson 28).
 
+### 86. When showing progress, separate what can be used from what is only written
+
+`origin: field · claude-opus-5-5 · 2026-11` · `groups: git-and-process`
+
+**The idea.** "Done" means different things to the person who builds and to the person who will use it. If a progress report mixes what is written (plans, scripts, specs) with what is built (what opens and can be used), the person believes they can see something that does not exist yet, and gets lost when they cannot find it.
+
+**Example.** After several days of work, a report said "all 16 chapters, approved". The owner asked to see the game for those chapters and was shown an old page and a single prototype level. They got lost ("how much have you worked? I want to see the game"): what was approved were scripts on paper, and only that one level had been built.
+
+**Detector question.** Of what I call "done", what can be opened and used today, and what is only written? Did I say it in those words before being asked to see it?
+
+**Warning sign.** "All 16 are done" · "it's approved" without saying what form it has · showing an old version to illustrate a new one.
+
+**What to do.** In each progress report, one row per layer: what is written, what is built and what can be used, with the link to what can be used. If an old version is shown to give an idea, say so before showing it. Describing a system as it works today is lesson 37; one word with two meanings is lesson 2; the verb that tells an intention from a measurement is lesson 19.
+
 ### AI-1. If you restrict where the model may write, it writes wherever you let it
 
 `origin: field · claude-opus-5-5 · 2026-10` · `groups: interface-and-design` · `packages: ai`

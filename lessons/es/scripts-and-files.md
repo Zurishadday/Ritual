@@ -224,6 +224,20 @@ Lo que aplica cuando un programa escribe, genera, transforma o mueve archivos y 
 
 **Qué hacer.** Antes de agregar un paso a una cadena de procesamiento, escribe qué necesita de entrada y qué deja de salida, y ponlo donde su entrada todavía exista. Luego comprueba que cambió la salida (ver la 50) antes de pedirle a alguien que lo mire o lo escuche.
 
+### 84. Antes de un reintento automático, distingue el error que la espera arregla del que no
+
+`from: 4f35350b` · `by: ai`
+
+**La idea.** Un proceso que reintenta solo cada pocos minutos gasta los intentos del proveedor en un error que la espera nunca va a arreglar. Si el proveedor limita los intentos por elemento, ese elemento queda bloqueado durante horas, y la razón se pierde si el registro no guarda el mensaje del proveedor.
+
+**Ejemplo.** Un trabajo programado reintentaba cada 10 minutos registrar a una persona en un servicio de reuniones. El servicio la rechazaba porque faltaba un campo obligatorio; el registro guardaba solo el código de estado, no el mensaje, y el trabajo lo trataba como transitorio. En media hora usó los 3 intentos diarios que el servicio permite por dirección de correo, y la razón (el campo que faltaba) apareció recién al día siguiente, con otra dirección de prueba.
+
+**Pregunta detectora.** ¿Este error desaparece si espero (red, proveedor caído, límite por minuto), o se repite igual en cada intento (faltan datos, falta un permiso)? ¿El proveedor limita los intentos por elemento o por día? ¿Mi registro guarda el mensaje del proveedor, sin datos personales?
+
+**Señal de alarma.** «Se reintenta solo, algún día pasará» · Una línea de registro que dice «respondió 400» sin decir por qué.
+
+**Qué hacer.** Separa los errores en transitorios (se reintentan) y permanentes (se marcan y se detienen), lee en la documentación del proveedor sus límites por elemento, y registra el mensaje de cada rechazo quitando correos y nombres. Prueba a mano el primer rechazo antes de dejar el reintento automático. Un chequeo que rechaza su propia salida y reintenta es la lección 13; una línea de registro con un estado y sin razón es la lección 1.
+
 ### VIDEO-3. Pegar clips sobre silencio digital deja al descubierto su ruido de fondo
 
 `from: 1bd2ffe3` · `by: ai`
