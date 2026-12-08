@@ -304,21 +304,23 @@ export function selftest() {
     if (next.permissionDecision) failures.push("the step done again goes through");
     const [empty] = step("gate-empty", []);
     if (empty.permissionDecision) failures.push("a pick with nothing new lets the first step through, with no extra turn");
-    // The three rules through the hook: a skipped file is logged and not picked; a failed check tells the user now.
+    // The rules through the hook: a skipped file is logged and not picked; a failed check tells the user now.
     const hookRun = (id, toolInput, tool = "Write") => JSON.parse(spawnSync(process.execPath, [fileURLToPath(import.meta.url)], { encoding: "utf8", env: { ...process.env, CLAUDE_BIN: path.join(project, "no-claude"), CLAUDE_PROJECT_DIR: path.join(project, "a") }, input: JSON.stringify({ session_id: id, tool_name: tool, tool_input: toolInput, cwd: path.join(project, "a") }) }).stdout || "{}");
-    writeFileSync(path.join(project, "a", ".ritual", "local", "sessions", "quiet.json"), JSON.stringify({ sent: [], rules: { changes: {}, quiet: { "content/*.mdx": 3 }, skipped: 0 } }));
+    const seen = { sent: [] };
+    fileRule(seen, "content/w.mdx", "# A lesson"); // the same change, already picked in another file: rule 1 skips it
+    writeFileSync(path.join(project, "a", ".ritual", "local", "sessions", "quiet.json"), JSON.stringify(seen));
     hookRun("quiet", { file_path: path.join(project, "a", "content", "x.mdx"), content: "# A lesson" });
     if (existsSync(path.join(project, "a", ".ritual", "local", "picks", "quiet"))) failures.push("a file a rule skips is not picked");
     const failPicks = path.join(project, "a", ".ritual", "local", "picks", "fail");
     mkdirSync(failPicks, { recursive: true });
-    writeFileSync(path.join(failPicks, "file-x.done.json"), JSON.stringify({ key: "file:content/y.mdx", label: "content/y.mdx", ids: ["13"], answered: true, check: "nothing new" }));
+    writeFileSync(path.join(failPicks, "file-x.done.json"), JSON.stringify({ key: "file:content/y.mdx", label: "content/y.mdx", ids: ["13"], answered: true, check: "same change" }));
     const told = hookRun("fail", { command: "ls" }, "Bash");
-    if (!/picker rule skipped files that had new lessons: «nothing new» on content\/y\.mdx \(lessons 13\)/.test(told.systemMessage ?? "")) failures.push(`a failed rule check is shown to the user: ${JSON.stringify(told).slice(0, 200)}`);
+    if (!/picker rule skipped files that had new lessons: «same change» on content\/y\.mdx \(lessons 13\)/.test(told.systemMessage ?? "")) failures.push(`a failed rule check is shown to the user: ${JSON.stringify(told).slice(0, 200)}`);
     const logFile = path.join(project, "a", ".ritual", "local", "log.jsonl");
     const logged = (existsSync(logFile) ? readFileSync(logFile, "utf8") : "").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.type === "first-step");
     if (logged.map((x) => `${x.session}:${x.outcome}`).join() !== "gate:stopped,gate-empty:nothing new") failures.push(`each first step is logged once, with what happened: ${JSON.stringify(logged)}`);
     const ruleLog = (existsSync(logFile) ? readFileSync(logFile, "utf8") : "").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((x) => x.type?.startsWith("pick-rule")).map((x) => `${x.type}:${x.rule}:${x.file}`);
-    if (ruleLog.join() !== "pick-rule:nothing new:content/x.mdx,pick-rule-failed:nothing new:content/y.mdx") failures.push(`each skip and each failed check is logged: ${ruleLog.join()}`);
+    if (ruleLog.join() !== "pick-rule:same change:content/x.mdx,pick-rule-failed:same change:content/y.mdx") failures.push(`each skip and each failed check is logged: ${ruleLog.join()}`);
     // The package lessons, before any plan: every lesson of the packages that are on, whatever its group.
     const brief = packageBrief({ ...DEFAULT_CONFIG, packages: ["web"], about: "A bike shop's site" }, null) ?? "";
     for (const x of ["A bike shop's site", "- WEB-3 · A fallback nobody tested is not a fallback · If this JavaScript", "- WEB-1 · ", "- 46 · "]) if (!brief.includes(x)) failures.push(`the package brief lacks «${x}»`);
@@ -383,7 +385,7 @@ if (isMain(import.meta.url)) {
     const first = await awaitRequest(state.data);
     const lessons = () => activeLessons(config, ritual).lessons;
     const logFile = path.join(ritual, "local", "log.jsonl");
-    // A file's first write is picked unless a rule skips it (hooks/pick.mjs, the three rules); every skip is logged.
+    // A file's first write is picked unless a rule skips it (hooks/pick.mjs, its rules); every skip is logged.
     const work = workOf(input, target);
     if (work && !alreadyPicked(ritual, input.session_id, work)) {
       const plan = fileRule(state.data, target, work.change);

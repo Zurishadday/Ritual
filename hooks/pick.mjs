@@ -15,10 +15,9 @@ import os from "node:os";
 import path from "node:path";
 import { appendLine, isMain, readJson } from "./common.mjs";
 
-const MAX_PICKS = 300; // file picks per session, a safety net only: the three rules below keep picks to what is new.
+const MAX_PICKS = 300; // file picks per session, a safety net only: the rules below keep picks to what is new.
 // A request is always picked: it is what the first step waits for, and a long session reached the old cap of 40 by
 // 17:30 on 2026-10-16, after which no request got its lessons.
-const QUIET = 3; // rule 2: file picks in a row with nothing new, for one kind of file, before picking stops there
 const CHECK_EVERY = 5; // one in this many files a rule skips is picked anyway, to catch a rule that skips lessons
 const MAX_WORK = 9000; // characters of the work a pick reads: the start of a file says what it does
 const WAIT_MS = 25000; // the longest a first step waits for its request's pick; a pick took 10 to 25 s on 2026-10-16
@@ -178,30 +177,25 @@ export async function runJob(job, prompt, ask = askHaiku) {
   if (prompt) logUse(job, j.key, 1, answered, r);
 }
 
-// The three rules, so Haiku picks only when there is something new to pick (two cases: sixty different files of a new
+// The rules, so Haiku picks only when there is something new to pick (two cases: sixty different files of a new
 // app each bring their own lessons; one word changed in five hundred files brings the same lessons five hundred times):
 //   1. The same change is not picked twice: an edit already picked in this session, in another file, is skipped.
-//   2. When picks stop bringing anything new, picking stops: after QUIET file picks in a row with no new lesson for one
-//      kind of file (folder and extension), that kind is skipped until the user's next request.
+//   2. Removed on 2026-12-08 (#117). It skipped every file of a folder and extension after three picks with nothing
+//      new, and in one project 180 of its 256 checks found lessons it had hidden: one folder holds different work.
 //   3. One pick at a time: while a file pick runs, new files wait in a queue and go together in the next pick.
 // A rule can be wrong. One in CHECK_EVERY files a rule skips is picked anyway; if that check brings new lessons, the
-// rule failed: it is logged with the file and the lessons it would have hidden, the user is told, and rule 2 starts
-// picking that kind again.
-export const kindOf = (rel) => `${path.posix.dirname(rel)}/*${path.posix.extname(rel)}`;
+// rule failed: it is logged with the file and the lessons it would have hidden, and the user is told.
 
-/** Whether this file write is picked, under rules 1 and 2, and which rule skips it. Updates `state.rules`.
+/** Whether this file write is picked, under rule 1, and which rule skips it. Updates `state.rules`.
  * @returns {{pick: boolean, rule?: string}} `rule` with `pick` true is a check of that rule. */
 export function fileRule(state, rel, change) {
-  const r = (state.rules ??= { changes: {}, quiet: {}, skipped: 0 });
+  const r = (state.rules ??= { changes: {}, skipped: 0 });
   const sig = hash(String(change));
-  const rule = r.changes[sig] ? "same change" : (r.quiet[kindOf(rel)] ?? 0) >= QUIET ? "nothing new" : null;
+  const rule = r.changes[sig] ? "same change" : null;
   if (!rule) { r.changes[sig] = rel; return { pick: true }; }
   r.skipped += 1;
   return { pick: r.skipped % CHECK_EVERY === 0, rule };
 }
-
-/** After a request, rule 2 starts over: the request may make a quiet kind of file worth picking again. */
-export const resetQuiet = (state) => { if (state.rules) state.rules.quiet = {}; };
 
 /** Why a request got no pick, for the first-step log, or null when it needs none: the same request was picked before,
  * and its lessons were shown then. A request is never capped, so anything else is a failure to queue it. */
@@ -218,14 +212,11 @@ export function deliver(ritual, sessionId, state, lessons) {
   if (!pending.length) return null;
   const byId = new Map((typeof lessons === "function" ? lessons() : lessons).map((l) => [l.id, l]));
   const fresh = [], labels = [];
-  const rules = (state.rules ??= { changes: {}, quiet: {}, skipped: 0 });
   for (const f of pending) {
     state.delivered.push(f);
     const done = readJson(path.join(dir, f), null);
     const ids = (done?.ids ?? []).filter((id) => byId.has(id) && !state.shown.includes(id) && !fresh.includes(id));
     if (ids.length) { fresh.push(...ids); labels.push(done.label); }
-    // Rule 2 counts, per kind of file, the picks in a row that brought nothing new; a pick that brings something resets it.
-    if (String(done?.key).startsWith("file:") && done.answered !== false) rules.quiet[kindOf(done.label)] = ids.length ? 0 : (rules.quiet[kindOf(done.label)] ?? 0) + 1;
     // A check of a rule that brings new lessons is that rule's failure.
     if (done?.check && ids.length) (state.ruleFailures ??= []).push({ rule: done.check, file: done.label, ids });
   }
@@ -250,16 +241,24 @@ export async function awaitRequest(state, { wait = WAIT_MS, poll = 200 } = {}) {
   delete state.awaiting;
   if (!(Date.now() - pending.at < STALE_MS)) return null;
   const done = String(pending.job).replace(/\.job\.json$/, ".done.json");
-  const start = Date.now();
+  const start = Date.now(), before = cpuTimes();
   while (!existsSync(done) && Date.now() - start < wait) await new Promise((r) => setTimeout(r, poll));
-  return { ms: Date.now() - start, done: existsSync(done) ? readJson(done, {}) : null };
+  const after = cpuTimes(), all = after.all - before.all;
+  // The busy CPU share during the wait, for every core; os.loadavg() is always 0 on Windows (#96).
+  const cpu = all > 0 ? Math.round(100 * (1 - (after.idle - before.idle) / all)) : 0;
+  return { ms: Date.now() - start, cpu, done: existsSync(done) ? readJson(done, {}) : null };
+}
+
+function cpuTimes() {
+  return os.cpus().reduce((a, { times: t }) => ({ idle: a.idle + t.idle, all: a.all + t.user + t.nice + t.sys + t.irq + t.idle }), { idle: 0, all: 0 });
 }
 
 /** What happened at a first step, for the log: the rule holds when the lessons were there before the step. */
 export function firstStepEntry(first, stopped) {
-  if (!first.done) return { outcome: "missed", ms: first.ms, reason: `the pick was not done after ${Math.round(first.ms / 1000)} s` };
-  if (first.done.answered === false) return { outcome: "missed", ms: first.ms, reason: first.done.error ?? "Haiku gave no answer" };
-  return { outcome: stopped ? "stopped" : "nothing new", ms: first.ms };
+  const at = { ms: first.ms, cpu: first.cpu };
+  if (!first.done) return { outcome: "missed", ...at, reason: `the pick was not done after ${Math.round(first.ms / 1000)} s` };
+  if (first.done.answered === false) return { outcome: "missed", ...at, reason: first.done.error ?? "Haiku gave no answer" };
+  return { outcome: stopped ? "stopped" : "nothing new", ...at };
 }
 
 /** Why a first step is stopped: the lessons it should have before it runs, and to do it again. */
@@ -369,6 +368,8 @@ export async function selftest() {
     const never = await awaitRequest({ awaiting: { job: path.join(ritual, "never.job.json"), at: Date.now() } }, { wait: 200, poll: 20 });
     if (!never || never.done !== null || Date.now() - t > 2000) bad.push("a pick that never finishes stops the wait at its limit");
     if (await awaitRequest({ awaiting: { job, at: Date.now() - 10 * 60000 } }) !== null) bad.push("a pick from an old turn is not waited for");
+    // How busy the machine was during the wait goes to the log, to tell slow startups under load from the rest (#96).
+    if (!(never.cpu >= 0 && never.cpu <= 100) || firstStepEntry(never, false).cpu !== never.cpu) bad.push(`a first step logs the busy CPU share during its wait: ${JSON.stringify(never)}`);
     // Every first step is logged; a missed one says why.
     const outcomes = [firstStepEntry(waited, true), firstStepEntry(waited, false), firstStepEntry(never, false), firstStepEntry({ ms: 9000, done: { answered: false, error: "Not logged in" } }, false)];
     const want = ["stopped", "nothing new", "missed: the pick was not done after", "missed: Not logged in"];
@@ -430,28 +431,26 @@ export async function selftest() {
     const s = {};
     if (!fileRule(s, "src/a.js", "colour→color").pick || fileRule(s, "src/b.js", "colour→color").rule !== "same change") bad.push("rule 1: the same change in another file is skipped");
     if (fileRule(s, "src/c.js", "something else").rule) bad.push("rule 1: a different change is picked");
-    // Rule 2: a kind of file whose picks bring nothing new is skipped, until the next request.
-    s.rules.quiet[kindOf("content/l1.mdx")] = 3;
-    if (fileRule(s, "content/l9.mdx", "new text").rule !== "nothing new" || fileRule(s, "content/sub/x.mdx", "other").rule) bad.push(`rule 2: a quiet kind is skipped, another folder is not (${kindOf("content/l1.mdx")})`);
-    resetQuiet(s);
-    if (fileRule(s, "content/l10.mdx", "newer text").rule) bad.push("rule 2: a request starts the count over");
     // One in CHECK_EVERY skips is picked anyway, as a check of the rule that skipped it.
-    const c = { rules: { changes: {}, quiet: {}, skipped: 0 } };
+    const c = { rules: { changes: {}, skipped: 0 } };
     fileRule(c, "x/a.md", "same");
     const plans = Array.from({ length: CHECK_EVERY }, (_, k) => fileRule(c, `x/b${k}.md`, "same"));
     if (plans.filter((p) => p.pick).length !== 1 || !plans.at(-1).pick || plans.at(-1).rule !== "same change") bad.push(`one in ${CHECK_EVERY} skipped files is checked: ${JSON.stringify(plans)}`);
-    // Delivery counts the quiet picks per kind, and a check that brings new lessons is its rule's failure.
+    // Picks that bring nothing new don't stop a kind of file: the rule that did (same folder and extension, after three
+    // quiet picks) hid lessons in 180 of its 256 checks in one project, and was removed (#117).
     const q = path.join(dirOf(ritual, "q"));
     mkdirSync(q, { recursive: true });
     const doneFile = (name, o) => writeFileSync(path.join(q, `${name}.done.json`), JSON.stringify({ answered: true, ...o }));
     const st = { shown: ["41"] };
     doneFile("file-1", { key: "file:content/a.mdx", label: "content/a.mdx", ids: ["41"] });
-    doneFile("file-2", { key: "file:content/b.mdx", label: "content/b.mdx", ids: [] });
+    for (const k of [2, 3, 4]) doneFile(`file-${k}`, { key: `file:content/q${k}.mdx`, label: `content/q${k}.mdx`, ids: [] });
     deliver(ritual, "q", st, lessons);
-    if (st.rules.quiet["content/*.mdx"] !== 2) bad.push(`picks with nothing new count toward rule 2: ${JSON.stringify(st.rules.quiet)}`);
-    doneFile("file-3", { key: "file:content/c.mdx", label: "content/c.mdx", ids: ["WEB-4"], check: "nothing new" });
+    const after = fileRule(st, "content/l9.mdx", "new text");
+    if (!after.pick || after.rule) bad.push(`a file is picked after quiet picks of its kind: ${JSON.stringify(after)}`);
+    // A check that brings new lessons is its rule's failure.
+    doneFile("file-5", { key: "file:content/c.mdx", label: "content/c.mdx", ids: ["WEB-4"], check: "same change" });
     deliver(ritual, "q", st, lessons);
-    if (st.rules.quiet["content/*.mdx"] !== 0 || st.ruleFailures?.[0]?.rule !== "nothing new" || st.ruleFailures[0].ids.join() !== "WEB-4" || st.ruleFailures[0].file !== "content/c.mdx") bad.push(`a check that brings new lessons is its rule's failure, and picking resumes: ${JSON.stringify(st)}`);
+    if (st.ruleFailures?.[0]?.rule !== "same change" || st.ruleFailures[0].ids.join() !== "WEB-4" || st.ruleFailures[0].file !== "content/c.mdx") bad.push(`a check that brings new lessons is its rule's failure: ${JSON.stringify(st)}`);
     // Rule 3: while a file pick runs, the next file waits in the queue; the worker then picks the queued files together.
     const r3 = dirOf(ritual, "r3");
     mkdirSync(r3, { recursive: true });

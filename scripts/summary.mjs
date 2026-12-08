@@ -51,12 +51,16 @@ export function firstSteps(entries) {
   const missed = entries.filter((x) => x.outcome === "missed");
   const waits = entries.filter((x) => x.outcome !== "missed" && typeof x.ms === "number").map((x) => x.ms).sort((a, b) => a - b);
   const lines = [`First step after a request: ${entries.length} · lessons before it ${entries.length - missed.length} (stopped with new ones ${n("stopped")}, nothing new ${n("nothing new")}) · missed ${missed.length}${waits.length ? ` · wait median ${(waits[waits.length >> 1] / 1000).toFixed(1)} s, longest ${(waits.at(-1) / 1000).toFixed(1)} s` : ""}`];
+  // Busy CPU during the wait (#96): if misses run much busier than first steps in time, the slow startups are load.
+  const cpuMedian = (list) => { const c = list.map((x) => x.cpu).filter((v) => typeof v === "number").sort((a, b) => a - b); return c.length ? `${c[c.length >> 1]}%` : null; };
+  const busyMissed = cpuMedian(missed), busyInTime = cpuMedian(entries.filter((x) => x.outcome !== "missed" && x.ms > 0));
+  if (busyMissed && busyInTime) lines.push(`  busy CPU while waiting (median): missed ${busyMissed}, in time ${busyInTime}`);
   for (const x of missed.slice(-10)) lines.push(`  ${when(x.date)} missed  ${short(x.reason, 140)}`);
   if (missed.length > 10) lines.push(`  … ${missed.length - 10} more misses in .ritual/local/log.jsonl (type "first-step")`);
   return lines;
 }
 
-/** The picker's three rules (hooks/pick.mjs): how many file picks they saved, and each time a check found one wrong. */
+/** The picker's rules (hooks/pick.mjs): how many file picks they saved, and each time a check found one wrong. */
 export function pickerRules(entries) {
   const skips = entries.filter((x) => x.type === "pick-rule"), failed = entries.filter((x) => x.type === "pick-rule-failed"), batches = entries.filter((x) => x.type === "pick-batch");
   // Skips and checks are counted apart, so each rule's skips add up to the total and its failures read against its checks.
@@ -309,10 +313,11 @@ export function selftest() {
     // Dated a second after the mark: on a fast machine an entry written in the mark's own millisecond is not after it.
     const later = new Date(Date.now() + 1000).toISOString();
     const step = (outcome, extra) => appendLine(path.join(tmp, ".ritual", "local", "log.jsonl"), { type: "first-step", session: "aaaa1111-a", outcome, ...extra, date: later });
-    step("stopped", { ms: 3000 }); step("nothing new", { ms: 0 }); step("missed", { ms: 25000, reason: "the pick was not done after 25 s" });
+    step("stopped", { ms: 3000, cpu: 20 }); step("nothing new", { ms: 0 }); step("missed", { ms: 25000, cpu: 90, reason: "the pick was not done after 25 s" });
     const fs1 = summary(tmp, { session: "aaaa1111-a" }).split("\n");
     const head = fs1.find((l) => l.startsWith("First step")) ?? "";
     if (!head.includes(": 3 · lessons before it 2 (stopped with new ones 1, nothing new 1) · missed 1") || !head.includes("wait median 3.0 s") || !fs1.some((l) => l.includes("missed  the pick was not done after 25 s"))) bad.push(`the summary counts first steps and lists each miss with why:\n${fs1.filter((l) => /first step|missed/i.test(l)).join("\n")}`);
+    if (!fs1.some((l) => l.includes("busy CPU while waiting (median): missed 90%, in time 20%"))) bad.push(`the summary compares the busy CPU of missed and in-time first steps:\n${fs1.filter((l) => /first step|cpu/i.test(l)).join("\n")}`);
     // The picker's rules: skips by rule, checks, and each failed check with the lessons it would have hidden.
     const rule = (type, extra) => appendLine(path.join(tmp, ".ritual", "local", "log.jsonl"), { type, session: "aaaa1111-a", ...extra, date: later });
     rule("pick-rule", { rule: "same change", file: "a.md", checked: false }); rule("pick-rule", { rule: "nothing new", file: "b.md", checked: false }); rule("pick-rule", { rule: "nothing new", file: "c.md", checked: true });
