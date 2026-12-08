@@ -4,7 +4,7 @@ O que vale quando um programa escreve, gera, transforma ou move arquivos e dados
 
 ### 6. A definição de negócio fica em um único lugar
 
-`from: 4a309d46` · `by: ai`
+`from: 502ef98e` · `by: ai`
 
 **A ideia.** Se a regra de “o que conta como ativo” se repete em toda consulta, as cópias vão divergir. Não é questão de se, e sim de quando.
 
@@ -12,11 +12,13 @@ O que vale quando um programa escreve, gera, transforma ou move arquivos e dados
 
 **Outro exemplo.** Um simulador de conversas de atendimento a clientes deixava, em segredo, um em cada três clientes como “fora do perfil”, com uma lista de motivos escrita no código; depois, um avaliador julgava a pessoa que treinava segundo o manual de vendas. Um dos motivos no código não estava na regra do manual. O cliente simulado se recusava a comprar por causa dele, e o avaliador culpava a pessoa por não ter descartado o cliente. O veredito media a diferença entre duas cópias da regra, e a pessoa concluiu que o simulador tinha sido feito para que ninguém conseguisse vender.
 
-**Pergunta detectora.** Se eu mudar esta definição, em quantos arquivos preciso mexer? Se for mais de um, a regra não está configurada em um só lugar. O código que monta um caso e o código que o julga leem a regra do mesmo lugar?
+**Mais um exemplo.** O agente que montava um checkout não recebeu o nome do produto. Ele leu as instruções de outra pasta do projeto, que ainda tinha o nome antigo, e o escreveu à mão no nome exibido na tela de pagamento. O dono viu isso na tela de pagamento. A correção foi ler o nome da tabela do banco de dados onde ele fica.
 
-**Sinal de alerta.** “Eu coloco aqui também, é só uma linha” · “esse número não vai mudar” · “esta lista é só para gerar casos”.
+**Pergunta detectora.** Se eu mudar esta definição, em quantos arquivos preciso mexer? Se for mais de um, a regra não está configurada em um só lugar. O código que monta um caso e o código que o julga leem a regra do mesmo lugar? Um fato que um agente vai escrever (um nome, um preço): eu disse a ele onde esse fato fica?
 
-**O que fazer.** Coloque a definição num único ponto por onde passa toda consulta, e faça todas lerem dali. Um número digitado à mão que copia um valor de outro lugar também é uma definição repetida. Um gerador de casos e o juiz dele leem o mesmo arquivo de regras, e um teste falha se o gerador produzir uma condição que esse arquivo não conhece. Antes de culpar quem foi avaliado, confira o caso contra a regra oficial.
+**Sinal de alerta.** “Eu coloco aqui também, é só uma linha” · “esse número não vai mudar” · “esta lista é só para gerar casos” · um nome, um preço ou uma data digitados à mão em código que um agente produziu.
+
+**O que fazer.** Coloque a definição num único ponto por onde passa toda consulta, e faça todas lerem dali. Um número digitado à mão que copia um valor de outro lugar também é uma definição repetida. Um gerador de casos e o juiz dele leem o mesmo arquivo de regras, e um teste falha se o gerador produzir uma condição que esse arquivo não conhece. Antes de culpar quem foi avaliado, confira o caso contra a regra oficial. Um pedido a um agente traz uma linha por fato de negócio que o trabalho precisa, com onde ele fica (“o nome do curso vem da tabela de cursos; nunca o escreva à mão”); quando o trabalho volta, procure nele esses fatos escritos à mão.
 
 **Não confundir com.** Repetir uma explicação de propósito, em material didático, não é copiar uma definição. O que não se deve copiar é a regra que calcula o valor.
 

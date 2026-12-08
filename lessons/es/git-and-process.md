@@ -86,7 +86,7 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 ### 47. Lo que se trabaja en paralelo se cruza en lo compartido
 
-`from: 28067331` · `by: ai`
+`from: ab294366` · `by: ai`
 
 **La idea.** Cuando varias personas trabajan a la vez, cada una ve bien su pieza. Lo que comparten (las pruebas, los datos, los documentos de todo el proyecto) junta sus cambios: nombres que chocan, copias que se quedan atrás, pruebas que leen el trabajo a medias de otra persona. Integrar es un trabajo, no un pegado.
 
@@ -96,11 +96,13 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 **Un ejemplo más.** Las pruebas de una rama daban «404» en una página nueva que sí existía. El puerto de pruebas, fijado en la configuración, lo tenía el servidor de la carpeta principal, que corría sus propias pruebas; esperar no lo liberaba. La solución fue un puerto que cada carpeta puede elegir con una variable de entorno, con el habitual como valor por defecto.
 
-**Pregunta detectora.** ¿Qué archivo tocan dos piezas a la vez, y quién lo integra? ¿Mi prueba lee el trabajo a medias de otra persona? ¿Qué rama tiene esta carpeta justo antes del commit, y quién más la usa? ¿Qué recurso fijo (un puerto, una base de datos de pruebas) siguen compartiendo las copias separadas?
+**Un cuarto ejemplo.** Seis lecciones de una misma historia se escribieron a la vez, y cada autor decidió de memoria qué tenía o hacía un personaje. Una dijo que un personaje «no tiene martillo» después de que la lección anterior la hacía buscarlo en su caja de herramientas; otra tenía a un personaje demasiado cansado para remar, y un cuestionario cuya respuesta correcta era que él remó. Los revisores encontraron ambas como preguntas de cuestionario con dos respuestas defendibles. En el mismo tipo de trabajo, 6 agentes dibujaron a la vez las ilustraciones de un módulo, cada uno inventando sus propias convenciones: el contorno de un personaje salió punteado, mientras la leyenda de una lección decía que lo punteado significa flecha. Y un curso nuevo que reutilizó módulos de otro le puso a su mentor el nombre de un personaje que ya tenía uno de los módulos reutilizados.
 
-**Señal de alarma.** «Cada quien probó lo suyo» · «la falla es de otra pieza» · «cada uno toca archivos distintos, no chocan» · «da 404, pero en mi navegador carga».
+**Pregunta detectora.** ¿Qué tocan dos piezas a la vez (un archivo, datos compartidos), y quién lo integra? ¿Mi prueba lee el trabajo a medias de otra persona? ¿Qué rama tiene esta carpeta antes del commit, y quién más la usa? ¿Qué recurso fijo (un puerto, una base de datos) siguen compartiendo las copias separadas?
 
-**Qué hacer.** Que lo compartido lo integre una sola persona, con un paso que se detenga si un nombre choca. Que las pruebas lean el original, no una copia. Corre las pruebas completas cuando todos terminen, o sin las piezas que siguen cambiando, y di cuáles quedaron fuera. Y guarda juntas las piezas que comparten archivos, para que cada versión guardada funcione completa. Dale a cada sesión su propia carpeta (`git worktree`), lee `git status -sb` antes de cada commit, y después de un push revisa que la rama remota tenga el commit. Las carpetas separadas siguen compartiendo lo que fija la configuración: haz que cada recurso fijo se pueda elegir con una variable, con el valor habitual por defecto, y cuando una prueba falle con «not found», averigua quién ocupa el puerto antes de tocar el código (ver la lección 27).
+**Señal de alarma.** «Cada quien probó lo suyo» · «la falla es de otra pieza» · «cada uno toca archivos distintos, no chocan» · «da 404, pero en mi navegador carga» · «cada uno tiene su propia lección, luego unificamos».
+
+**Qué hacer.** Que lo compartido lo integre una sola persona, con un paso que se detenga si un nombre choca. Que las pruebas lean el original, no una copia. Corre las pruebas completas cuando todos terminen, o sin las piezas que siguen cambiando, y di cuáles quedaron fuera. Y guarda juntas las piezas que comparten archivos, para que cada versión guardada funcione completa. Dale a cada sesión su propia carpeta (`git worktree`), lee `git status -sb` antes de cada commit, y después de un push revisa que la rama remota tenga el commit. Las carpetas separadas siguen compartiendo lo que fija la configuración: haz que cada recurso fijo se pueda elegir con una variable, con el valor habitual por defecto, y cuando una prueba falle con «not found», averigua quién ocupa el puerto antes de tocar el código (ver la lección 27). Lo que las piezas comparten sin ser un archivo (los datos de una historia, una leyenda, los nombres ya tomados) va en una hoja escrita antes de dividir el trabajo: cada autor la lee primero y agrega lo que crea, y antes de usar un nombre lo busca ahí y en cada parte prestada (ver la lección 6).
 
 ### 65. Una regla sobre cómo trabajar no tiene excepción para los pasos chicos
 
@@ -118,7 +120,7 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 ### 70. Un encargo abierto deriva hacia lo más fácil de criticar: el objetivo y el alcance van en el encargo
 
-`from: 129f524c` · `by: ai`
+`from: c5a61b04` · `by: ai`
 
 **La idea.** Cuando le preguntas a un revisor (una persona o un agente) «¿qué nos falta?» o «¿dónde está la mayor palanca?», responde lo que se ve o se critica más fácil desde donde está, no lo que querías mejorar. Si el objetivo solo vive en tu cabeza, el revisor no tiene manera de saber que lo dejó fuera.
 
@@ -128,7 +130,7 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 **Señal de alarma.** «Les doy total libertad para que vean lo que no hemos visto».
 
-**Qué hacer.** Escribe en el encargo el objetivo de quien pidió el trabajo, con sus palabras, más una línea con lo que queda fuera. Si quieres libertad para encontrar puntos ciegos, concédela dentro de ese alcance, y deja una sola línea para lo que encuentren fuera de él.
+**Qué hacer.** Escribe en el encargo el objetivo de quien pidió el trabajo, con sus palabras, más una línea con lo que queda fuera. Si quieres libertad para encontrar puntos ciegos, concédela dentro de ese alcance, y deja una sola línea para lo que encuentren fuera de él. Decirle al encargo dónde vive cada dato del negocio es la lección 6; un «encuentra todo» convertido en «los N principales» es la lección 16.
 
 ### 76. Una aprobación cubre la pieza para la que se dio
 

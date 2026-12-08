@@ -10,7 +10,7 @@ Saw a lesson's mistake happen with your model? Type `/ritual share <number>` in 
 
 | Model | Born with it | Seen again | Lessons |
 |---|---:|---:|---|
-| `claude-opus-5-5` | 43 | 27 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
+| `claude-opus-5-5` | 48 | 28 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
 | `~opus` | 46 | 5 | 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 19, 20, 21, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 50, 51, EDU-1, EDU-2, EDU-3, EDU-4 |
 | `claude-sonnet-5-5` | 5 | 6 | 19, 29, 41, 45, 46, 49, WEB-1, WEB-2, WEB-3, WEB-4, WEB-5 |
 | `~sonnet` | 9 | 0 | 41, 42, 43, 44, 45, 46, 47, 48, 49 |
@@ -111,7 +111,7 @@ The most general mistakes: different models made them.
 | [59. An event from something already replaced must not act](en/interface-and-design.md#59-an-event-from-something-already-replaced-must-not-act) | `claude-opus-5-5` 2026-10 |
 | [60. What travels as a process argument has a ceiling you don't see until it grows](en/console-and-tools.md#60-what-travels-as-a-process-argument-has-a-ceiling-you-dont-see-until-it-grows) | `claude-opus-5-5` 2026-10 |
 | [61. A helper that guesses intent from the shape of its arguments](en/scripts-and-files.md#61-a-helper-that-guesses-intent-from-the-shape-of-its-arguments) | `claude-opus-5-5` 2026-10 |
-| [62. Stopping background work means stopping whatever launches it, then proving nothing is left](en/console-and-tools.md#62-stopping-background-work-means-stopping-whatever-launches-it-then-proving-nothing-is-left) | `claude-opus-5-5` 2026-10 |
+| [62. Stopping background work means stopping whatever launches it, then proving nothing is left](en/console-and-tools.md#62-stopping-background-work-means-stopping-whatever-launches-it-then-proving-nothing-is-left) | `claude-opus-5-5` 2026-10 · `claude-opus-5-5` 2026-12 (again) |
 | [63. Before bulk-cleaning something nobody has saved, save it as it is](en/scripts-and-files.md#63-before-bulk-cleaning-something-nobody-has-saved-save-it-as-it-is) | `claude-opus-5-5` 2026-10 |
 | [64. Anchor a concept in something the reader has already experienced, not in how it is computed](en/writing-and-docs.md#64-anchor-a-concept-in-something-the-reader-has-already-experienced-not-in-how-it-is-computed) | `claude-opus-5-5` 2026-10 |
 | [65. A rule about how to work has no exception for small steps](en/git-and-process.md#65-a-rule-about-how-to-work-has-no-exception-for-small-steps) | `claude-opus-5-5` 2026-10 |
@@ -136,6 +136,11 @@ The most general mistakes: different models made them.
 | [84. Before an automatic retry, tell the error that waiting fixes from the one it doesn't](en/scripts-and-files.md#84-before-an-automatic-retry-tell-the-error-that-waiting-fixes-from-the-one-it-doesnt) | `claude-opus-5-5` 2026-11 |
 | [85. What appears on hover has to go away when the pointer leaves](en/interface-and-design.md#85-what-appears-on-hover-has-to-go-away-when-the-pointer-leaves) | `claude-opus-5-5` 2026-11 |
 | [86. When showing progress, separate what can be used from what is only written](en/writing-and-docs.md#86-when-showing-progress-separate-what-can-be-used-from-what-is-only-written) | `claude-opus-5-5` 2026-11 |
+| [87. One case of the set does not speak for the set](en/tests-and-checks.md#87-one-case-of-the-set-does-not-speak-for-the-set) | `claude-opus-5-5` 2026-12 |
+| [88. On Windows and macOS, "AR.txt" and "ar.txt" are the same file](en/console-and-tools.md#88-on-windows-and-macos-artxt-and-artxt-are-the-same-file) | `claude-opus-5-5` 2026-12 |
+| [89. Each rule that rejects says its own name](en/interface-and-design.md#89-each-rule-that-rejects-says-its-own-name) | `claude-opus-5-5` 2026-12 |
+| [90. Work scheduled after its container ends does not happen, and nothing warns](en/interface-and-design.md#90-work-scheduled-after-its-container-ends-does-not-happen-and-nothing-warns) | `claude-opus-5-5` 2026-12 |
+| [91. Run the reviewer's checklist before you call the reviewer](en/tests-and-checks.md#91-run-the-reviewers-checklist-before-you-call-the-reviewer) | `claude-opus-5-5` 2026-12 |
 | [AI-1. If you restrict where the model may write, it writes wherever you let it](en/writing-and-docs.md#ai-1-if-you-restrict-where-the-model-may-write-it-writes-wherever-you-let-it) | `claude-opus-5-5` 2026-10 |
 | [AI-2. A rule written as a checklist gets executed as a checklist, even after the other person answered](en/writing-and-docs.md#ai-2-a-rule-written-as-a-checklist-gets-executed-as-a-checklist-even-after-the-other-person-answered) | `claude-opus-5-5` 2026-10 |
 | [AI-3. A fine-tuned model also learns the edges and the background of its examples](en/numbers-and-data.md#ai-3-a-fine-tuned-model-also-learns-the-edges-and-the-background-of-its-examples) | `claude-opus-5-5` 2026-10 |

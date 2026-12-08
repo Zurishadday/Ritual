@@ -4,7 +4,7 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 ### 27. Desconfie do instrumento antes de desconfiar do sistema
 
-`from: 82624501` · `by: ai`
+`from: 9369276d` · `by: ai`
 
 **A ideia.** Se um número não mudou quando devia, ou mudou justo enquanto você olhava, desconfie nesta ordem: o cache, outro processo escrevendo na mesma tabela, a ferramenta pela qual você está olhando, e só no fim o próprio sistema.
 
@@ -16,11 +16,13 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 **Um quarto exemplo.** Logo depois que uma página foi publicada num servidor de homologação (staging), uma verificação automática relatou 528 px de estouro horizontal e avisos de acessibilidade; segundos depois, tudo passou. O site ainda servia a folha de estilo anterior. Isso aconteceu duas vezes, até a verificação passar a esperar pelo arquivo novo.
 
-**Pergunta detectora.** Estou olhando o sistema, ou um cache, uma cópia, ou uma ferramenta que guardou um retrato antigo dele ou o alterou pelo caminho?
+**Um quinto exemplo.** Na manhã seguinte a uma cadeia de build interrompida no meio, todo build falhava com “module not found” sobre fontes baixadas, o que parecia problema de rede. 3 execuções foram perdidas até que a pasta de cache do build fosse renomeada e tudo compilasse de novo: a interrupção a tinha deixado pela metade.
+
+**Pergunta detectora.** Estou olhando o sistema, ou um cache, uma cópia, ou uma ferramenta que guardou um retrato antigo dele ou o alterou pelo caminho? O que eu interrompi no meio, logo antes de isso começar a falhar?
 
 **Sinal de alerta.** “Já corrigi e continua igual” · “desta vez eu digitei certo, de verdade.” · “Acabei de publicar, posso verificar agora.”
 
-**O que fazer.** Tire uma segunda foto alguns minutos depois, antes de declarar um desastre. Se um instrumento já te enganou do mesmo jeito, troque-o em vez de continuar olhando por ele: um erro repetido não é azar, é a ferramenta errada. Um console que transforma `\n` ou `\\` pelo caminho não serve para passar código a ele: o código vai num arquivo, escrito com uma ferramenta que não o toca, e roda a partir dali. E qualquer coisa mecânica (um comando que já falhou três vezes) é bloqueada por uma proteção, e não lembrada. Antes de medir um servidor, confira qual processo ocupa a porta dele. Antes de ler o histórico de uma cópia, confira se ela é rasa (`git rev-parse --is-shallow-repository`), e se for, pergunte ao remoto. Depois de um deploy, espere até o site servir uma marca que só esta versão tem (uma classe, um texto, um parâmetro `?v=`), em um laço com limite de tentativas, antes de medir.
+**O que fazer.** Tire uma segunda foto alguns minutos depois, antes de declarar um desastre. Se um instrumento já te enganou do mesmo jeito, troque-o em vez de continuar olhando por ele: um erro repetido não é azar, é a ferramenta errada. Um console que transforma `\n` ou `\\` pelo caminho não serve para passar código a ele: o código vai num arquivo, escrito com uma ferramenta que não o toca, e roda a partir dali. E qualquer coisa mecânica (um comando que já falhou três vezes) é bloqueada por uma proteção, e não lembrada. Antes de medir um servidor, confira qual processo ocupa a porta dele. Antes de ler o histórico de uma cópia, confira se ela é rasa (`git rev-parse --is-shallow-repository`), e se for, pergunte ao remoto. Depois de um deploy, espere até o site servir uma marca que só esta versão tem (uma classe, um texto, um parâmetro `?v=`), em um laço com limite de tentativas, antes de medir. Depois de interromper um build, afaste o cache dele para o lado antes da próxima execução (ele pode ser refeito); diante de um erro estranho de build, compare a hora do cache com a última vez em que algo foi interrompido.
 
 ### 29. Confira o comando antes de entregá-lo a alguém
 
@@ -88,15 +90,17 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 ### 62. Parar trabalho em segundo plano é parar quem o lança, e depois provar que nada sobrou
 
-`from: 9276f71e` · `by: ai`
+`from: 6ce10c02` · `by: ai`
 
 **A ideia.** Trabalho longo em segundo plano geralmente tem um lançador (um script que roda as etapas uma após a outra) e processos filhos (cada etapa). Se você mata só o filho, o lançador inicia a etapa seguinte; a GPU, o disco ou a rede continuam ocupados enquanto você diz que está “parado”.
 
 **Exemplo.** Um usuário pediu para parar um treinamento de modelo que rodava durante a noite. O agente que o tinha lançado foi parado, depois o processo Python que treinava. Uma verificação encontrou outro processo Python treinando com um PID novo: o script lançador tinha passado para a etapa seguinte. Foi preciso encontrar a árvore inteira de processos, fechar o lançador e um `tail -f` que ainda seguia o log, e confirmar com `nvidia-smi` o que ainda usava a GPU.
 
+**Outro exemplo.** Uma cadeia em segundo plano de “build, rodar as verificações, tirar capturas de tela” para várias seções foi parada para não rodar sobre arquivos que estavam sendo editados. A porta foi conferida e o servidor, morto. Mesmo assim, os processos de captura continuaram e terminaram mais 2 seções.
+
 **Pergunta detectora.** Quem lançou este processo, e ele vai lançá-lo de novo se eu o fechar? Depois de pará-lo, qual comando prova que nada meu continua rodando?
 
-**Sinal de alerta.** “Matei o processo, ele está parado.”
+**Sinal de alerta.** “Matei o processo, ele está parado.” · “Conferi a porta.” · Arquivos gravados depois da parada.
 
 **O que fazer.** Feche a árvore inteira a partir do lançador (`taskkill /t /f` no Windows, matar o grupo de processos no Unix). Depois, procure entre os processos em execução, pela linha de comando, qualquer coisa que tenha sobrado daquele trabalho, e confira o recurso (GPU, porta, trava de arquivo) até que esteja livre; diga “parado” só depois dessa verificação (ver a lição 38). Na concepção, dê ao trabalho uma parada limpa (um arquivo `STOP` que ele verifica antes de cada etapa), e faça o lançador parar quando uma etapa for morta, em vez de passar para a seguinte.
 
@@ -169,3 +173,17 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 **Sinal de alerta.** “É só a inicialização” · os mesmos segundos perdidos em cada chamada.
 
 **O que fazer.** Dê ao processo filho a entrada de que ele precisa e feche-a, ou ignore-a (`stdio: ["ignore", "pipe", "pipe"]` no Node, `stdin=subprocess.DEVNULL` no Python, `< /dev/null` em um shell). Leia a saída de erro dele uma vez antes de medir a velocidade. Fixe as opções de inicialização em um teste, para que uma mudança futura não abra a entrada de novo. Um comando que funciona no shell e falha no código é a lição 78.
+
+### 88. No Windows e no macOS, “AR.txt” e “ar.txt” são o mesmo arquivo
+
+`from: 3ceae570` · `by: ai`
+
+**A ideia.** Os discos do Windows, e os do macOS por padrão, ignoram a diferença entre maiúsculas e minúsculas nos nomes dos arquivos. 2 nomes que diferem só nisso apontam para o mesmo arquivo: apagar um apaga o outro, e gravar um sobrescreve o outro.
+
+**Exemplo.** Um comando salvou 2 URLs em `AR.txt` e `PE.txt`, e no fim apagou alguns arquivos temporários antigos chamados `ar.txt` e `pe.txt`. Quando as URLs foram lidas em seguida, os arquivos tinham sumido: o apagamento os tinha levado. Foi preciso gerá-los de novo.
+
+**Pergunta detectora.** Este comando usa dois nomes que diferem só em maiúsculas e minúsculas? No disco onde ele roda, eles são o mesmo arquivo?
+
+**Sinal de alerta.** Um arquivo que você “acabou de criar” some depois de um `rm` ou `mv` com um nome parecido.
+
+**O que fazer.** Use nomes que diferem por mais que maiúsculas e minúsculas, ou imprima a saída direto em vez de salvá-la. Se um arquivo sumiu depois de um apagamento, verifique primeiro se o nome dele diferia só em maiúsculas e minúsculas. Uma diferença entre máquinas, maiúsculas incluídas, é a lição 55; duas coisas sob um mesmo nome, o erro inverso, é a lição 2.

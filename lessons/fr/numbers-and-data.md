@@ -24,7 +24,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 ### 2. Deux choses qui portent le même nom ne sont pas la même chose
 
-`from: 229af8ff` · `by: ai`
+`from: 5e58faa1` · `by: ai`
 
 **L'idée.** « Client actif », « date », « le chef », « le seuil » : le même mot cache souvent deux définitions. Quand deux rapports ne concordent pas, c'est presque toujours cela.
 
@@ -38,11 +38,13 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 **Un cinquième exemple.** Six scripts de leçons affirmaient que « le portail mélange l'ordre des options ». C'était vrai pour le quiz, pas pour l'exercice de tri, qui affiche ses cartes dans l'ordre écrit, regroupées par réponse, si bien qu'on pouvait les deviner par leur position. Et l'exercice de mise en ordre prend l'ordre écrit comme réponse : des blocs recopiés mélangés depuis le script rendaient impossible de terminer pour un apprenant qui avait pourtant bien construit la phrase. Un relecteur qui a lu le code de chaque composant a trouvé les deux.
 
-**Question détectrice.** Existe-t-il une règle vraie pour l'une des deux choses et fausse pour l'autre ? Et si je combine deux chiffres dans un même calcul, viennent-ils du même univers, de la même échelle et de la même période ? Quand « le système » fait quelque chose : dans quel composant, et dans ses composants frères ?
+**Un sixième exemple.** Une cohorte a été répartie en deux sessions hebdomadaires, le mercredi et le samedi. La page d'accueil, les cartes d'options et le formulaire d'inscription disaient « Démarre lundi le 14 », le jour où le premier module se débloque, avec l'heure de chaque session, mais nulle part « première session : mercredi 16 / samedi 19 ». Le propriétaire a dû le signaler.
 
-**Signal d'alarme.** « C'est la même date » · « la vue filtre déjà » · « ce sont tous les deux en pesos ».
+**Question détectrice.** Existe-t-il une règle vraie pour l'une des deux choses et fausse pour l'autre ? Et si je combine deux chiffres, viennent-ils du même univers, de la même échelle et de la même période ? Quand « le système » fait quelque chose : dans quel composant, et dans ses composants frères ? La date affichée est-elle celle autour de laquelle la personne organise ses projets ?
 
-**Que faire.** Donnez à chaque variante un nom différent dans le code et à l'écran, même si c'est laid. Et avant de diviser ou de soustraire deux chiffres provenant de sources différentes, notez d'où vient chacun : si un résultat sort identique dans tous les cas (ils perdent tous, ils gagnent tous), soupçonnez l'échelle avant le métier. Quand un chiffre vient d'un champ ou d'un comptage, lisez comment il est calculé (sa documentation ou son code) et écrivez l'unité à côté du nombre : « 19 blocs », et non « 23 lignes ». Quand c'est un nom qui correspond à deux fiches (un titre, une étiquette), ajoutez une clé que seule la bonne peut avoir, comme son auteur ou son identifiant, avant d'agir sur la correspondance. Pour obtenir le chiffre d'une deuxième façon, voir la leçon 12. Une phrase sur ce que fait « le système » nomme le composant, vérifié dans son code (« le quiz mélange ; le tri non » ; voir la leçon 38).
+**Signal d'alarme.** « C'est la même date » · « la vue filtre déjà » · « ce sont tous les deux en pesos » · « La date de début est déjà sur la page. »
+
+**Que faire.** Donnez à chaque variante un nom différent dans le code et à l'écran, même si c'est laid. Et avant de diviser ou de soustraire deux chiffres provenant de sources différentes, notez d'où vient chacun : si un résultat sort identique dans tous les cas (ils perdent tous, ils gagnent tous), soupçonnez l'échelle avant le métier. Quand un chiffre vient d'un champ ou d'un comptage, lisez comment il est calculé (sa documentation ou son code) et écrivez l'unité à côté du nombre : « 19 blocs », et non « 23 lignes ». Quand c'est un nom qui correspond à deux fiches (un titre, une étiquette), ajoutez une clé que seule la bonne peut avoir, comme son auteur ou son identifiant, avant d'agir sur la correspondance. Pour obtenir le chiffre d'une deuxième façon, voir la leçon 12. Une phrase sur ce que fait « le système » nomme le composant, vérifié dans son code (« le quiz mélange ; le tri non » ; voir la leçon 38). Là où une personne choisit parmi des options, chaque option affiche la date sur laquelle la personne organise ses projets (sa première session, et non le début du cours), tirée du planning sur lequel tourne le système, dans chaque endroit qui la propose (voir la leçon 8).
 
 ### 3. La période en cours est toujours incomplète
 
@@ -108,7 +110,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 ### 36. Mesurer avant d'écrire
 
-`from: 086f1f80` · `by: ai`
+`from: 7f939dd3` · `by: ai`
 
 **L'idée.** Chaque chiffre d'un document provient d'une mesure datée et sourcée, et non de la mémoire ou d'une version antérieure du document.
 
@@ -126,7 +128,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 **Signal d'alarme.** « C'est le chiffre qu'on avait déjà » · « ça sort à peu près ça » · « on voit bien qu'ils passent tous » · « c'est à peu près ce que dit la source » · Une affirmation déplacée vers un endroit plus visible (le haut d'une page, un graphique, une publication) sans être relue par rapport à sa source.
 
-**Que faire.** Avant d'écrire un chiffre, mesurez-le à nouveau et notez à côté quelles données et quelle date l'ont fourni. Les mots de quantité (« presque », « plus de », « la plupart ») sont des chiffres déguisés : mesurez-les de la même façon. Et si une image contient des calculs, faites en sorte que le même script qui la dessine fasse le calcul. À côté d'une affirmation sourcée, reprenez aussi la portée de la source : qui l'a mesurée, sur quelle population, à quelle date et, pour une enquête, la question posée ; un mot absolu que la source n'a pas est retiré. Ce que vous n'avez pas trouvé se dit en votre nom (« nous n'avons trouvé aucune étude »), et une recommandation sans source se signe (« nous recommandons »). Un chiffre copié d'un texte jumeau, ou raconté par un personnage inventé, est mesuré à nouveau sur les données de ce texte ; un coût se calcule à partir du relevé de chaque élément, et non d'un tarif unique pour tous.
+**Que faire.** Avant d'écrire un chiffre, mesurez-le à nouveau et notez à côté quelles données et quelle date l'ont fourni. Les mots de quantité (« presque », « plus de », « la plupart ») sont des chiffres déguisés : mesurez-les de la même façon. Et si une image contient des calculs, faites en sorte que le même script qui la dessine fasse le calcul. À côté d'une affirmation sourcée, reprenez aussi la portée de la source : qui l'a mesurée, sur quelle population, à quelle date et, pour une enquête, la question posée ; un mot absolu que la source n'a pas est retiré. Ce que vous n'avez pas trouvé se dit en votre nom (« nous n'avons trouvé aucune étude »), et une recommandation sans source se signe (« nous recommandons »). Un chiffre copié d'un texte jumeau, ou raconté par un personnage inventé, est mesuré à nouveau sur les données de ce texte ; un coût se calcule à partir du relevé de chaque élément, et non d'un tarif unique pour tous. Une recherche limitée aux « principales » et présentée comme complète relève de la leçon 16.
 
 ### 50. Si deux explications prédisent la même chose, votre exemple ne tranche pas entre elles
 

@@ -58,7 +58,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 16. Le filtre de votre contrôle exclut généralement exactement ce qui compte
 
-`from: fdb6779a` · `by: ai`
+`from: 0951f89e` · `by: ai`
 
 **L'idée.** Chaque revue automatique filtre ce qui est « pertinent », et ce filtre peut la rendre aveugle précisément là où se trouve le problème.
 
@@ -70,11 +70,13 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Un quatrième exemple.** Une analyse d'accessibilité d'une bannière de consentement était limitée à un identifiant écrit de mémoire, qui appartenait au titre de la bannière. Elle a signalé zéro problème pour ce titre ; les boutons et la case à cocher n'ont jamais été analysés. Le problème n'est apparu que parce que, dans le même script, la recherche des boutons à l'intérieur de ce sélecteur a renvoyé une liste vide. Dans la même session, un filtre sur un journal de serveur cherchait le mot « cron », mais les lignes d'exécution planifiée affichent la planification (`*/5 * * * *`) : le résultat est revenu vide et se lisait presque comme « la tâche n'a pas tourné » (voir la leçon 1).
 
-**Question détectrice.** Que laisse de côté mon filtre ? Notez-le avant de croire le résultat. Et combien en a-t-il sélectionné ? Zéro n'est pas une réussite. Ce qu'il a sélectionné est-il bien ce que je voulais, et ai-je copié le sélecteur depuis la page ou de mémoire ?
+**Un cinquième exemple.** Pour trouver quelles leçons d'un cours en ligne avaient besoin d'une animation explicative, un agent a reçu la consigne « 12 à 20 entrées, par priorité ». Il a lu 24 leçons sur 139 en profondeur, et les autres seulement d'après leurs titres, et l'a dit dans son rapport. La liste a été livrée comme l'analyse, et le propriétaire a dû demander pourquoi un manque évident n'y figurait pas. Un second tour, sans plafond, avec neuf agents qui listaient chacun les fichiers lus en entier, a trouvé 340 concepts. Dans un autre projet, six leçons ont été rédigées dans un dossier temporaire que le validateur ne lit jamais, et sont arrivées avec 5 échecs qu'il aurait attrapés.
 
-**Signal d'alarme.** « Il a trouvé 48 différences, j'ai déjà la liste » · « le test passe par toutes » · « l'exécution filtrée a réussi ». · « 0 problème » dans une analyse dont je n'ai pas compté la sélection.
+**Question détectrice.** Que laisse de côté mon filtre ? Notez-le avant de croire le résultat. Et combien en a-t-il sélectionné ? Zéro n'est pas une réussite. Ce qu'il a sélectionné est-il bien ce que je voulais, et ai-je copié le sélecteur depuis la page ou de mémoire ? Ai-je plafonné un « tout trouver » (top N, par priorité) ?
 
-**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44). Avant de croire une vérification restreinte, affichez combien d'éléments ou de lignes elle a prises et l'un d'eux (sa balise ou son texte), avec le sélecteur ou le mot recopié de la page ou d'une vraie ligne de sortie (voir la leçon 29).
+**Signal d'alarme.** « Il a trouvé 48 différences, j'ai déjà la liste » · « le test passe par toutes » · « l'exécution filtrée a réussi ». · « 0 problème » dans une analyse dont je n'ai pas compté la sélection. · « J'ai relu X sur Y en profondeur », transmis sans le Y.
+
+**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44). Avant de croire une vérification restreinte, affichez combien d'éléments ou de lignes elle a prises et l'un d'eux (sa balise ou son texte), avec le sélecteur ou le mot recopié de la page ou d'une vraie ligne de sortie (voir la leçon 29). Un dossier est aussi un filtre : un travail rédigé hors du dossier qu'un validateur lit n'a jamais été validé, donc lancez-le là-bas avant de le remettre. Un plafond l'est aussi : pour un balayage, demandez tout et hiérarchisez ensuite vous-même ; chaque agent indique combien d'éléments il a lus en entier sur le total, et une couverture partielle se dit au moment de présenter le résultat, ou le reste est réparti sur davantage d'agents.
 
 ### 17. Du code qui compile n'est pas du code qui s'exécute
 
@@ -150,17 +152,19 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 55. Le vert sur votre machine n'est que le verdict d'une seule machine
 
-`from: 4bc0daad` · `by: ai`
+`from: f61d172a` · `by: ai`
 
 **L'idée.** Un contrôle qui a réussi là où vous l'avez lancé prouve seulement que le travail tient sur cette machine : son système, sa vitesse, son horloge, son fuseau horaire, ses noms de fichiers. Là où le travail tournera vraiment (un autre système, un serveur, la CI, l'ordinateur de l'utilisateur), l'un de ces éléments peut différer, et le même contrôle peut échouer là-bas alors qu'il réussit ici.
 
 **Exemple.** Le test d'un résumé a réussi sur la machine Windows du développeur et a été poussé, six commits d'affilée. Sur les runners Linux de la CI, il échouait à chaque fois : les machines étaient assez rapides pour écrire une entrée dans la même milliseconde que la marque que le test venait d'écrire, donc « après la marque » l'excluait. Le verdict local était lu à chaque fois ; celui des autres machines attendait dans un courriel jusqu'à ce que l'utilisateur le trouve.
 
-**Question détectrice.** Où cela tournera-t-il vraiment, et mon contrôle y a-t-il tourné, ou seulement ici ? Si un verdict venant de là-bas existe (CI, serveur de préproduction, appareil de l'utilisateur), l'ai-je lu avant de dire que ça fonctionne ?
+**Un autre exemple.** Un site construit sans problème dans le dossier de travail a échoué dans le dossier d'où il était déployé, avec une erreur sur une police web. Le premier dossier avait un cache de compilation de quelques jours et n'avait jamais téléchargé la police à nouveau ; l'autre a tout construit depuis zéro et a rencontré un bogue du compilateur. Cela ressemblait à « l'autre dossier est mal configuré ».
 
-**Signal d'alarme.** « Ça marche chez moi », ou un push suivi de la tâche suivante alors que la CI tourne encore ou est en échec. Tout ce qui dépend du temps, de l'ordre, de la vitesse, de la casse des noms de fichiers, des séparateurs de chemins, des fins de ligne, de la locale ou du fuseau horaire.
+**Question détectrice.** Où cela tournera-t-il vraiment, et mon contrôle y a-t-il tourné, ou seulement ici ? Si un verdict venant de là-bas existe (CI, serveur de préproduction, appareil de l'utilisateur), l'ai-je lu avant de dire que ça fonctionne ? Est-ce qu'il a tourné depuis zéro, sans mon cache, comme le déploiement le fait ?
 
-**Que faire.** Nommez les machines où le travail tourne et obtenez un verdict de chacune : lisez la CI jusqu'au bout après un push (chaque job, pas seulement le premier vert), lancez sur le serveur ou sur une copie de celui-ci, ou demandez le résultat à l'utilisateur. Un échec sur l'une d'elles est réel, même s'il n'apparaît jamais ici : reproduisez-le ici en forçant la différence (une date fixe, une horloge rapide, un chemin sensible à la casse) avant de le corriger, et corrigez l'hypothèse, pas la machine.
+**Signal d'alarme.** « Ça marche chez moi », ou un push suivi de la tâche suivante alors que la CI tourne encore ou est en échec. Tout ce qui dépend du temps, de l'ordre, de la vitesse, de la casse des noms de fichiers, des séparateurs de chemins, des fins de ligne, de la locale ou du fuseau horaire. Le même commit passe dans un dossier et échoue dans un autre.
+
+**Que faire.** Nommez les machines où le travail tourne et obtenez un verdict de chacune : lisez la CI jusqu'au bout après un push (chaque job, pas seulement le premier vert), lancez sur le serveur ou sur une copie de celui-ci, ou demandez le résultat à l'utilisateur. Un échec sur l'une d'elles est réel, même s'il n'apparaît jamais ici : reproduisez-le ici en forçant la différence (une date fixe, une horloge rapide, un chemin sensible à la casse) avant de le corriger, et corrigez l'hypothèse, pas la machine. Une construction depuis zéro est une de ces machines : avant de dire que la construction marche, lancez-la sans le cache (dans une copie du dossier, mettez le cache de côté ; ne supprimez jamais celui de quelqu'un d'autre).
 
 ### 71. Une note moyenne laisse passer l'unique erreur qui compte
 
@@ -192,17 +196,47 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 74. Si le score vient des cas sur lesquels vous avez ajusté, il mesure à quel point vous les avez mémorisés
 
-`from: 33f0d9bf` · `by: ai`
+`from: 546bb328` · `by: ai`
 
 **L'idée.** Quand vous ajustez quelque chose (un prompt, des règles, des seuils) en regardant les erreurs de certains cas, puis que vous le mesurez sur ces mêmes cas, le score monte même si rien de général n'a été appris. Si vous recopiez en plus des lignes de ces cas dans les consignes comme exemples, l'examen porte déjà ses réponses.
 
 **Exemple.** Un assistant IA a été ajusté sur six versions en ne regardant que deux conversations d'entraînement, et a atteint 92.5%. Ses consignes contenaient, comme exemples, quatre lignes tirées de ces mêmes conversations. Sur une conversation qu'il n'avait jamais vue, il a obtenu 64%. Avec un ensemble de dix conversations, dont quatre réservées à la seule mesure, la version suivante a progressé sur les cas d'ajustement (de 62% à 67%) et n'a pas progressé sur les cas réservés (de 64.8% à 60.2%, sur quatre conversations).
 
-**Question détectrice.** Ce score vient-il de cas que j'ai aussi utilisés pour décider du changement, ou qui vivent dans les consignes comme exemples ? Y a-t-il des cas réservés que personne n'a regardés pendant l'ajustement ?
+**Un autre exemple.** Un agent a corrigé les règles de motifs qui notent les réponses libres des apprenants dans deux leçons, puis a écrit 40 phrases « à l'aveugle » pour le contrôle : les 40 sont passées, et il a reconnu qu'il connaissait déjà les règles. Un second agent n'a lu que ce que voit l'apprenant, a écrit ce qu'il attendait avant d'ouvrir les règles, et a écrit 48 phrases : 3 étaient des phrases fausses que les règles acceptaient comme justes.
 
-**Signal d'alarme.** « C'est à 92%, mesuré sur les cas habituels. » · « J'ajoute ce cas comme exemple pour qu'il l'obtienne. »
+**Question détectrice.** Ce score vient-il de cas que j'ai aussi utilisés pour décider du changement, ou qui vivent dans les consignes comme exemples ? Y a-t-il des cas réservés que personne n'a regardés pendant l'ajustement, écrits par quelqu'un qui n'a pas ajusté ?
 
-**Que faire.** Dès le départ, séparez les cas d'ajustement des cas réservés à la seule mesure, et variez-les. Les changements ne viennent que du premier ensemble, et ne restent que si le score du second monte. Aucun exemple dans les consignes ne vient d'un cas de l'ensemble ; les exemples sont inventés. Chaque regard porté sur les cas réservés en use un peu : après plusieurs regards, construisez-en de nouveaux. Choisir un réglage sur ses échantillons extrêmes est la leçon 67 ; un exercice qui porte ses propres réponses, c'est EDU-2.
+**Signal d'alarme.** « C'est à 92%, mesuré sur les cas habituels. » · « J'ajoute ce cas comme exemple pour qu'il l'obtienne. » · « Tout est passé sans réglage », dit par celui qui vient de régler.
+
+**Que faire.** Dès le départ, séparez les cas d'ajustement des cas réservés à la seule mesure, et variez-les. Les changements ne viennent que du premier ensemble, et ne restent que si le score du second monte. Aucun exemple dans les consignes ne vient d'un cas de l'ensemble ; les exemples sont inventés. Chaque regard porté sur les cas réservés en use un peu : après plusieurs regards, construisez-en de nouveaux. Choisir un réglage sur ses échantillons extrêmes est la leçon 67 ; un exercice qui porte ses propres réponses, c'est EDU-2. Les cas réservés sont écrits par quelqu'un qui n'a pas ajusté, qui note le résultat attendu de chacun avant de voir le contrôle ; s'il n'y a personne d'autre, mettez du temps et une autre tâche entre les deux, et dites-le en rapportant (voir la leçon 28).
+
+### 87. Un seul cas de l'ensemble ne parle pas pour l'ensemble
+
+`from: e6539178` · `by: ai`
+
+**L'idée.** Quand ce que voit l'utilisateur dépend d'un attribut de lui (pays, langue, navigateur, devise), tester une seule valeur ne prouve que cette valeur. Un fournisseur peut couvrir certaines valeurs et en laisser d'autres de côté, sans rien signaler.
+
+**Exemple.** Pour savoir si les acheteurs d'une région verraient le paiement dans leur devise locale, un pays a été testé et affichait sa devise locale. La personne a demandé pourquoi celui-là seulement. En essayant les 18 pays, on a vu que trois affichaient encore la devise du vendeur : le fournisseur de paiement ne convertit pas vers la leur. Il a fallu les facturer en dollars américains à la place.
+
+**Question détectrice.** De quel attribut de l'utilisateur ce résultat dépend-il ? Ai-je essayé chaque valeur que mes utilisateurs apportent, ou une seule en supposant les autres ? Lesquelles le fournisseur pourrait-il ne pas couvrir ?
+
+**Signal d'alarme.** « Ça marche pour X, donc ça marche pour tout le monde. »
+
+**Que faire.** Listez les valeurs qu'apportent vos utilisateurs, essayez chacune (ou une par groupe que le fournisseur traite différemment), et présentez le résultat sous forme de tableau, valeur par valeur. Le même contrôle entre machines relève de la leçon 55, entre dispositions de clavier de la leçon 57 ; un réglage choisi sur un échantillon relève de la leçon 67.
+
+### 91. Lancez la liste de contrôle du relecteur avant d'appeler le relecteur
+
+`from: eab7af38` · `by: ai`
+
+**L'idée.** Quand un relecteur coûteux applique toujours la même liste de contrôle et que la moitié peut se compter (l'option la plus longue, un mot que seule la bonne réponse contient, un gras non fermé, un exemple qui répète une autre réponse), un script exécute cette moitié avant d'appeler le relecteur.
+
+**Exemple.** Un tour de relecture d'un module de six leçons a mobilisé 15 agents et environ 2,6 millions de jetons. La plupart des corrections obligatoires figuraient déjà dans la liste fixe du relecteur : une bonne option 20 % plus longue que les autres, l'exemple d'un tour identique à une réponse ultérieure, un marqueur de gras cassé. Un script de 100 lignes calibré sur ces versions attrape les trois erreurs et laisse passer leurs corrections.
+
+**Question détectrice.** Parmi ce que le relecteur va chercher, qu'est-ce qu'un script peut trouver en premier ? L'ai-je lancé sur ce que je remets, dans le dossier où il vivra ?
+
+**Signal d'alarme.** « Le relecteur va attraper ça » · un brouillon qui n'a jamais rencontré le validateur parce que « ce n'est pas encore en place ».
+
+**Que faire.** Transformez chaque élément comptable de la liste du relecteur en script, calibrez-le sur de vraies versions qui avaient l'erreur et sur leurs corrections, et faites-le passer, pour celui qui écrit comme pour celui qui corrige, jusqu'à 0 constat avant de remettre. Qu'il affiche combien d'éléments il a vérifiés, et qu'il échoue si ce nombre est nul. Calibrer un contrôle sur la vraie erreur relève de la leçon 13 ; un dossier que le validateur ne lit pas relève de la leçon 16.
 
 ### EDU-1. Si la réponse est la même sans la compétence, l'exercice ne la mesure pas
 

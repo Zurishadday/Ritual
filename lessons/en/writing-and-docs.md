@@ -16,11 +16,13 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **A fourth example.** While a story was being designed with a person, they changed a core premise of its world. In the same answer, a plot option drafted under the old premise was recommended, and it contradicted the new one; the person had to point it out.
 
-**Detector question.** What other texts say the same thing as what I just removed? When two numberings coexist, does each citation say which list it uses? When a premise changes, which options drafted on the old one am I still recommending?
+**A fifth example.** A course's lessons moved from a step-by-step web player with audio into a game with no audio and no numbered steps. Hints and feedback were copied as they were: 73 of them said "listen again" or "check the calendar in step 5". No test noticed for four modules; a reviewer did, and then a test that searched every game text for those words found them all. In another project, a new course reused 10 of 12 modules of an existing one, and four reused lessons said "as you saw in module 4" or "module 6", which were not borrowed.
 
-**Warning sign.** "I already removed the chart." · "The numbers are the same." · "That option was already well thought out, I'm just adapting it."
+**Detector question.** What other texts say the same thing as what I just removed? When two numberings coexist, does each citation say which list it uses? When a premise changes, which options drafted on the old one am I still recommending? What did the move leave behind that kept texts still name?
 
-**What to do.** Search by topic, not by identifier. Echoes don't have a variable name. When two numberings coexist, cite with a prefix that names the list ("v2 #46", "library #46"), and search every citation of the changed range in every file, not only in the one you renumbered (see lesson 8). When the base of a proposal changes, write the new premise in one line and, under it, each piece built on the old one with "fits" or "doesn't fit"; recommend only the ones that fit, and rebuild the rest from the new premise.
+**Warning sign.** "I already removed the chart." · "The numbers are the same." · "That option was already well thought out, I'm just adapting it." · "I copy it as is, it was already reviewed."
+
+**What to do.** Search by topic, not by identifier. Echoes don't have a variable name. When two numberings coexist, cite with a prefix that names the list ("v2 #46", "library #46"), and search every citation of the changed range in every file, not only in the one you renumbered (see lesson 8). When the base of a proposal changes, write the new premise in one line and, under it, each piece built on the old one with "fits" or "doesn't fit"; recommend only the ones that fit, and rebuild the rest from the new premise. When content moves to another medium or into a new whole, list what the old one had and the new one lacks (audio, numbered steps, buttons, the modules left out), turn that list into a search over every text, and run it on what was already moved (see lesson 76).
 
 ### 37. Document what's there, not what you wish were there
 
@@ -114,11 +116,15 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **One more example.** A beginners' lesson asked, in one sentence, to select a column, click its letter and choose a sort command from a spreadsheet's Data menu, largest first: four actions, and no video or image of that menu anywhere in the course. The reviewer passed it: a written menu path counted as taught. The course owner found it; with the rule changed, the same reviewer flagged twelve more steps in that module.
 
-**Detector question.** In my first example, how many things are new to someone who knows nothing? Has every symbol, every word, every button name and every action I ask for been taught (an action in a tool: seen) before? Does one word name two things? Does a notice name something not yet taught?
+**A fourth example.** Five prototypes of practice games for a beginners' data course were not understood by the course owner: each asked the learner to use an unfamiliar control to do a new calculation about a new idea. Rebuilt with a visible goal, one action per level, a slider with the result updating live, and a before-and-after view of the table, they were understood at once.
 
-**Warning sign.** "Anyone gets that" · "it's just one line" · "it's the usual word." · "The notice explains it." · "It already gives the menu path."
+**A fifth example.** A beginners' video explained why two dates can be subtracted. It said the spreadsheet counts days from an origin date in the 19th century and showed that a date from this year is "day 45 thousand and something". Two reviewers approved it. The course owner watched it and said it answered one doubt by creating another. It was rewritten with the idea alone: inside, a date is a day counter; from the 15th to the 20th it goes up five times, so the subtraction gives 5.
 
-**What to do.** Before writing, list what your example takes for granted (symbols, words, clicks, things the learner should have built already) and teach those first: one new idea at a time, each symbol explained the first time it appears. Search for each word that matches a button's name, and each action you ask for, the way you search for a symbol. If possible, let an automatic check compare what each example uses with what was already taught. Read the interface's notices and hints in the order the learner meets them, and search for each name they use the way you search for a symbol. Give each thing one name and keep it (see lesson 2). An action in a real tool counts as taught only once the learner has seen it (a video, a drawing or an image of that screen): cite where, and ask for one action per line, with what they will see after it (see lesson 58).
+**Detector question.** In my first example or level, how many things are new to a beginner, controls included? Has every symbol, every word, every button name and every action I ask for been taught (an action in a tool: seen) before? Does one word name two things? Does a notice name something not yet taught?
+
+**Warning sign.** "Anyone gets that" · "it's just one line" · "it's the usual word." · "The notice explains it." · "It already gives the menu path." · "The instructions explain it." · A big, exact number that "looks real".
+
+**What to do.** Before writing, list what your example takes for granted (symbols, words, clicks, things the learner should have built already) and teach those first: one new idea at a time, each symbol explained the first time it appears. Search for each word that matches a button's name, and each action you ask for, the way you search for a symbol. If possible, let an automatic check compare what each example uses with what was already taught. Read the interface's notices and hints in the order the learner meets them, and search for each name they use the way you search for a symbol. Give each thing one name and keep it (see lesson 2). An action in a real tool counts as taught only once the learner has seen it (a video, a drawing or an image of that screen): cite where, and ask for one action per line, with what they will see after it (see lesson 58). In an exercise or a game, count what is new on each level, the control included; if more than one thing is, add a level before it, keep the goal in view, and make every action change something on screen right away (see lesson 32). An exact figure or an internal detail (an origin date, a code) that the idea doesn't need is one more new thing: show the idea with small numbers the learner can check, and give the detail its own step with its reason, or leave it out.
 
 ### 52. Write about a fast-moving tool from today's practice, not from memory
 
@@ -200,11 +206,13 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **Example.** After several days of work, a report said "all 16 chapters, approved". The owner asked to see the game for those chapters and was shown an old page and a single prototype level. They got lost ("how much have you worked? I want to see the game"): what was approved were scripts on paper, and only that one level had been built.
 
-**Detector question.** Of what I call "done", what can be opened and used today, and what is only written? Did I say it in those words before being asked to see it?
+**Another example.** Twelve videos were approved, placed in their lessons, and the branch was merged; the report said "ready". The deploy command, run without options, had published to the test environment, and on the real site the section holding the videos was closed on purpose. The owner said: "if it isn't in production it doesn't help me; it isn't done, it goes to pending".
 
-**Warning sign.** "All 16 are done" · "it's approved" without saying what form it has · showing an old version to illustrate a new one.
+**Detector question.** Of what I call "done", what can be opened and used today, and what is only written? Did I say it in those words before being asked to see it? Did I open it at the address the person uses, in the environment my deploy printed?
 
-**What to do.** In each progress report, one row per layer: what is written, what is built and what can be used, with the link to what can be used. If an old version is shown to give an idea, say so before showing it. Describing a system as it works today is lesson 37; one word with two meanings is lesson 2; the verb that tells an intention from a measurement is lesson 19.
+**Warning sign.** "All 16 are done" · "it's approved" without saying what form it has · showing an old version to illustrate a new one · "ready" right after merging a branch · a deploy command with no environment name.
+
+**What to do.** In each progress report, one row per layer: what is written, what is built and what can be used, with the link to what can be used. If an old version is shown to give an idea, say so before showing it. Describing a system as it works today is lesson 37; one word with two meanings is lesson 2; the verb that tells an intention from a measurement is lesson 19. For a published site, usable means seen working at the real address: read the environment the deploy printed and request the page there. Anything short of that is "partial", written down as pending that same turn, with what blocks it (see lessons 18 and 27).
 
 ### AI-1. If you restrict where the model may write, it writes wherever you let it
 

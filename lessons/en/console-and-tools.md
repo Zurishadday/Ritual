@@ -16,11 +16,13 @@ What applies when you run commands, servers, tests, or captures, and when the to
 
 **A fourth example.** Right after a page was deployed to a staging server, an automated check reported 528 px of horizontal overflow and accessibility warnings; seconds later everything passed. The site was still serving the previous stylesheet. It happened twice before the check waited for the new file.
 
-**Detector question.** Am I looking at the system, or at a cache, a copy, or a tool that kept an old snapshot of it or changed it along the way?
+**A fifth example.** The morning after a build chain was stopped mid-way, every build failed with "module not found" about downloaded fonts, which looked like a network problem. Three runs were lost before the build cache folder was renamed and everything compiled again: the stop had left it half-written.
+
+**Detector question.** Am I looking at the system, or at a cache, a copy, or a tool that kept an old snapshot of it or changed it along the way? What did I cut half-way just before this started failing?
 
 **Warning sign.** "I already fixed it and it's still the same" · "this time I really did type it right." · "I just deployed it, I can check now."
 
-**What to do.** Take a second snapshot a few minutes later before you declare a disaster. If an instrument has already failed you the same way, replace it instead of watching it: a repeated slip isn't bad luck, it's the wrong tool. A console that transforms `\n` or `\\` along the way is no good for passing it code: the code goes in a file, written with a tool that doesn't touch it, and runs from there. And anything mechanical (a command that has already failed three times) gets blocked by a guard, not remembered. Before measuring a server, check which process holds its port. Before reading the history of a copy, check whether it is shallow (`git rev-parse --is-shallow-repository`), and if it is, ask the remote. After a deploy, wait until the site serves a marker only this version has (a class, a text, a `?v=` query), in a loop with an attempt limit, before measuring.
+**What to do.** Take a second snapshot a few minutes later before you declare a disaster. If an instrument has already failed you the same way, replace it instead of watching it: a repeated slip isn't bad luck, it's the wrong tool. A console that transforms `\n` or `\\` along the way is no good for passing it code: the code goes in a file, written with a tool that doesn't touch it, and runs from there. And anything mechanical (a command that has already failed three times) gets blocked by a guard, not remembered. Before measuring a server, check which process holds its port. Before reading the history of a copy, check whether it is shallow (`git rev-parse --is-shallow-repository`), and if it is, ask the remote. After a deploy, wait until the site serves a marker only this version has (a class, a text, a `?v=` query), in a loop with an attempt limit, before measuring. After cutting a build, move its cache aside before the next run (it can be rebuilt); faced with a strange build error, compare the cache's time with the last time something was cut.
 
 ### 29. Check the command before handing it to someone else
 
@@ -88,15 +90,17 @@ What applies when you run commands, servers, tests, or captures, and when the to
 
 ### 62. Stopping background work means stopping whatever launches it, then proving nothing is left
 
-`origin: field · claude-opus-5-5 · 2026-10`
+`origin: field · claude-opus-5-5 · 2026-10` · `seen: claude-opus-5-5 2026-12`
 
 **The idea.** Long background work usually has a launcher (a script that runs the steps one after another) and child processes (each step). Kill only the child and the launcher starts the next step; the GPU, the disk or the network stay busy while you report "it's stopped".
 
 **Example.** A user asked to stop a model-training job that was running overnight. The agent that launched it was stopped, then the Python process that was training. A check found another Python process training under a new PID: the launcher script had moved on to the next step. It took finding the whole process tree, closing the launcher and a `tail -f` still following the log, and confirming with `nvidia-smi` what was still using the GPU.
 
+**Another example.** A background chain of "build, run the checks, take screenshots" for several sections was stopped so it would not run on files being edited. The port was checked and the server killed. Even so, the screenshot processes kept going and finished two more sections.
+
 **Detector question.** Who launched this process, and will it launch it again if I close it? After stopping it, which command proves nothing of mine is still running?
 
-**Warning sign.** "I killed the process, it's stopped."
+**Warning sign.** "I killed the process, it's stopped." · "I checked the port." · Files written after the stop.
 
 **What to do.** Close the whole tree from the launcher (`taskkill /t /f` on Windows, kill the process group on Unix). Then search running processes by command line for anything left from that job, and check the resource (GPU, port, file lock) until it is free; say "stopped" only after that check (see lesson 38). By design, give the job a clean stop (a `STOP` file it checks before each step), and make the launcher stop when a step is killed instead of moving on to the next one.
 
@@ -169,3 +173,17 @@ What applies when you run commands, servers, tests, or captures, and when the to
 **Warning sign.** "It's just the startup" · the same few seconds lost on every call.
 
 **What to do.** Give a child process the input it needs and close it, or ignore it (`stdio: ["ignore", "pipe", "pipe"]` in Node, `stdin=subprocess.DEVNULL` in Python, `< /dev/null` in a shell). Read its error output once before measuring its speed. Pin the start options in a test, so a later change doesn't open the input again. A command that works in the shell and fails from code is lesson 78.
+
+### 88. On Windows and macOS, "AR.txt" and "ar.txt" are the same file
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: scripts-and-files`
+
+**The idea.** Windows disks, and macOS disks by default, ignore letter case in file names. Two names that differ only in case point to the same file: deleting one deletes the other, and writing one overwrites the other.
+
+**Example.** One command saved two URLs to `AR.txt` and `PE.txt`, and at its end deleted some old scratch files named `ar.txt` and `pe.txt`. When the URLs were read next, the files were gone: the delete had taken them. They had to be generated again.
+
+**Detector question.** Does this command use two names that differ only in case? On the disk where it runs, are they the same file?
+
+**Warning sign.** A file you "just created" is missing after an `rm` or `mv` with a similar name.
+
+**What to do.** Use names that differ by more than case, or print the output directly instead of saving it. If a file vanished after a delete, first check whether its name differed only in case. A difference between machines, case included, is lesson 55; two things under one name, the reverse mistake, is lesson 2.

@@ -58,7 +58,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 16. El filtro de tu verificador suele excluir justo lo que importa
 
-`from: fdb6779a` · `by: ai`
+`from: 0951f89e` · `by: ai`
 
 **La idea.** Toda revisión automática filtra lo «relevante», y ese filtro puede dejarla ciega exactamente donde está el problema.
 
@@ -70,11 +70,13 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Un cuarto ejemplo.** Un escaneo de accesibilidad de un aviso de consentimiento se limitó a un id escrito de memoria, que correspondía al encabezado del aviso. Reportó cero problemas para ese encabezado; los botones y la casilla nunca se revisaron. Lo delató solo que, en el mismo script, buscar los botones dentro de ese selector devolvió una lista vacía. En la misma sesión, un filtro de un registro del servidor buscaba la palabra «cron», pero las líneas de ejecuciones programadas imprimen el horario (`*/5 * * * *`): el resultado volvió vacío y casi se leyó como «el trabajo no corrió» (ver la 1).
 
-**Pregunta detectora.** ¿Qué deja fuera mi filtro? Escríbelo antes de creerle al resultado. ¿Y cuántas seleccionó? Cero no es un pase. ¿Lo que seleccionó es lo que quería, y copié el selector de la página o de memoria?
+**Un quinto ejemplo.** Para encontrar qué lecciones de un curso en línea necesitaban una animación explicativa, se le pidió a un agente «de 12 a 20 entradas, por prioridad». Leyó en detalle 24 de 139 lecciones y el resto solo por sus encabezados, y lo dijo en su informe. La lista se entregó como si fuera el análisis, y el dueño tuvo que preguntar por qué faltaba un hueco evidente. Una segunda ronda, sin tope y con nueve agentes que listaban cada archivo que leían completo, encontró 340 conceptos. En otro proyecto, 6 lecciones se redactaron en una carpeta temporal que el validador nunca lee, y llegaron con 5 fallos que él habría detectado.
 
-**Señal de alarma.** «Encontró 48 diferencias, ya tengo la lista» · «la prueba recorre todas» · «la corrida filtrada pasó» · «0 problemas» de un escaneo cuya selección no conté.
+**Pregunta detectora.** ¿Qué deja fuera mi filtro? Escríbelo antes de creerle al resultado. ¿Y cuántas seleccionó? Cero no es un pase. ¿Lo que seleccionó es lo que quería, y copié el selector de la página o de memoria? ¿Limité un «encuentra todo» a los N primeros, por prioridad?
 
-**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44). Antes de creerle a una revisión acotada, imprime cuántos elementos o líneas tomó y uno de ellos (su etiqueta o su texto), con el selector o la palabra copiados de la página o de una línea de salida real (ver la 29).
+**Señal de alarma.** «Encontró 48 diferencias, ya tengo la lista» · «la prueba recorre todas» · «la corrida filtrada pasó» · «0 problemas» de un escaneo cuya selección no conté · «revisé X de Y a fondo», dicho sin el total de Y.
+
+**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44). Antes de creerle a una revisión acotada, imprime cuántos elementos o líneas tomó y uno de ellos (su etiqueta o su texto), con el selector o la palabra copiados de la página o de una línea de salida real (ver la 29). Una carpeta también es un filtro: un trabajo redactado fuera de la carpeta que lee un validador nunca se validó, así que córrelo allí antes de entregarlo. Y un límite también lo es: para un barrido, pide todo y prioriza después tú mismo; cada agente informa cuántos elementos leyó completos del total, y la cobertura parcial se dice al presentar el resultado, o el resto se reparte entre más agentes.
 
 ### 17. Que el código compile no es que corra
 
@@ -150,17 +152,19 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 55. El verde en tu máquina es el veredicto de una sola máquina
 
-`from: 4bc0daad` · `by: ai`
+`from: f61d172a` · `by: ai`
 
 **La idea.** Una verificación que pasó donde la corriste dice que el trabajo sirve en esa máquina: su sistema, su velocidad, su reloj, su zona horaria, sus nombres de archivo. Donde el trabajo corre de verdad (otro sistema, un servidor, CI, la computadora del usuario), cualquiera de esas cosas puede ser distinta, y la misma verificación puede fallar allí aunque aquí pase.
 
 **Ejemplo.** Una prueba de un resumen pasó en la máquina Windows del desarrollador y se subió, seis commits seguidos. En los corredores de CI con Linux falló siempre: las máquinas eran tan rápidas que registraban una entrada en el mismo milisegundo que la marca que la prueba acababa de escribir, así que «después de la marca» la dejaba fuera. El veredicto local se leía cada vez; el de las otras máquinas estaba en un correo hasta que lo encontró el usuario.
 
-**Pregunta detectora.** ¿Dónde va a correr esto de verdad, y mi verificación corrió allí o solo aquí? Si existe un veredicto de allá (CI, un servidor de pruebas, el dispositivo del usuario), ¿lo leí antes de decir que funciona?
+**Otro ejemplo.** Un sitio se construía bien en la carpeta donde se hacía el trabajo y fallaba en la carpeta desde la que se desplegaba, con un error sobre una fuente web. La primera carpeta tenía una caché del compilador de días antes y nunca volvió a bajar la fuente; la otra se construyó desde cero y topó con un error del compilador. Parecía que «la otra carpeta está mal configurada».
 
-**Señal de alarma.** «En mi máquina sí funciona», o un push seguido de la siguiente tarea mientras CI sigue corriendo o está en rojo. Todo lo que depende del tiempo, el orden, la velocidad, las mayúsculas de los nombres de archivo, los separadores de ruta, los finales de línea, el idioma o la zona horaria.
+**Pregunta detectora.** ¿Dónde va a correr esto de verdad, y mi verificación corrió allí o solo aquí? Si existe un veredicto de allá (CI, un servidor de pruebas, el dispositivo del usuario), ¿lo leí antes de decir que funciona? ¿Corrió desde cero, sin mi caché, como lo corre el despliegue?
 
-**Qué hacer.** Nombra las máquinas donde corre el trabajo y consigue un veredicto de cada una: lee CI hasta el final después de cada push (cada job, no solo el primero en verde), corre en el servidor o en una copia de él, o pide el resultado del usuario. Una falla en una de ellas es real aunque aquí nunca aparezca: reprodúcela aquí forzando la diferencia (una fecha fija, un reloj rápido, una ruta sensible a mayúsculas) antes de arreglarla, y arregla el supuesto, no la máquina.
+**Señal de alarma.** «En mi máquina sí funciona», o un push seguido de la siguiente tarea mientras CI sigue corriendo o está en rojo. Todo lo que depende del tiempo, el orden, la velocidad, las mayúsculas de los nombres de archivo, los separadores de ruta, los finales de línea, el idioma o la zona horaria. El mismo commit pasa en una carpeta y falla en otra.
+
+**Qué hacer.** Nombra las máquinas donde corre el trabajo y consigue un veredicto de cada una: lee CI hasta el final después de cada push (cada job, no solo el primero en verde), corre en el servidor o en una copia de él, o pide el resultado del usuario. Una falla en una de ellas es real aunque aquí nunca aparezca: reprodúcela aquí forzando la diferencia (una fecha fija, un reloj rápido, una ruta sensible a mayúsculas) antes de arreglarla, y arregla el supuesto, no la máquina. Una compilación desde cero es una de esas máquinas: antes de decir que la compilación funciona, córrela sin la caché (en una copia de la carpeta, aparta la caché; nunca borres la de otra persona).
 
 ### 71. Una puntuación promedio deja pasar el único error que importa
 
@@ -192,17 +196,47 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 74. Si la puntuación sale de los mismos casos con los que afinaste, mide qué tan bien los memorizaste
 
-`from: 33f0d9bf` · `by: ai`
+`from: 546bb328` · `by: ai`
 
 **La idea.** Cuando afinas algo (un prompt, unas reglas, unos umbrales) mirando los errores de algunos casos y luego lo mides en esos mismos casos, la puntuación sube aunque no se haya aprendido nada general. Si además pegas en las instrucciones líneas de esos casos como ejemplos, el examen ya trae sus respuestas.
 
 **Ejemplo.** Un asistente de IA se afinó en seis versiones mirando solo dos conversaciones de práctica, y llegó a 92.5 %. Sus instrucciones llevaban, como ejemplos, cuatro líneas tomadas de esas mismas conversaciones. En una conversación que nunca había visto, sacó 64 %. Con un conjunto de diez, de los que cuatro se reservaron solo para medir, la versión siguiente subió en los casos de afinación (de 62 % a 67 %) y no subió en los reservados (de 64.8 % a 60.2 %, en cuatro conversaciones).
 
-**Pregunta detectora.** ¿Esta puntuación sale de casos que también usé para decidir el cambio, o que viven dentro de las instrucciones como ejemplos? ¿Hay casos reservados que nadie miró mientras afinaba?
+**Otro ejemplo.** Un agente corrigió las reglas de patrón que califican las respuestas de texto libre de quien aprende en dos lecciones, y luego escribió 40 frases de control «a ciegas»: las 40 pasaron, y admitió que ya conocía las reglas. Un segundo agente leyó solo lo que ve quien aprende, anotó lo que esperaba antes de abrir las reglas, y escribió 48 frases: 3 eran frases incorrectas que las reglas daban por buenas.
 
-**Señal de alarma.** «Llega a 92 %», medido en los casos de siempre · «Agrego este caso como ejemplo para que lo acierte».
+**Pregunta detectora.** ¿Esta puntuación sale de casos que también usé para decidir el cambio, o que viven dentro de las instrucciones como ejemplos? ¿Hay casos reservados que nadie miró mientras afinaba, escritos por alguien que no afinó?
 
-**Qué hacer.** Desde el principio, separa casos para afinar y casos solo para medir, con variedad. Los cambios salen solo del primer conjunto y se quedan solo si la puntuación del segundo sube. Ningún ejemplo de las instrucciones sale de un caso del conjunto; los ejemplos se inventan. Cada vez que miras los casos reservados los gastas un poco: después de varias miradas, construye otros nuevos. Elegir un ajuste con sus muestras extremas es la lección 67; un ejercicio que trae su propia respuesta, la lección EDU-2.
+**Señal de alarma.** «Llega a 92 %», medido en los casos de siempre · «Agrego este caso como ejemplo para que lo acierte» · «Todo pasó sin ajustes», dicho por quien acaba de ajustar.
+
+**Qué hacer.** Desde el principio, separa casos para afinar y casos solo para medir, con variedad. Los cambios salen solo del primer conjunto y se quedan solo si la puntuación del segundo sube. Ningún ejemplo de las instrucciones sale de un caso del conjunto; los ejemplos se inventan. Cada vez que miras los casos reservados los gastas un poco: después de varias miradas, construye otros nuevos. Elegir un ajuste con sus muestras extremas es la lección 67; un ejercicio que trae su propia respuesta, la lección EDU-2. Los casos reservados los escribe alguien que no afinó, que anota el resultado esperado de cada uno antes de ver el verificador; si no hay nadie más, pon tiempo y otra tarea de por medio, y dilo al reportar (ver la 28).
+
+### 87. Un caso del conjunto no dice nada del conjunto
+
+`from: e6539178` · `by: ai`
+
+**La idea.** Cuando lo que ve el usuario depende de un atributo suyo (país, idioma, navegador, moneda), probar un solo valor solo demuestra ese valor. Un proveedor puede cubrir algunos valores y dejar otros fuera sin avisar.
+
+**Ejemplo.** Para saber si los compradores de una región verían el pago en su moneda local, se probó un país y mostró su moneda local. La persona preguntó por qué solo ese. Probar los 18 países mostró que 3 seguían viendo la moneda de casa del vendedor: el proveedor de pagos no la convierte a la del comprador. Tuvieron que cobrarles en dólares estadounidenses.
+
+**Pregunta detectora.** ¿De qué atributo del usuario depende este resultado? ¿Probé cada valor que traen mis usuarios, o uno, y di por hechos los demás? ¿Cuáles podría no cubrir el proveedor?
+
+**Señal de alarma.** «Funciona para X, así que funciona para todos».
+
+**Qué hacer.** Haz una lista de los valores que traen tus usuarios, prueba cada uno (o uno por grupo que el proveedor trate distinto) y muestra el resultado como una tabla, valor por valor. La misma verificación entre máquinas es la lección 55, y entre distribuciones de teclado, la 57; un ajuste elegido con una sola muestra es la 67.
+
+### 91. Corre la lista de revisión del revisor antes de llamar al revisor
+
+`from: eab7af38` · `by: ai`
+
+**La idea.** Cuando un revisor caro aplica siempre la misma lista de comprobaciones y la mitad se puede contar (la opción más larga, una palabra que solo tiene la respuesta correcta, una negrita sin cerrar, un ejemplo que repite otra respuesta), un script corre esa mitad antes de llamar al revisor.
+
+**Ejemplo.** Una ronda de revisión de un módulo de 6 lecciones usó 15 agentes y unos 2.6 millones de tokens. La mayoría de los hallazgos obligatorios ya estaban en la lista fija del revisor: una opción correcta 20 % más larga que las demás, el ejemplo de un turno idéntico a una respuesta posterior, una negrita rota. Un script de 100 líneas calibrado con esas versiones atrapa los 3 errores y deja pasar sus arreglos.
+
+**Pregunta detectora.** De lo que va a buscar el revisor, ¿qué puede encontrar primero un script? ¿Lo corrí sobre lo que entrego, en la carpeta donde va a vivir?
+
+**Señal de alarma.** «La revisión va a encontrar eso» · un borrador que nunca pasó por el validador porque «todavía no está en su lugar».
+
+**Qué hacer.** Convierte cada punto contable de la lista del revisor en un script, calíbralo con versiones reales que tenían el error y con sus arreglos, y haz que quien escribe y quien arregla lo corra hasta 0 hallazgos antes de entregar. Que imprima cuántos puntos revisó y falle si son 0. Calibrar una verificación con el error real es la lección 13; una carpeta que el validador no lee es la 16.
 
 ### EDU-1. Si la respuesta sale igual sin la habilidad, el ejercicio no la mide
 

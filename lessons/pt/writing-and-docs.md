@@ -4,7 +4,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 11. Remover um gráfico não remove a afirmação que ele fazia
 
-`from: 749c81c5` · `by: ai`
+`from: 979d410a` · `by: ai`
 
 **A ideia.** Se você tirou algo porque os dados não eram confiáveis, a mesma afirmação provavelmente ainda está em outros textos, escrita com outras palavras.
 
@@ -16,11 +16,13 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Um quarto exemplo.** Enquanto uma história era planejada com uma pessoa, ela mudou uma premissa central do mundo da história. Na mesma resposta, foi recomendada uma opção de enredo redigida sob a premissa antiga, que contradizia a nova; a pessoa teve de apontar isso.
 
-**Pergunta detectora.** Quais outros textos dizem a mesma coisa que acabei de remover? Quando duas numerações coexistem, cada citação diz qual lista usa? Quando uma premissa muda, quais opções redigidas com base na antiga ainda estou recomendando?
+**Um quinto exemplo.** Um curso passou de um tocador web passo a passo, com áudio, para um jogo sem áudio e sem passos numerados. Dicas e retornos foram copiados como estavam: 73 delas diziam “ouça de novo” ou “confira o calendário no passo 5”. Nenhum teste percebeu por 4 módulos; um revisor percebeu, e então um teste que procurava essas palavras em todos os textos do jogo encontrou todas. Em outro projeto, um curso novo reaproveitou 10 de 12 módulos de um existente, e 4 lições reaproveitadas diziam “como você viu no módulo 4” ou “módulo 6”, que não tinham vindo junto.
 
-**Sinal de alerta.** “Eu já tirei o gráfico.” · “Os números são os mesmos.” · “Aquela opção já estava bem pensada, só estou adaptando.”
+**Pergunta detectora.** Quais outros textos dizem a mesma coisa que acabei de remover? Quando duas numerações coexistem, cada citação diz qual lista usa? Quando uma premissa muda, quais opções redigidas com base na antiga ainda estou recomendando? O que a mudança deixou para trás que textos antigos ainda citam?
 
-**O que fazer.** Busque por assunto, não por identificador. Ecos não têm nome de variável. Quando duas numerações coexistem, cite com um prefixo que nomeie a lista (“v2 #46”, “biblioteca #46”), e busque toda citação da faixa alterada em todos os arquivos, e não só no que você renumerou (ver a lição 8). Quando a base de uma proposta muda, escreva a nova premissa em uma linha e, abaixo dela, cada peça construída sobre a antiga com “encaixa” ou “não encaixa”; recomende só as que encaixam, e refaça as demais a partir da nova premissa.
+**Sinal de alerta.** “Eu já tirei o gráfico.” · “Os números são os mesmos.” · “Aquela opção já estava bem pensada, só estou adaptando.” · “Eu copio como está, já foi revisado.”
+
+**O que fazer.** Busque por assunto, não por identificador. Ecos não têm nome de variável. Quando duas numerações coexistem, cite com um prefixo que nomeie a lista (“v2 #46”, “biblioteca #46”), e busque toda citação da faixa alterada em todos os arquivos, e não só no que você renumerou (ver a lição 8). Quando a base de uma proposta muda, escreva a nova premissa em uma linha e, abaixo dela, cada peça construída sobre a antiga com “encaixa” ou “não encaixa”; recomende só as que encaixam, e refaça as demais a partir da nova premissa. Quando um conteúdo passa para outro meio ou para um todo novo, liste o que o antigo tinha e o novo não tem (áudio, passos numerados, botões, os módulos deixados de fora), transforme essa lista numa busca em todos os textos, e rode-a no que já foi passado (ver a lição 76).
 
 ### 37. Documente o que existe, não o que você gostaria que existisse
 
@@ -104,7 +106,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 51. O que parece óbvio para você é a primeira coisa a ensinar
 
-`from: 8dca481f` · `by: ai`
+`from: b8305fdc` · `by: ai`
 
 **A ideia.** Quem já sabe não percebe os passos que dá sem pensar. Por isso o primeiro exemplo traz várias coisas novas de uma vez, e um iniciante se perde na primeira linha.
 
@@ -114,11 +116,15 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Mais um exemplo.** Uma lição para iniciantes pedia, em uma frase, que se selecionasse uma coluna, se clicasse na sua letra e se escolhesse um comando de ordenação no menu Dados da planilha, do maior para o menor: quatro ações, e nenhum vídeo ou imagem desse menu em todo o curso. O revisor aprovou: um caminho de menu escrito contava como ensinado. O responsável pelo curso encontrou o problema; com a regra mudada, o mesmo revisor marcou mais doze passos naquele módulo.
 
-**Pergunta detectora.** No meu primeiro exemplo, quantas coisas são novas para quem não sabe nada? Cada símbolo, cada palavra, cada nome de botão e cada ação que eu peço já foi ensinado (uma ação numa ferramenta: vista)? Uma palavra nomeia duas coisas? Um aviso nomeia algo ainda não ensinado?
+**Um quarto exemplo.** 5 protótipos de jogos de prática para um curso de dados para iniciantes não foram entendidos pelo dono do curso: cada um pedia ao estudante que usasse um controle desconhecido para fazer um cálculo novo sobre uma ideia nova. Refeitos com um objetivo visível, uma ação por fase, um controle deslizante com o resultado atualizando ao vivo e uma visão antes e depois da tabela, foram entendidos de imediato.
 
-**Sinal de alerta.** “Qualquer um entende” · “é só uma linha” · “é a palavra de sempre.” · “O aviso explica.” · “Já dá o caminho do menu.”
+**Um quinto exemplo.** Um vídeo para iniciantes explicava por que duas datas podem ser subtraídas. Dizia que a planilha conta dias a partir de uma data de origem no século XIX e mostrava que uma data deste ano é “o dia 45 mil e pouco”. 2 revisores aprovaram. O dono do curso assistiu e disse que ele respondia uma dúvida criando outra. Foi reescrito só com a ideia: por dentro, uma data é um contador de dias; do dia 15 ao 20 ele sobe 5 vezes, então a subtração dá 5.
 
-**O que fazer.** Antes de escrever, liste o que o seu exemplo dá por certo (símbolos, palavras, cliques, coisas que o estudante já deveria ter construído) e ensine essas coisas primeiro: uma ideia nova por vez, cada símbolo explicado na primeira vez em que aparece. Procure cada palavra igual ao nome de um botão, e cada ação que você pede, do mesmo jeito que procura um símbolo. Se possível, deixe uma verificação automática comparar o que cada exemplo usa com o que já foi ensinado. Leia os avisos e as dicas da interface na ordem em que o estudante os encontra, e busque cada nome que eles usam do mesmo jeito que busca um símbolo. Dê a cada coisa um nome só e mantenha-o (ver a lição 2). Uma ação numa ferramenta real só conta como ensinada depois que o estudante a viu (um vídeo, um desenho ou uma imagem daquela tela): cite onde, e peça uma ação por linha, com o que ele vai ver depois dela (ver a lição 58).
+**Pergunta detectora.** No meu primeiro exemplo ou fase, quantas coisas são novas para um iniciante, os controles inclusive? Cada símbolo, cada palavra, cada nome de botão e cada ação que eu peço já foi ensinado (uma ação numa ferramenta: vista)? Uma palavra nomeia duas coisas? Um aviso nomeia algo ainda não ensinado?
+
+**Sinal de alerta.** “Qualquer um entende” · “é só uma linha” · “é a palavra de sempre.” · “O aviso explica.” · “Já dá o caminho do menu.” · “As instruções explicam.” · Um número grande e exato que “parece real”.
+
+**O que fazer.** Antes de escrever, liste o que o seu exemplo dá por certo (símbolos, palavras, cliques, coisas que o estudante já deveria ter construído) e ensine essas coisas primeiro: uma ideia nova por vez, cada símbolo explicado na primeira vez em que aparece. Procure cada palavra igual ao nome de um botão, e cada ação que você pede, do mesmo jeito que procura um símbolo. Se possível, deixe uma verificação automática comparar o que cada exemplo usa com o que já foi ensinado. Leia os avisos e as dicas da interface na ordem em que o estudante os encontra, e busque cada nome que eles usam do mesmo jeito que busca um símbolo. Dê a cada coisa um nome só e mantenha-o (ver a lição 2). Uma ação numa ferramenta real só conta como ensinada depois que o estudante a viu (um vídeo, um desenho ou uma imagem daquela tela): cite onde, e peça uma ação por linha, com o que ele vai ver depois dela (ver a lição 58). Num exercício ou jogo, conte o que é novo em cada fase, os controles inclusive; se for mais de uma coisa, acrescente uma fase antes, mantenha o objetivo à vista e faça cada ação mudar algo na tela na hora (ver a lição 32). Um número exato ou um detalhe interno (uma data de origem, um código) que a ideia não precisa é mais uma coisa nova: mostre a ideia com números pequenos que o estudante possa conferir, e dê ao detalhe um passo próprio com o motivo, ou deixe-o de fora.
 
 ### 52. Escreva sobre uma ferramenta que muda rápido a partir da prática de hoje, não da memória
 
@@ -194,17 +200,19 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 86. Ao mostrar o progresso, separe o que se pode usar do que só está escrito
 
-`from: f600fded` · `by: ai`
+`from: 617f9b1c` · `by: ai`
 
 **A ideia.** “Pronto” significa coisas diferentes para quem constrói e para quem vai usar. Se um relatório de progresso mistura o que está escrito (planos, roteiros, especificações) com o que está construído (o que abre e pode ser usado), a pessoa acredita que vê algo que ainda não existe, e se perde quando não consegue encontrá-lo.
 
 **Exemplo.** Depois de vários dias de trabalho, um relatório dizia “todos os 16 capítulos, aprovados”. O dono pediu para ver o jogo desses capítulos e foi mostrada uma página antiga e uma única fase protótipo. Ele se perdeu (“quanto vocês trabalharam? Quero ver o jogo”): o que foi aprovado eram roteiros no papel, e só aquela fase tinha sido construída.
 
-**Pergunta detectora.** Do que eu chamo de “pronto”, o que pode ser aberto e usado hoje, e o que está só escrito? Eu disse isso com essas palavras antes de me pedirem para ver?
+**Outro exemplo.** 12 vídeos foram aprovados, colocados em suas lições, e a branch foi mesclada; o relatório dizia “pronto”. O comando de deploy, rodado sem opções, tinha publicado no ambiente de teste, e no site real a seção que tinha os vídeos estava fechada de propósito. O dono disse: “se não está em produção, não me ajuda; não está pronto, vai para pendente”.
 
-**Sinal de alerta.** “Todos os 16 estão prontos” · “está aprovado” sem dizer em que forma · mostrar uma versão antiga para ilustrar uma nova.
+**Pergunta detectora.** Do que eu chamo de “pronto”, o que pode ser aberto e usado hoje, e o que está só escrito? Eu disse isso com essas palavras antes de me pedirem para ver? Abri no endereço que a pessoa usa, no ambiente que meu deploy imprimiu?
 
-**O que fazer.** Em cada relatório de progresso, uma linha por camada: o que está escrito, o que está construído e o que pode ser usado, com o link para o que pode ser usado. Se uma versão antiga for mostrada para dar uma ideia, diga isso antes de mostrá-la. Descrever um sistema como ele funciona hoje é a lição 37; uma palavra com dois sentidos é a lição 2; o verbo que separa uma intenção de uma medição é a lição 19.
+**Sinal de alerta.** “Todos os 16 estão prontos” · “está aprovado” sem dizer em que forma · mostrar uma versão antiga para ilustrar uma nova · “pronto” logo depois de mesclar uma branch · um comando de deploy sem nome de ambiente.
+
+**O que fazer.** Em cada relatório de progresso, uma linha por camada: o que está escrito, o que está construído e o que pode ser usado, com o link para o que pode ser usado. Se uma versão antiga for mostrada para dar uma ideia, diga isso antes de mostrá-la. Descrever um sistema como ele funciona hoje é a lição 37; uma palavra com dois sentidos é a lição 2; o verbo que separa uma intenção de uma medição é a lição 19. Para um site publicado, “pode ser usado” quer dizer visto funcionando no endereço real: leia o ambiente que o deploy imprimiu e peça a página ali. Qualquer coisa aquém disso é “parcial”, anotada como pendente no mesmo turno, com o que a bloqueia (ver as lições 18 e 27).
 
 ### AI-1. Se você restringe onde o modelo pode escrever, ele escreve onde você deixar
 

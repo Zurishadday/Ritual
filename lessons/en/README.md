@@ -52,6 +52,8 @@
 - **71.** [An average score lets through the one error that matters](tests-and-checks.md#71-an-average-score-lets-through-the-one-error-that-matters)
 - **72.** [A judge who has seen its own earlier verdicts is no longer independent](tests-and-checks.md#72-a-judge-who-has-seen-its-own-earlier-verdicts-is-no-longer-independent)
 - **74.** [If the score comes from the same cases you tuned on, it measures how well you memorized them](tests-and-checks.md#74-if-the-score-comes-from-the-same-cases-you-tuned-on-it-measures-how-well-you-memorized-them)
+- **87.** [One case of the set does not speak for the set](tests-and-checks.md#87-one-case-of-the-set-does-not-speak-for-the-set)
+- **91.** [Run the reviewer's checklist before you call the reviewer](tests-and-checks.md#91-run-the-reviewers-checklist-before-you-call-the-reviewer)
 - **EDU-1.** [If the answer comes out the same without the skill, the exercise doesn't measure it](tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it)
 - **EDU-4.** [If you can guess the right option by its place, its length or its look, the quiz measures guessing](tests-and-checks.md#edu-4-if-you-can-guess-the-right-option-by-its-place-its-length-or-its-look-the-quiz-measures-guessing)
 
@@ -93,6 +95,8 @@
 - **77.** [An animated chart must not lie halfway through](interface-and-design.md#77-an-animated-chart-must-not-lie-halfway-through)
 - **80.** [A character's look does not come from their group's label](interface-and-design.md#80-a-characters-look-does-not-come-from-their-groups-label)
 - **85.** [What appears on hover has to go away when the pointer leaves](interface-and-design.md#85-what-appears-on-hover-has-to-go-away-when-the-pointer-leaves)
+- **89.** [Each rule that rejects says its own name](interface-and-design.md#89-each-rule-that-rejects-says-its-own-name)
+- **90.** [Work scheduled after its container ends does not happen, and nothing warns](interface-and-design.md#90-work-scheduled-after-its-container-ends-does-not-happen-and-nothing-warns)
 - **VIDEO-1.** [In a video, each action lands when the narration names it](interface-and-design.md#video-1-in-a-video-each-action-lands-when-the-narration-names-it)
 - **VIDEO-2.** [In a video, what changes without showing gets marked](interface-and-design.md#video-2-in-a-video-what-changes-without-showing-gets-marked)
 - **WEB-2.** [A public form gets bots from day one](interface-and-design.md#web-2-a-public-form-gets-bots-from-day-one)
@@ -113,6 +117,7 @@
 - **79.** [A generator that cannot find what it already did redoes everything](console-and-tools.md#79-a-generator-that-cannot-find-what-it-already-did-redoes-everything)
 - **82.** [A tool that empties its folder on start takes what others saved there](console-and-tools.md#82-a-tool-that-empties-its-folder-on-start-takes-what-others-saved-there)
 - **83.** [A program started from code with its input left open can wait for input that never comes](console-and-tools.md#83-a-program-started-from-code-with-its-input-left-open-can-wait-for-input-that-never-comes)
+- **88.** [On Windows and macOS, "AR.txt" and "ar.txt" are the same file](console-and-tools.md#88-on-windows-and-macos-artxt-and-artxt-are-the-same-file)
 
 ## Git and process
 

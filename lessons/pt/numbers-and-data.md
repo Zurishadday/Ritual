@@ -24,7 +24,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 ### 2. Duas coisas com o mesmo nome não são a mesma coisa
 
-`from: 229af8ff` · `by: ai`
+`from: 5e58faa1` · `by: ai`
 
 **A ideia.** “Cliente ativo”, “data”, “o chefe”, “o limite”: a mesma palavra muitas vezes esconde duas definições. Quando dois relatórios não batem, quase sempre é isso.
 
@@ -38,11 +38,13 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 **Um quinto exemplo.** Seis scripts de lição diziam “o portal embaralha a ordem das opções”. Era verdade para o quiz, mas não para o exercício de ordenação, que mostra os cartões na ordem em que foram escritos, agrupados por resposta, então podiam ser adivinhados pela posição. E o exercício de ordenação toma a ordem escrita como resposta: blocos copiados embaralhados do script deixavam sem conseguir terminar um aluno que montou a frase certa. Um revisor que leu o código de cada componente encontrou os dois problemas.
 
-**Pergunta detectora.** Existe uma regra verdadeira para uma das duas coisas e falsa para a outra? E, se eu combino dois números num mesmo cálculo, eles vêm do mesmo universo, da mesma escala e do mesmo período? Quando “o sistema” faz algo: em qual componente, e nos componentes irmãos?
+**Um sexto exemplo.** Uma turma foi dividida em 2 sessões semanais, quarta e sábado. A página de inscrição, os cartões das opções e o formulário diziam “Começa na segunda, dia 14”, o dia em que o primeiro módulo é liberado, junto com o horário de cada sessão, mas em lugar nenhum “primeira sessão: quarta, 16 / sábado, 19”. O dono do curso precisou apontar.
 
-**Sinal de alerta.** “É a mesma data” · “a visão já filtra isso” · “as duas estão em reais.” · “O portal embaralha.”
+**Pergunta detectora.** Existe uma regra verdadeira para uma das duas coisas e falsa para a outra? E, se eu combino dois números, eles vêm do mesmo universo, da mesma escala e do mesmo período? Quando “o sistema” faz algo: em qual componente, e nos componentes irmãos? A data exibida é a que a pessoa usa para se planejar?
 
-**O que fazer.** Dê um nome diferente para cada variante no código e na tela, mesmo que fique feio. E antes de dividir ou subtrair dois números de fontes diferentes, anote de onde vem cada um: se um resultado sai igual em todos os casos (todos perdem, todos ganham), suspeite da escala antes do negócio. Quando um número vem de um campo ou de uma contagem, leia como ele é calculado (a documentação ou o código dele) e escreva a unidade ao lado do número: “19 blocos”, não “23 linhas”. Quando é um nome que casa com dois registros (um título, um rótulo), acrescente uma chave que só o registro certo pode ter, como o autor ou o id, antes de agir sobre a correspondência. Para obter o número de outra forma, ver a lição 12. Uma frase sobre o que “o sistema” faz nomeia o componente, conferido no código (“o quiz embaralha; a ordenação não”; ver a lição 38).
+**Sinal de alerta.** “É a mesma data” · “a visão já filtra isso” · “as duas estão em reais.” · “O portal embaralha.” · “A data de início já está na página.”
+
+**O que fazer.** Dê um nome diferente para cada variante no código e na tela, mesmo que fique feio. E antes de dividir ou subtrair dois números de fontes diferentes, anote de onde vem cada um: se um resultado sai igual em todos os casos (todos perdem, todos ganham), suspeite da escala antes do negócio. Quando um número vem de um campo ou de uma contagem, leia como ele é calculado (a documentação ou o código dele) e escreva a unidade ao lado do número: “19 blocos”, não “23 linhas”. Quando é um nome que casa com dois registros (um título, um rótulo), acrescente uma chave que só o registro certo pode ter, como o autor ou o id, antes de agir sobre a correspondência. Para obter o número de outra forma, ver a lição 12. Uma frase sobre o que “o sistema” faz nomeia o componente, conferido no código (“o quiz embaralha; a ordenação não”; ver a lição 38). Onde a pessoa escolhe entre opções, cada opção mostra a data em que a pessoa se planeja (a primeira sessão, não o início do curso), tirada do cronograma que o sistema usa, em todo lugar que a oferece (ver a lição 8).
 
 ### 3. O período atual está sempre incompleto
 
@@ -108,7 +110,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 ### 36. Meça antes de escrever
 
-`from: 086f1f80` · `by: ai`
+`from: 7f939dd3` · `by: ai`
 
 **A ideia.** Todo número num documento vem de uma medição com data e fonte, não da memória nem de uma versão anterior do documento.
 
@@ -126,7 +128,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 **Sinal de alerta.** “É o número que a gente já tinha” · “dá mais ou menos isso” · “dá para ver que todos passam” · “é o que a fonte diz, mais ou menos” · Uma afirmação levada a um lugar mais visível (o topo de uma página, um gráfico, uma publicação) sem ser relida contra a fonte.
 
-**O que fazer.** Antes de escrever um número, meça de novo e anote ao lado de que dados e de que data ele veio. Palavras de quantidade (“quase”, “mais de”, “a maioria”) são números disfarçados: meça-as do mesmo jeito. E se uma imagem tem contas dentro, faça o mesmo script que a desenha fazer a conta. Ao lado de uma afirmação com fonte, copie também o alcance da fonte: quem mediu, em que população, quando e, para uma enquete, a pergunta que foi feita; uma palavra absoluta que a fonte não tem é tirada. O que você não encontrou é dito como seu (“não encontramos nenhum estudo”), e uma recomendação sem fonte é assinada (“recomendamos”). Um número copiado de um texto gêmeo, ou contado por uma personagem inventada, é medido de novo nos dados deste próprio texto; um custo é somado a partir do registro de cada item, e não de uma tarifa única para todos.
+**O que fazer.** Antes de escrever um número, meça de novo e anote ao lado de que dados e de que data ele veio. Palavras de quantidade (“quase”, “mais de”, “a maioria”) são números disfarçados: meça-as do mesmo jeito. E se uma imagem tem contas dentro, faça o mesmo script que a desenha fazer a conta. Ao lado de uma afirmação com fonte, copie também o alcance da fonte: quem mediu, em que população, quando e, para uma enquete, a pergunta que foi feita; uma palavra absoluta que a fonte não tem é tirada. O que você não encontrou é dito como seu (“não encontramos nenhum estudo”), e uma recomendação sem fonte é assinada (“recomendamos”). Um número copiado de um texto gêmeo, ou contado por uma personagem inventada, é medido de novo nos dados deste próprio texto; um custo é somado a partir do registro de cada item, e não de uma tarifa única para todos. Uma busca limitada a “os principais” e apresentada como completa é a lição 16.
 
 ### 50. Se duas explicações preveem a mesma coisa, seu exemplo não escolhe entre elas
 

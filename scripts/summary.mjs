@@ -59,8 +59,11 @@ export function firstSteps(entries) {
 /** The picker's three rules (hooks/pick.mjs): how many file picks they saved, and each time a check found one wrong. */
 export function pickerRules(entries) {
   const skips = entries.filter((x) => x.type === "pick-rule"), failed = entries.filter((x) => x.type === "pick-rule-failed"), batches = entries.filter((x) => x.type === "pick-batch");
-  const by = (rule) => skips.filter((x) => x.rule === rule).length;
-  const lines = [`Picker rules: skipped ${skips.filter((x) => !x.checked).length} file pick(s) (same change ${by("same change")}, nothing new ${by("nothing new")}) · checked anyway ${skips.filter((x) => x.checked).length} · failed ${failed.length}${batches.length ? ` · ${batches.length} batch(es), up to ${Math.max(...batches.map((x) => x.files))} files` : ""}`];
+  // Skips and checks are counted apart, so each rule's skips add up to the total and its failures read against its checks.
+  const skipped = skips.filter((x) => !x.checked), checked = skips.filter((x) => x.checked);
+  const by = (list, rule) => list.filter((x) => x.rule === rule).length;
+  const rates = ["same change", "nothing new"].filter((r) => by(checked, r)).map((r) => `${r} ${by(failed, r)} of ${by(checked, r)} checked`);
+  const lines = [`Picker rules: skipped ${skipped.length} file pick(s) (same change ${by(skipped, "same change")}, nothing new ${by(skipped, "nothing new")}) · checked anyway ${checked.length} · failed ${failed.length}${rates.length ? ` (${rates.join(", ")})` : ""}${batches.length ? ` · ${batches.length} batch(es), up to ${Math.max(...batches.map((x) => x.files))} files` : ""}`];
   for (const x of failed.slice(-10)) lines.push(`  ${when(x.date)} failed  «${x.rule}» skipped ${short(x.file, 70)}, which had lessons ${x.ids?.join(", ")}`);
   if (failed.length > 10) lines.push(`  … ${failed.length - 10} more in .ritual/local/log.jsonl (type "pick-rule-failed")`);
   return lines;
@@ -316,7 +319,7 @@ export function selftest() {
     rule("pick-rule-failed", { rule: "nothing new", file: "c.md", ids: ["41", "46"] }); rule("pick-batch", { files: 4 });
     const rl = summary(tmp, { session: "aaaa1111-a" }).split("\n");
     const rh = rl.find((l) => l.startsWith("Picker rules")) ?? "";
-    if (!rh.includes("skipped 2 file pick(s) (same change 1, nothing new 2) · checked anyway 1 · failed 1 · 1 batch(es), up to 4 files") || !rl.some((l) => l.includes("failed  «nothing new» skipped c.md, which had lessons 41, 46"))) bad.push(`the summary counts the picker rules and lists each failure:\n${rl.filter((l) => /picker|failed/i.test(l)).join("\n")}`);
+    if (!rh.includes("skipped 2 file pick(s) (same change 1, nothing new 1) · checked anyway 1 · failed 1 (nothing new 1 of 1 checked) · 1 batch(es), up to 4 files") || !rl.some((l) => l.includes("failed  «nothing new» skipped c.md, which had lessons 41, 46"))) bad.push(`the summary counts the picker rules and lists each failure:\n${rl.filter((l) => /picker|failed/i.test(l)).join("\n")}`);
     // The picker's cost, one entry per Haiku call: at list prices, the time outside the model, and per first step it
     // stopped with new lessons (the one benefit the log records).
     rule("pick", { kind: "request", files: 1, answered: true, ms: 20000, api_ms: 2000, cost: 0.001, basis: "list", tokens: { input: 2, output: 100, cache_read: 24000, cache_write: 2000 } });

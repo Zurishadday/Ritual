@@ -54,6 +54,8 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **71.** [Uma nota média deixa passar o único erro que importa](tests-and-checks.md#71-uma-nota-média-deixa-passar-o-único-erro-que-importa)
 - **72.** [Um juiz que já viu os próprios veredictos anteriores deixa de ser independente](tests-and-checks.md#72-um-juiz-que-já-viu-os-próprios-veredictos-anteriores-deixa-de-ser-independente)
 - **74.** [Se a nota vem dos mesmos casos com que você ajustou, ela mede o quanto você decorou esses casos](tests-and-checks.md#74-se-a-nota-vem-dos-mesmos-casos-com-que-você-ajustou-ela-mede-o-quanto-você-decorou-esses-casos)
+- **87.** [Um caso do conjunto não fala pelo conjunto](tests-and-checks.md#87-um-caso-do-conjunto-não-fala-pelo-conjunto)
+- **91.** [Rode a lista de verificação do revisor antes de chamar o revisor](tests-and-checks.md#91-rode-a-lista-de-verificação-do-revisor-antes-de-chamar-o-revisor)
 - **EDU-1.** [Se a resposta sai igual sem a habilidade, o exercício não a mede](tests-and-checks.md#edu-1-se-a-resposta-sai-igual-sem-a-habilidade-o-exercício-não-a-mede)
 - **EDU-4.** [Se dá para adivinhar a opção certa pela posição, pelo tamanho ou pela aparência, o quiz mede adivinhação](tests-and-checks.md#edu-4-se-dá-para-adivinhar-a-opção-certa-pela-posição-pelo-tamanho-ou-pela-aparência-o-quiz-mede-adivinhação)
 
@@ -95,6 +97,8 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **77.** [Um gráfico animado não pode mentir no meio do caminho](interface-and-design.md#77-um-gráfico-animado-não-pode-mentir-no-meio-do-caminho)
 - **80.** [A aparência de um personagem não vem do rótulo do seu grupo](interface-and-design.md#80-a-aparência-de-um-personagem-não-vem-do-rótulo-do-seu-grupo)
 - **85.** [O que aparece ao passar o ponteiro tem que sumir quando ele sai](interface-and-design.md#85-o-que-aparece-ao-passar-o-ponteiro-tem-que-sumir-quando-ele-sai)
+- **89.** [Cada regra que rejeita diz o próprio nome](interface-and-design.md#89-cada-regra-que-rejeita-diz-o-próprio-nome)
+- **90.** [Trabalho agendado depois do fim do que o contém não acontece, e nada avisa](interface-and-design.md#90-trabalho-agendado-depois-do-fim-do-que-o-contém-não-acontece-e-nada-avisa)
 - **VIDEO-1.** [Em um vídeo, cada ação cai quando a narração a nomeia](interface-and-design.md#video-1-em-um-vídeo-cada-ação-cai-quando-a-narração-a-nomeia)
 - **VIDEO-2.** [Em um vídeo, o que muda sem aparecer é marcado](interface-and-design.md#video-2-em-um-vídeo-o-que-muda-sem-aparecer-é-marcado)
 - **WEB-2.** [Um formulário público recebe robôs desde o primeiro dia](interface-and-design.md#web-2-um-formulário-público-recebe-robôs-desde-o-primeiro-dia)
@@ -115,6 +119,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **79.** [Um gerador que não encontra o que já fez refaz tudo](console-and-tools.md#79-um-gerador-que-não-encontra-o-que-já-fez-refaz-tudo)
 - **82.** [Uma ferramenta que esvazia a pasta ao iniciar leva o que outros salvaram ali](console-and-tools.md#82-uma-ferramenta-que-esvazia-a-pasta-ao-iniciar-leva-o-que-outros-salvaram-ali)
 - **83.** [Um programa iniciado pelo código com a entrada aberta pode ficar esperando uma entrada que nunca chega](console-and-tools.md#83-um-programa-iniciado-pelo-código-com-a-entrada-aberta-pode-ficar-esperando-uma-entrada-que-nunca-chega)
+- **88.** [No Windows e no macOS, “AR.txt” e “ar.txt” são o mesmo arquivo](console-and-tools.md#88-no-windows-e-no-macos-artxt-e-artxt-são-o-mesmo-arquivo)
 
 ## Git e processo
 

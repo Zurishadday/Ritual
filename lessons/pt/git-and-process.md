@@ -86,7 +86,7 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 ### 47. O que se trabalha em paralelo colide no que é compartilhado
 
-`from: 28067331` · `by: ai`
+`from: ab294366` · `by: ai`
 
 **A ideia.** Quando várias pessoas trabalham ao mesmo tempo, cada uma vê bem a sua parte. O que elas compartilham (os testes, os dados, os documentos do projeto inteiro) combina as mudanças de todas: nomes que colidem, cópias que ficam para trás, testes que leem um trabalho de outra pessoa ainda incompleto. Integrar é trabalho, não é colar.
 
@@ -96,11 +96,13 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 **Mais um exemplo.** Os testes de uma branch davam “404” numa página nova que existia. A porta de teste, fixada na configuração, estava ocupada pelo servidor da pasta principal, que rodava os próprios testes; esperar não liberou a porta. A correção foi uma porta que cada pasta pode escolher com uma variável de ambiente, com a usual como padrão.
 
-**Pergunta detectora.** Qual arquivo duas peças estão tocando ao mesmo tempo, e quem o integra? Meu teste está lendo um trabalho de outra pessoa ainda incompleto? Em qual branch esta pasta está logo antes do commit, e quem mais a usa? Qual recurso fixo (uma porta, um banco de testes) cópias separadas ainda compartilham?
+**Um quarto exemplo.** 6 lições de uma mesma história foram escritas ao mesmo tempo, e cada autor decidia de memória o que um personagem tinha ou fazia. Um dizia que uma personagem “não tem martelo” depois de a lição anterior tê-la procurando o martelo na caixa de ferramentas; outro tinha um personagem cansado demais para remar e um quiz cuja resposta certa era que ele remou. Revisores encontraram os dois como perguntas de quiz com duas respostas defensáveis. No mesmo tipo de trabalho, 6 agentes desenharam ao mesmo tempo as ilustrações de um módulo, cada um inventando as suas convenções: o quadro de uma personagem saiu pontilhado enquanto a legenda de uma lição dizia que pontilhado significa seta. E um curso novo que reaproveitou módulos de outro deu ao seu mentor o nome de um personagem que um dos módulos reaproveitados já tinha.
 
-**Sinal de alerta.** “Cada um testou a sua” · “a falha está na outra peça” · “cada um mexe em arquivos diferentes, não colidem.” · “Dá 404, mas carrega no meu navegador.”
+**Pergunta detectora.** Quais duas peças estão tocando ao mesmo tempo (um arquivo, fatos compartilhados), e quem as integra? Meu teste está lendo um trabalho de outra pessoa ainda incompleto? Em qual branch esta pasta está antes do commit, e quem mais a usa? Qual recurso fixo (uma porta, um banco) cópias separadas ainda compartilham?
 
-**O que fazer.** Tenha uma pessoa integrando o que é compartilhado, com uma etapa que pare se um nome colidir. Faça os testes lerem o original, e não uma cópia. Rode a suíte de testes completa uma vez, quando todos terminarem, ou sem as peças que ainda estão mudando, e diga quais ficaram de fora. E salve juntas as peças que compartilham arquivos, para que cada versão salva funcione por inteiro. Dê a cada sessão a sua própria pasta (`git worktree`), leia `git status -sb` antes de cada commit, e depois de um push confira se a branch remota tem o commit. Pastas separadas ainda compartilham o que a configuração fixa: torne cada recurso fixo escolhível com uma variável, com o valor usual como padrão, e quando um teste falhar com “not found”, descubra quem ocupa a porta antes de mexer no código (ver a lição 27).
+**Sinal de alerta.** “Cada um testou a sua” · “a falha está na outra peça” · “cada um mexe em arquivos diferentes, não colidem.” · “Dá 404, mas carrega no meu navegador.” · “Cada um faz a sua lição, a gente unifica depois.”
+
+**O que fazer.** Tenha uma pessoa integrando o que é compartilhado, com uma etapa que pare se um nome colidir. Faça os testes lerem o original, e não uma cópia. Rode a suíte de testes completa uma vez, quando todos terminarem, ou sem as peças que ainda estão mudando, e diga quais ficaram de fora. E salve juntas as peças que compartilham arquivos, para que cada versão salva funcione por inteiro. Dê a cada sessão a sua própria pasta (`git worktree`), leia `git status -sb` antes de cada commit, e depois de um push confira se a branch remota tem o commit. Pastas separadas ainda compartilham o que a configuração fixa: torne cada recurso fixo escolhível com uma variável, com o valor usual como padrão, e quando um teste falhar com “not found”, descubra quem ocupa a porta antes de mexer no código (ver a lição 27). O que as peças compartilham sem ser um arquivo (os fatos de uma história, uma legenda, os nomes já usados) vai numa folha escrita antes de o trabalho ser dividido: cada autor a lê primeiro e acrescenta o que cria, e antes de usar um nome procura-o ali e em toda parte emprestada (ver a lição 6).
 
 ### 65. Uma regra sobre como trabalhar não tem exceção para passos pequenos
 
@@ -118,7 +120,7 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 ### 70. Um pedido aberto deriva para o que é mais fácil de criticar: o objetivo e o escopo devem estar no pedido
 
-`from: 129f524c` · `by: ai`
+`from: c5a61b04` · `by: ai`
 
 **A ideia.** Quando você pede a um revisor (uma pessoa ou um agente) “o que estamos deixando de fora?” ou “onde está a maior alavanca?”, ele responde o que é mais fácil de ver ou criticar a partir do lugar em que está, e não o que você queria melhorar. Se o objetivo só existe na sua cabeça, o revisor não tem como saber que deixou isso de fora.
 
@@ -128,7 +130,7 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 **Sinal de alerta.** “Vou dar total liberdade para que eles vejam o que ainda não vimos.”
 
-**O que fazer.** Escreva no pedido o objetivo de quem pediu o trabalho, nas palavras dessa pessoa, mais uma linha com o que está fora do escopo. Se você quiser liberdade para encontrar pontos cegos, conceda-a dentro desse escopo, e deixe uma única linha para o que for achado fora dele.
+**O que fazer.** Escreva no pedido o objetivo de quem pediu o trabalho, nas palavras dessa pessoa, mais uma linha com o que está fora do escopo. Se você quiser liberdade para encontrar pontos cegos, conceda-a dentro desse escopo, e deixe uma única linha para o que for achado fora dele. Dizer ao pedido onde fica cada fato de negócio é a lição 6; um “encontre tudo” virado em “os N principais” é a lição 16.
 
 ### 76. Uma aprovação vale para a peça para a qual foi dada
 

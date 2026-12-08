@@ -4,7 +4,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 11. Retirer un graphique ne retire pas l'affirmation qu'il faisait
 
-`from: 749c81c5` · `by: ai`
+`from: 979d410a` · `by: ai`
 
 **L'idée.** Si vous retirez quelque chose parce que la donnée n'était pas fiable, la même affirmation vit probablement encore dans d'autres textes, écrite avec d'autres mots.
 
@@ -16,11 +16,13 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Un quatrième exemple.** Pendant qu'une histoire était conçue avec une personne, celle-ci a modifié un prémisse central de son univers. Dans la même réponse, une option d'intrigue rédigée sous l'ancien prémisse a été recommandée, et elle contredisait le nouveau ; la personne a dû le signaler.
 
-**Question détectrice.** Quels autres textes disent la même chose que ce que je viens de retirer ? Quand deux numérotations coexistent, chaque citation dit-elle quelle liste elle utilise ? Quand un prémisse change, quelles options rédigées sur l'ancien est-ce que je recommande encore ?
+**Un cinquième exemple.** Un cours a déplacé ses leçons d'un lecteur web pas à pas avec audio vers un jeu sans audio ni étapes numérotées. Les indices et les retours ont été recopiés tels quels : 73 d'entre eux disaient « réécoutez » ou « consultez le calendrier à l'étape 5 ». Aucun test ne l'a remarqué pendant quatre modules ; un relecteur l'a fait, puis un test qui cherchait ces mots dans tous les textes du jeu les a tous trouvés. Dans un autre projet, un nouveau cours a réutilisé 10 modules sur 12 d'un cours existant, et quatre leçons réutilisées disaient « comme vous l'avez vu dans le module 4 » ou « module 6 », qui n'avaient pas été empruntés.
 
-**Signal d'alarme.** « J'ai déjà retiré le graphique. » · « Les numéros sont les mêmes. » · « Cette option était déjà bien pensée, je ne fais que l'adapter. »
+**Question détectrice.** Quels autres textes disent la même chose que ce que je viens de retirer ? Quand deux numérotations coexistent, chaque citation dit-elle quelle liste elle utilise ? Quand un prémisse change, quelles options rédigées sur l'ancien est-ce que je recommande encore ? Qu'est-ce que le déplacement a laissé derrière lui, que des textes gardés nomment encore ?
 
-**Que faire.** Cherchez par sujet, pas par identifiant. Les échos n'ont pas de nom de variable. Quand deux numérotations coexistent, citez avec un préfixe qui nomme la liste (« v2 #46 », « bibliothèque #46 »), et cherchez chaque citation de la plage modifiée dans chaque fichier, pas seulement dans celui que vous avez renuméroté (voir la leçon 8). Quand la base d'une proposition change, écrivez le nouveau prémisse en une ligne et, en dessous, chaque élément construit sur l'ancien avec « convient » ou « ne convient pas » ; ne recommandez que ceux qui conviennent, et reconstruisez les autres à partir du nouveau prémisse.
+**Signal d'alarme.** « J'ai déjà retiré le graphique. » · « Les numéros sont les mêmes. » · « Cette option était déjà bien pensée, je ne fais que l'adapter. » · « Je la copie telle quelle, elle a déjà été relue. »
+
+**Que faire.** Cherchez par sujet, pas par identifiant. Les échos n'ont pas de nom de variable. Quand deux numérotations coexistent, citez avec un préfixe qui nomme la liste (« v2 #46 », « bibliothèque #46 »), et cherchez chaque citation de la plage modifiée dans chaque fichier, pas seulement dans celui que vous avez renuméroté (voir la leçon 8). Quand la base d'une proposition change, écrivez le nouveau prémisse en une ligne et, en dessous, chaque élément construit sur l'ancien avec « convient » ou « ne convient pas » ; ne recommandez que ceux qui conviennent, et reconstruisez les autres à partir du nouveau prémisse. Quand un contenu passe dans un autre support ou dans un ensemble nouveau, listez ce que l'ancien avait et que le nouveau n'a pas (l'audio, les étapes numérotées, les boutons, les modules laissés de côté), transformez cette liste en recherche sur chaque texte, et lancez-la sur ce qui a déjà été déplacé (voir la leçon 76).
 
 ### 37. Documenter ce qui existe, pas ce que vous aimeriez qu'il existe
 
@@ -104,7 +106,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 51. Ce qui vous paraît évident est la première chose à enseigner
 
-`from: 8dca481f` · `by: ai`
+`from: b8305fdc` · `by: ai`
 
 **L'idée.** Quelqu'un qui sait déjà ne voit pas les étapes qu'il franchit sans y penser. Son premier exemple apporte donc plusieurs notions nouvelles à la fois, et un débutant se perd dès la première ligne.
 
@@ -114,11 +116,15 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Encore un exemple.** Une leçon pour débutants demandait, en une phrase, de sélectionner une colonne, de cliquer sur sa lettre et de choisir une commande de tri dans le menu Données d'un tableur, du plus grand au plus petit : quatre actions, et aucune vidéo ni image de ce menu nulle part dans le cours. Le relecteur l'a validée : un chemin de menu écrit comptait comme enseigné. Le responsable du cours l'a repérée ; la règle changée, le même relecteur a signalé douze étapes de plus dans ce module.
 
-**Question détectrice.** Dans mon premier exemple, combien de notions sont nouvelles pour quelqu'un qui ne sait rien ? Chaque symbole, chaque mot, chaque nom de bouton et chaque action que je demande a-t-il déjà été enseigné ? Un mot désigne-t-il deux choses ? Un message nomme-t-il quelque chose qui n'a pas encore été enseigné ?
+**Un quatrième exemple.** Cinq prototypes de jeux d'entraînement pour un cours de données destiné aux débutants n'ont pas été compris par le propriétaire du cours : chacun demandait à l'apprenant d'utiliser une commande inconnue pour faire un nouveau calcul sur une idée nouvelle. Reconstruits avec un objectif visible, une action par niveau, un curseur dont le résultat se met à jour en direct, et une vue avant-après du tableau, ils ont été compris immédiatement.
 
-**Signal d'alarme.** « N'importe qui comprend ça » · « ce n'est qu'une ligne » · « c'est le mot habituel » · « le message l'explique » · « il donne déjà le chemin du menu ».
+**Un cinquième exemple.** Une vidéo pour débutants expliquait pourquoi deux dates peuvent être soustraites. Elle disait que le tableur compte les jours à partir d'une date d'origine du XIXe siècle, et montrait qu'une date de cette année est « le jour 45 mille et quelques ». Deux relecteurs l'ont approuvée. Le propriétaire du cours l'a regardée et a dit qu'elle répondait à un doute en en créant un autre. Elle a été réécrite avec la seule idée : à l'intérieur, une date est un compteur de jours ; du 15 au 20, il augmente de cinq, donc la soustraction donne 5.
 
-**Que faire.** Avant d'écrire, listez ce que votre exemple tient pour acquis (symboles, mots, clics, choses que l'apprenant aurait déjà dû construire) et enseignez-les d'abord : une idée nouvelle à la fois, chaque symbole expliqué à sa première apparition. Cherchez chaque mot qui correspond au nom d'un bouton, et chaque action demandée, de la même façon que vous cherchez un symbole. Si c'est possible, laissez une vérification automatique comparer ce que chaque exemple utilise avec ce qui a déjà été enseigné. Lisez les messages et les indications de l'interface dans l'ordre où l'apprenant les rencontre, et cherchez chaque nom qu'ils emploient comme vous cherchez un symbole. Donnez un seul nom à chaque chose et gardez-le (voir la leçon 2). Une action dans un vrai outil ne compte comme enseignée qu'une fois que l'apprenant l'a vue (une vidéo, un dessin ou une image de cet écran) : indiquez où, et demandez une action par ligne, avec ce qu'il verra après elle (voir la leçon 58).
+**Question détectrice.** Dans mon premier exemple ou mon premier niveau, combien de notions sont nouvelles pour un débutant, commandes comprises ? Chaque symbole, chaque mot, chaque nom de bouton et chaque action que je demande a-t-il déjà été enseigné ? Un mot désigne-t-il deux choses ? Un message nomme-t-il quelque chose qui n'a pas encore été enseigné ?
+
+**Signal d'alarme.** « N'importe qui comprend ça » · « ce n'est qu'une ligne » · « c'est le mot habituel » · « le message l'explique » · « il donne déjà le chemin du menu » · « Les consignes l'expliquent. » · Un nombre gros et exact qui « a l'air réel ».
+
+**Que faire.** Avant d'écrire, listez ce que votre exemple tient pour acquis (symboles, mots, clics, choses que l'apprenant aurait déjà dû construire) et enseignez-les d'abord : une idée nouvelle à la fois, chaque symbole expliqué à sa première apparition. Cherchez chaque mot qui correspond au nom d'un bouton, et chaque action demandée, de la même façon que vous cherchez un symbole. Si c'est possible, laissez une vérification automatique comparer ce que chaque exemple utilise avec ce qui a déjà été enseigné. Lisez les messages et les indications de l'interface dans l'ordre où l'apprenant les rencontre, et cherchez chaque nom qu'ils emploient comme vous cherchez un symbole. Donnez un seul nom à chaque chose et gardez-le (voir la leçon 2). Une action dans un vrai outil ne compte comme enseignée qu'une fois que l'apprenant l'a vue (une vidéo, un dessin ou une image de cet écran) : indiquez où, et demandez une action par ligne, avec ce qu'il verra après elle (voir la leçon 58). Dans un exercice ou un jeu, comptez ce qui est nouveau à chaque niveau, commande comprise ; s'il y en a plus d'une, ajoutez un niveau avant, gardez le but en vue et faites en sorte que chaque action change tout de suite quelque chose à l'écran (voir la leçon 32). Un chiffre exact ou un détail interne (une date d'origine, un code) dont l'idée n'a pas besoin est une notion nouvelle de plus : montrez l'idée avec de petits nombres que l'apprenant peut vérifier, et donnez au détail sa propre étape avec sa raison, ou retirez-le.
 
 ### 52. Écrire sur un outil qui évolue vite à partir de la pratique d'aujourd'hui, pas de mémoire
 
@@ -194,17 +200,19 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 86. En montrant l'avancement, séparez ce qui peut être utilisé de ce qui n'est qu'écrit
 
-`from: f600fded` · `by: ai`
+`from: 617f9b1c` · `by: ai`
 
 **L'idée.** « Terminé » ne veut pas dire la même chose pour celui qui construit et pour celui qui va utiliser. Si un point d'avancement mélange ce qui est écrit (plans, scripts, spécifications) avec ce qui est construit (ce qui s'ouvre et s'utilise), la personne croit voir quelque chose qui n'existe pas encore, et se perd quand elle ne le trouve pas.
 
 **Exemple.** Après plusieurs jours de travail, un compte rendu disait « les 16 chapitres, approuvés ». Le propriétaire a demandé à voir le jeu de ces chapitres ; on lui a montré une vieille page et un seul niveau prototype. Il s'est perdu (« combien de travail as-tu fait ? Je veux voir le jeu ») : ce qui était approuvé, c'étaient des scripts sur papier, et un seul niveau avait été construit.
 
-**Question détectrice.** De ce que j'appelle « terminé », qu'est-ce qui peut être ouvert et utilisé aujourd'hui, et qu'est-ce qui n'est qu'écrit ? L'ai-je dit en ces termes avant qu'on me demande de voir ?
+**Un autre exemple.** Douze vidéos ont été approuvées, placées dans leurs leçons, et la branche a été fusionnée ; le compte rendu disait « prêt ». La commande de déploiement, lancée sans options, avait publié sur l'environnement de test, et sur le vrai site la section qui contient les vidéos était fermée volontairement. Le propriétaire a dit : « si ce n'est pas en production, ça ne m'aide pas ; ce n'est pas terminé, ça passe en attente ».
 
-**Signal d'alarme.** « Les 16 sont terminés » · « c'est approuvé » sans dire sous quelle forme · montrer une ancienne version pour illustrer une nouvelle.
+**Question détectrice.** De ce que j'appelle « terminé », qu'est-ce qui peut être ouvert et utilisé aujourd'hui, et qu'est-ce qui n'est qu'écrit ? L'ai-je dit en ces termes avant qu'on me demande de voir ? Ai-je ouvert le résultat à l'adresse qu'utilise la personne, dans l'environnement que mon déploiement a affiché ?
 
-**Que faire.** Dans chaque compte rendu d'avancement, une ligne par couche : ce qui est écrit, ce qui est construit et ce qui peut être utilisé, avec le lien vers ce qui peut être utilisé. Si une ancienne version est montrée pour donner une idée, dites-le avant de la montrer. Décrire un système tel qu'il fonctionne aujourd'hui est la leçon 37 ; un mot qui a deux sens est la leçon 2 ; le verbe qui distingue une intention d'une mesure est la leçon 19.
+**Signal d'alarme.** « Les 16 sont terminés » · « c'est approuvé » sans dire sous quelle forme · montrer une ancienne version pour illustrer une nouvelle · « prêt » juste après une fusion de branche · une commande de déploiement sans nom d'environnement.
+
+**Que faire.** Dans chaque compte rendu d'avancement, une ligne par couche : ce qui est écrit, ce qui est construit et ce qui peut être utilisé, avec le lien vers ce qui peut être utilisé. Si une ancienne version est montrée pour donner une idée, dites-le avant de la montrer. Décrire un système tel qu'il fonctionne aujourd'hui est la leçon 37 ; un mot qui a deux sens est la leçon 2 ; le verbe qui distingue une intention d'une mesure est la leçon 19. Pour un site publié, « utilisable » veut dire vu en fonctionnement à l'adresse réelle : lisez l'environnement que le déploiement a affiché et demandez la page là-bas. Tout ce qui est moins que cela est « partiel », noté comme en attente le même tour, avec ce qui bloque (voir les leçons 18 et 27).
 
 ### AI-1. Si vous restreignez l'endroit où le modèle peut écrire, il écrit là où vous le laissez
 

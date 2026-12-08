@@ -54,6 +54,8 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **71.** [Una puntuación promedio deja pasar el único error que importa](tests-and-checks.md#71-una-puntuación-promedio-deja-pasar-el-único-error-que-importa)
 - **72.** [Un juez que ya vio sus propios veredictos anteriores ya no es independiente](tests-and-checks.md#72-un-juez-que-ya-vio-sus-propios-veredictos-anteriores-ya-no-es-independiente)
 - **74.** [Si la puntuación sale de los mismos casos con los que afinaste, mide qué tan bien los memorizaste](tests-and-checks.md#74-si-la-puntuación-sale-de-los-mismos-casos-con-los-que-afinaste-mide-qué-tan-bien-los-memorizaste)
+- **87.** [Un caso del conjunto no dice nada del conjunto](tests-and-checks.md#87-un-caso-del-conjunto-no-dice-nada-del-conjunto)
+- **91.** [Corre la lista de revisión del revisor antes de llamar al revisor](tests-and-checks.md#91-corre-la-lista-de-revisión-del-revisor-antes-de-llamar-al-revisor)
 - **EDU-1.** [Si la respuesta sale igual sin la habilidad, el ejercicio no la mide](tests-and-checks.md#edu-1-si-la-respuesta-sale-igual-sin-la-habilidad-el-ejercicio-no-la-mide)
 - **EDU-4.** [Si adivinas la correcta por su lugar, su largo o su aspecto, el quiz mide la suerte](tests-and-checks.md#edu-4-si-adivinas-la-correcta-por-su-lugar-su-largo-o-su-aspecto-el-quiz-mide-la-suerte)
 
@@ -95,6 +97,8 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **77.** [Una gráfica animada no debe mentir a mitad de camino](interface-and-design.md#77-una-gráfica-animada-no-debe-mentir-a-mitad-de-camino)
 - **80.** [El aspecto de un personaje no sale de la etiqueta de su grupo](interface-and-design.md#80-el-aspecto-de-un-personaje-no-sale-de-la-etiqueta-de-su-grupo)
 - **85.** [Lo que aparece al pasar el puntero tiene que irse cuando el puntero se va](interface-and-design.md#85-lo-que-aparece-al-pasar-el-puntero-tiene-que-irse-cuando-el-puntero-se-va)
+- **89.** [Cada regla que rechaza dice su propio nombre](interface-and-design.md#89-cada-regla-que-rechaza-dice-su-propio-nombre)
+- **90.** [El trabajo programado después del final de lo que lo contiene no ocurre, y nadie avisa](interface-and-design.md#90-el-trabajo-programado-después-del-final-de-lo-que-lo-contiene-no-ocurre-y-nadie-avisa)
 - **VIDEO-1.** [En un video, cada acción cae cuando la narración la nombra](interface-and-design.md#video-1-en-un-video-cada-acción-cae-cuando-la-narración-la-nombra)
 - **VIDEO-2.** [En un video, lo que cambia sin mostrarse se marca](interface-and-design.md#video-2-en-un-video-lo-que-cambia-sin-mostrarse-se-marca)
 - **WEB-2.** [Un formulario público recibe robots desde el primer día](interface-and-design.md#web-2-un-formulario-público-recibe-robots-desde-el-primer-día)
@@ -115,6 +119,7 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **79.** [Un generador que no encuentra lo que ya hizo, lo vuelve a hacer todo](console-and-tools.md#79-un-generador-que-no-encuentra-lo-que-ya-hizo-lo-vuelve-a-hacer-todo)
 - **82.** [Una herramienta que vacía su carpeta al arrancar se lleva lo que otros guardaron ahí](console-and-tools.md#82-una-herramienta-que-vacía-su-carpeta-al-arrancar-se-lleva-lo-que-otros-guardaron-ahí)
 - **83.** [Un programa que arranca desde código con la entrada abierta puede esperar una entrada que nunca llega](console-and-tools.md#83-un-programa-que-arranca-desde-código-con-la-entrada-abierta-puede-esperar-una-entrada-que-nunca-llega)
+- **88.** [En Windows y macOS, «AR.txt» y «ar.txt» son el mismo archivo](console-and-tools.md#88-en-windows-y-macos-artxt-y-artxt-son-el-mismo-archivo)
 
 ## Git y proceso
 

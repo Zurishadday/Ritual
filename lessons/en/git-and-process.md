@@ -86,7 +86,7 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 ### 47. What's worked on in parallel collides in what's shared
 
-`origin: field · ~sonnet · 2026-09` · `groups: console-and-tools, tests-and-checks` · `seen: claude-opus-5-5 2026-11`
+`origin: field · ~sonnet · 2026-09` · `groups: console-and-tools, tests-and-checks, writing-and-docs, interface-and-design` · `seen: claude-opus-5-5 2026-11`
 
 **The idea.** When several people work at once, each sees their own piece clearly. What they share (the tests, the data, the documents for the whole project) combines their changes: names that clash, copies that fall behind, tests that read someone else's half-finished work. Integrating is work, not a paste.
 
@@ -96,11 +96,13 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 **One more example.** A branch's tests got "404" on a new page that did exist. The test port, fixed in the configuration, was held by the main folder's server, which was running its own tests; waiting did not free it. The fix was a port each folder can choose with an environment variable, the usual one as the default.
 
-**Detector question.** Which file are two pieces touching at the same time, and who integrates it? Is my test reading another person's half-finished work? Which branch is this folder on right before the commit, and who else uses it? What fixed resource (a port, a test database) do separate copies still share?
+**A fourth example.** Six lessons of one story were written at once, each author deciding from memory what a character had or did. One said a character "has no hammer" after the previous lesson had her looking for it in her toolbox; another had a character too tired to row and a quiz whose right answer was that he rowed. Reviewers found both as quiz questions with two defensible answers. In the same kind of work, six agents drew one module's illustrations at once, each inventing its own conventions: one character's frame came out dotted while a lesson's legend said dotted means an arrow. And a new course that reused modules of another named its mentor after a character one of the reused modules already had.
 
-**Warning sign.** "Each of us tested our own" · "the failure is in another piece" · "each one touches different files, they don't collide." · "It fails with 404, but it loads in my browser."
+**Detector question.** What are two pieces touching at the same time (a file, shared facts), and who integrates it? Is my test reading another person's half-finished work? Which branch is this folder on before the commit, and who else uses it? What fixed resource (a port, a database) do separate copies still share?
 
-**What to do.** Have one person integrate what's shared, with a step that stops if a name clashes. Have the tests read the original, not a copy. Run the full test suite once everyone is done, or without the pieces that are still changing, and say which ones were left out. And save pieces that share files together, so each saved version works in full. Give each session its own folder (`git worktree`), read `git status -sb` before every commit, and after a push check that the remote branch has the commit. Separate folders still share what the configuration fixes: make each fixed resource choosable with a variable, the usual value as the default, and when a test fails with "not found", find who holds the port before touching the code (see lesson 27).
+**Warning sign.** "Each of us tested our own" · "the failure is in another piece" · "each one touches different files, they don't collide." · "It fails with 404, but it loads in my browser." · "Each one gets their own lesson, we unify later."
+
+**What to do.** Have one person integrate what's shared, with a step that stops if a name clashes. Have the tests read the original, not a copy. Run the full test suite once everyone is done, or without the pieces that are still changing, and say which ones were left out. And save pieces that share files together, so each saved version works in full. Give each session its own folder (`git worktree`), read `git status -sb` before every commit, and after a push check that the remote branch has the commit. Separate folders still share what the configuration fixes: make each fixed resource choosable with a variable, the usual value as the default, and when a test fails with "not found", find who holds the port before touching the code (see lesson 27). What the pieces share without a file (a story's facts, a legend, the names already taken) goes on one sheet written before the work is split: each author reads it first and adds what they create, and before using a name searches for it there and in every borrowed part (see lesson 6).
 
 ### 65. A rule about how to work has no exception for small steps
 
@@ -128,7 +130,7 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 **Warning sign.** "I'll give them total freedom so they see what we haven't."
 
-**What to do.** Write in the brief the goal of whoever asked for the work, in their words, plus one line of what is out of scope. If you want freedom to find blind spots, grant it inside that scope, and leave a single line for anything found outside it.
+**What to do.** Write in the brief the goal of whoever asked for the work, in their words, plus one line of what is out of scope. If you want freedom to find blind spots, grant it inside that scope, and leave a single line for anything found outside it. Telling the brief where each business fact lives is lesson 6; a "find all" turned into "top N" is lesson 16.
 
 ### 76. An approval covers the piece it was given for
 

@@ -58,7 +58,7 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 ### 16. Your checker's filter usually excludes exactly what matters
 
-`origin: field · ~opus · 2026-08` · `seen: ~opus 2026-10`
+`origin: field · ~opus · 2026-08` · `groups: git-and-process` · `seen: ~opus 2026-10`
 
 **The idea.** Every automatic review filters for what's "relevant", and that filter can leave it blind exactly where the problem is.
 
@@ -70,11 +70,13 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **A fourth example.** An accessibility scan of a consent banner was scoped to an id written from memory, which belonged to the banner's heading. It reported zero issues for that heading; the buttons and the checkbox were never scanned. It came out only because, in the same script, looking up the buttons inside that selector returned an empty list. In the same session, a filter on a server log searched for the word "cron", but the scheduled-run lines print the schedule (`*/5 * * * *`): the result came back empty and almost read as "the job did not run" (lesson 1).
 
-**Detector question.** What does my filter leave out? Write it down before you believe the result. And how many did it select? Zero is not a pass. Is what it selected the thing I meant, and did I copy the selector from the page or from memory?
+**A fifth example.** To find which lessons of an online course needed an explanatory animation, an agent was asked for "12 to 20 entries, by priority". It read 24 of 139 lessons in depth and the rest only by their headings, and said so in its report. The list was delivered as the analysis, and the owner had to ask why an obvious gap was missing. A second round, with no cap and nine agents that each listed the files it had read in full, found 340 concepts. In another project, six lessons were drafted in a temporary folder the validator never reads, and arrived with 5 failures it would have caught.
 
-**Warning sign.** "It found 48 differences, I already have the list" · "the test goes through all of them" · "the filtered run passed." · "0 issues" from a scan whose selection I didn't count.
+**Detector question.** What does my filter leave out? Write it down before you believe the result. And how many did it select? Zero is not a pass. Is what it selected the thing I meant, and did I copy the selector from the page or from memory? Did I cap a "find all" (top N, by priority)?
 
-**What to do.** Write down what the filter leaves out and check a sample of the excluded items by hand. And when you learn that a filter left you blind, look for the other similar filters you already wrote: a review that stripped all spaces from the code joined two words into one and rejected correct code, shortly after the same lesson had been learned from a different normalization. Before you read the verdict of a filtered test run, count what the filter selected (`--list`, or the runner's count of tests run), and filter by an id rather than by a name: a run that selected nothing has no verdict, and no verdict means "I don't know" (see lesson 44). Before you believe a scoped check, print how many elements or lines it took and one of them (its tag or its text), with the selector or the word copied from the page or from a real output line (see lesson 29).
+**Warning sign.** "It found 48 differences, I already have the list" · "the test goes through all of them" · "the filtered run passed." · "0 issues" from a scan whose selection I didn't count. · "I reviewed X of Y in depth", relayed without the Y.
+
+**What to do.** Write down what the filter leaves out and check a sample of the excluded items by hand. And when you learn that a filter left you blind, look for the other similar filters you already wrote: a review that stripped all spaces from the code joined two words into one and rejected correct code, shortly after the same lesson had been learned from a different normalization. Before you read the verdict of a filtered test run, count what the filter selected (`--list`, or the runner's count of tests run), and filter by an id rather than by a name: a run that selected nothing has no verdict, and no verdict means "I don't know" (see lesson 44). Before you believe a scoped check, print how many elements or lines it took and one of them (its tag or its text), with the selector or the word copied from the page or from a real output line (see lesson 29). A folder is a filter too: work drafted outside the folder a validator reads was never validated, so run it there before handing it over. And so is a cap: for a sweep, ask for everything and prioritize afterwards yourself; each agent reports how many items it read in full out of the total, and partial coverage is said when the result is presented, or the rest is split across more agents.
 
 ### 17. Code that compiles is not code that runs
 
@@ -156,11 +158,13 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Example.** A summary's test passed on the developer's Windows machine and was pushed, six commits in a row. On the Linux CI runners it failed every time: the machines were fast enough to log an entry in the same millisecond as the mark the test had just written, so "after the mark" left it out. The local verdict was read every time; the other machines' verdict sat in an email until the user found it.
 
-**Detector question.** Where will this really run, and did my check run there, or only here? If a verdict from there exists (CI, a staging server, the user's device), did I read it before saying it works?
+**Another example.** A site built fine in the folder where the work happened and failed in the folder it was deployed from, with an error about a web font. The first folder had a compiler cache from days before and never fetched the font again; the other built from scratch and hit a compiler bug. It looked like "the other folder is misconfigured".
 
-**Warning sign.** "It works on my machine", or a push followed by the next task while CI is still running or red. Anything that depends on time, order, speed, file name case, path separators, line endings, locale or time zone.
+**Detector question.** Where will this really run, and did my check run there, or only here? If a verdict from there exists (CI, a staging server, the user's device), did I read it before saying it works? Did it run from scratch, without my cache, as the deploy runs it?
 
-**What to do.** Name the machines the work runs on and get a verdict from each: read CI to its end after a push (each job, not the first green), run on the server or a copy of it, or ask for the user's result. A failure on one of them is real even if it never shows here: reproduce it here by forcing the difference (a fixed date, a fast clock, a case-sensitive path) before fixing it, and fix the assumption, not the machine.
+**Warning sign.** "It works on my machine", or a push followed by the next task while CI is still running or red. Anything that depends on time, order, speed, file name case, path separators, line endings, locale or time zone. The same commit passes in one folder and fails in another.
+
+**What to do.** Name the machines the work runs on and get a verdict from each: read CI to its end after a push (each job, not the first green), run on the server or a copy of it, or ask for the user's result. A failure on one of them is real even if it never shows here: reproduce it here by forcing the difference (a fixed date, a fast clock, a case-sensitive path) before fixing it, and fix the assumption, not the machine. A build from scratch is one of those machines: before saying the build works, run it without the cache (in a copy of the folder, move the cache aside; never delete someone else's).
 
 ### 71. An average score lets through the one error that matters
 
@@ -198,11 +202,41 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Example.** An LLM assistant was tuned over six versions looking at only two practice conversations, and reached 92.5%. Its instructions carried, as examples, four lines taken from those same conversations. On a conversation it had never seen, it scored 64%. With a set of ten, four held out only for measuring, the next version went up on the tuning cases (62% to 67%) and did not go up on the held-out ones (64.8% to 60.2%, on four conversations).
 
-**Detector question.** Does this score come from cases I also used to decide the change, or that live inside the instructions as examples? Are there held-out cases nobody looked at while tuning?
+**Another example.** An agent fixed the pattern rules that grade learners' free-text answers in two lessons, then wrote 40 "blind" control sentences: all 40 passed, and it admitted it already knew the rules. A second agent read only what the learner sees, wrote down what it expected before opening the rules, and wrote 48 sentences: 3 were wrong sentences the rules accepted as correct.
 
-**Warning sign.** "It's up to 92%", measured on the usual cases · "I'll add this case as an example so it gets it right".
+**Detector question.** Does this score come from cases I also used to decide the change, or that live inside the instructions as examples? Are there held-out cases nobody looked at while tuning, written by someone who did not tune?
 
-**What to do.** From the start, split cases for tuning and cases only for measuring, with variety. Changes come only from the first set and stay only if the score on the second set goes up. No example in the instructions comes from a case in the set; examples are invented. Every look at the held-out cases spends them a little: after several looks, build new ones. Choosing one setting on its extreme samples is lesson 67; an exercise that carries its own answer, EDU-2.
+**Warning sign.** "It's up to 92%", measured on the usual cases · "I'll add this case as an example so it gets it right" · "All passed without adjustment", said by whoever just adjusted.
+
+**What to do.** From the start, split cases for tuning and cases only for measuring, with variety. Changes come only from the first set and stay only if the score on the second set goes up. No example in the instructions comes from a case in the set; examples are invented. Every look at the held-out cases spends them a little: after several looks, build new ones. Choosing one setting on its extreme samples is lesson 67; an exercise that carries its own answer, EDU-2. The held-out cases are written by someone who did not tune, who writes down the expected result of each before seeing the checker; if there is nobody else, put time and another task in between, and say so when reporting (see lesson 28).
+
+### 87. One case of the set does not speak for the set
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** When what the user sees depends on an attribute of theirs (country, language, browser, currency), testing one value only proves that value. A provider can cover some values and silently leave others out.
+
+**Example.** To learn whether buyers from a region would see the checkout in their local currency, one country was tried and showed its local currency. The person asked why only that one. Trying all 18 countries showed that three still saw the seller's home currency: the payment provider does not convert to theirs. They had to be charged in US dollars instead.
+
+**Detector question.** Which attribute of the user does this result depend on? Did I try every value my users bring, or one and assume the rest? Which ones might the provider not cover?
+
+**Warning sign.** "It works for X, so it works for everyone."
+
+**What to do.** List the values your users bring, try each one (or one per group the provider treats differently), and show the result as a table, value by value. The same check across machines is lesson 55, across keyboard layouts lesson 57; a setting chosen on one sample is lesson 67.
+
+### 91. Run the reviewer's checklist before you call the reviewer
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: writing-and-docs`
+
+**The idea.** When an expensive reviewer always applies the same checklist and half of it can be counted (the longest option, a word only the right answer has, an unclosed bold, an example that repeats another answer), a script runs that half before the reviewer is called.
+
+**Example.** One review round of a six-lesson module used 15 agents and about 2.6 million tokens. Most must-fix findings were already on the reviewer's fixed checklist: a correct option 20 % longer than the rest, a turn's example identical to a later answer, a broken bold marker. A 100-line script calibrated on those versions catches the three errors and lets their fixes pass.
+
+**Detector question.** Of what the reviewer will look for, what can a script find first? Did I run it on what I hand over, in the folder where it will live?
+
+**Warning sign.** "The review will catch that" · a draft that never met the validator because "it isn't in place yet".
+
+**What to do.** Turn each countable item of the reviewer's checklist into a script, calibrate it on real versions that had the error and on their fixes, and make whoever writes and whoever fixes run it down to 0 findings before handing over. Have it print how many items it checked and fail on zero. Calibrating a check on the real error is lesson 13; a folder the validator doesn't read is lesson 16.
 
 ### EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it
 

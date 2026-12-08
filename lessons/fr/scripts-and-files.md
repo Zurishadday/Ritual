@@ -4,7 +4,7 @@ Ce qui s'applique quand un programme écrit, génère, transforme ou déplace de
 
 ### 6. La définition métier vit à un seul endroit
 
-`from: 4a309d46` · `by: ai`
+`from: 502ef98e` · `by: ai`
 
 **L'idée.** Si la règle qui définit « ce qui compte comme actif » est répétée dans chaque requête, les copies finiront par diverger. Ce n'est pas une question de si, mais de quand.
 
@@ -12,11 +12,13 @@ Ce qui s'applique quand un programme écrit, génère, transforme ou déplace de
 
 **Autre exemple.** Un simulateur d'entraînement à des conversations avec des clients classait secrètement un client sur trois comme « hors cible », avec une liste de raisons écrite dans son code ; un évaluateur notait ensuite la personne qui s'entraînait d'après le manuel de vente. Une des raisons du code n'était pas dans la règle du manuel. Le client simulé refusait d'acheter pour cette raison, et l'évaluateur reprochait à la personne de ne pas avoir écarté ce client. Le verdict mesurait l'écart entre deux copies de la règle, et la personne a conclu que le simulateur était fait pour que personne ne puisse vendre.
 
-**Question détectrice.** Si je modifie cette définition, combien de fichiers dois-je toucher ? Si c'est plus d'un, la règle n'est pas configurée à un seul endroit. Le code qui construit un cas et le code qui le juge lisent-ils la règle au même endroit ?
+**Encore un exemple.** L'agent qui construisait une caisse en ligne ne connaissait pas le nom du produit. Il a lu les consignes d'un autre dossier du projet, qui portait encore l'ancien nom, et l'a écrit à la main dans le nom affiché au moment du paiement. Le propriétaire l'a vu sur l'écran de paiement. La correction : lire le nom dans la table de la base de données où il vit.
 
-**Signal d'alarme.** « Je le mets aussi ici, ce n'est qu'une ligne » · « ce nombre ne changera pas » · « cette liste sert seulement à générer des cas ».
+**Question détectrice.** Si je modifie cette définition, combien de fichiers dois-je toucher ? Si c'est plus d'un, la règle n'est pas configurée à un seul endroit. Le code qui construit un cas et le code qui le juge lisent-ils la règle au même endroit ? Un fait qu'un agent va écrire (un nom, un prix) : lui ai-je dit où il vit ?
 
-**Que faire.** Placez la définition en un point que toutes les requêtes traversent, et faites-les toutes lire à partir de là. Un nombre saisi à la main qui recopie une valeur provenant d'ailleurs est aussi une définition répétée. Un générateur de cas et son juge lisent le même fichier de règles, et un test échoue si le générateur produit une condition que ce fichier ne connaît pas. Avant de blâmer celui qui a été jugé, vérifiez le cas par rapport à la règle officielle.
+**Signal d'alarme.** « Je le mets aussi ici, ce n'est qu'une ligne » · « ce nombre ne changera pas » · « cette liste sert seulement à générer des cas » · un nom, un prix ou une date écrits à la main dans du code qu'un agent a produit.
+
+**Que faire.** Placez la définition en un point que toutes les requêtes traversent, et faites-les toutes lire à partir de là. Un nombre saisi à la main qui recopie une valeur provenant d'ailleurs est aussi une définition répétée. Un générateur de cas et son juge lisent le même fichier de règles, et un test échoue si le générateur produit une condition que ce fichier ne connaît pas. Avant de blâmer celui qui a été jugé, vérifiez le cas par rapport à la règle officielle. Un brief à un agent donne une ligne par fait métier dont le travail a besoin, avec l'endroit où il vit (« le nom du cours vient de la table des cours ; ne jamais l'écrire à la main ») ; quand le travail revient, cherchez-y ces faits écrits à la main.
 
 **À ne pas confondre avec.** Répéter une explication volontairement, dans un support pédagogique, n'est pas copier une définition. Ce qu'il ne faut pas copier, c'est la règle qui calcule la valeur.
 

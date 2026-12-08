@@ -24,7 +24,7 @@ What applies when you calculate, measure, or display a number: dashboards, repor
 
 ### 2. Two things with the same name are not the same thing
 
-`origin: field · ~opus · 2026-08` · `groups: writing-and-docs` · `seen: claude-opus-5-5 2026-10, claude-opus-5-5 2026-11`
+`origin: field · ~opus · 2026-08` · `groups: writing-and-docs, interface-and-design` · `seen: claude-opus-5-5 2026-10, claude-opus-5-5 2026-11`
 
 **The idea.** "Active customer," "date," "the boss," "the threshold": the same word often hides two definitions. When two reports don't match, it's almost always this.
 
@@ -38,11 +38,13 @@ What applies when you calculate, measure, or display a number: dashboards, repor
 
 **A fifth example.** Six lesson scripts said "the portal shuffles the order of the options". It was true for the quiz, not for the sorting exercise, which shows its cards in the order written, grouped by answer, so they could be guessed by position. And the ordering exercise takes the written order as the answer: blocks copied scrambled from the script left a learner who built the sentence right unable to finish. A reviewer who read each component's code found both.
 
-**Detector question.** Is there a rule that's true for one of the two things and false for the other? And if I combine two figures in one calculation, do they come from the same universe, the same scale, and the same period? When "the system" does something: in which component, and in its siblings?
+**A sixth example.** A cohort was split into two weekly sessions, Wednesday and Saturday. The landing page, the option cards and the sign-up form said "Starts Monday the 14th", the day the first module unlocks, plus each session's time, but nowhere "first session: Wednesday 16 / Saturday 19". The owner had to point it out.
 
-**Warning sign.** "It's the same date" · "the view already filters it" · "they're both in pesos." · "The portal shuffles it."
+**Detector question.** Is there a rule that's true for one of the two things and false for the other? And if I combine two figures, do they come from the same universe, scale and period? When "the system" does something: in which component, and in its siblings? Is the date shown the one they plan around?
 
-**What to do.** Give each variant a different name in the code and on the screen, even if it's ugly. And before dividing or subtracting two figures from different sources, write down where each one comes from: if a result comes out the same in every case (they all lose, they all win), suspect the scale before the business. When a figure comes from a field or a count, read how it is computed (its documentation or its code) and write the unit next to the number: "19 blocks", not "23 lines". When a name is what matches two records (a title, a label), add a key only the right one can have, such as its author or its id, before acting on the match. To get the figure a second way, see lesson 12. A sentence about what "the system" does names the component, checked in its code ("the quiz shuffles; sorting does not"; see lesson 38).
+**Warning sign.** "It's the same date" · "the view already filters it" · "they're both in pesos." · "The portal shuffles it." · "The start date is already on the page."
+
+**What to do.** Give each variant a different name in the code and on the screen, even if it's ugly. And before dividing or subtracting two figures from different sources, write down where each one comes from: if a result comes out the same in every case (they all lose, they all win), suspect the scale before the business. When a figure comes from a field or a count, read how it is computed (its documentation or its code) and write the unit next to the number: "19 blocks", not "23 lines". When a name is what matches two records (a title, a label), add a key only the right one can have, such as its author or its id, before acting on the match. To get the figure a second way, see lesson 12. A sentence about what "the system" does names the component, checked in its code ("the quiz shuffles; sorting does not"; see lesson 38). Where a person picks among options, each option shows the date the person plans around (its first session, not the course start), taken from the schedule the system runs on, in every place that offers it (see lesson 8).
 
 ### 3. The current period is always incomplete
 
@@ -126,7 +128,7 @@ What applies when you calculate, measure, or display a number: dashboards, repor
 
 **Warning sign.** "It's the figure we already had" · "it comes out about that" · "you can see they all pass" · "that's what the source says, more or less." · A claim moved somewhere more visible (the top of a page, a chart, a post) without being reread against its source.
 
-**What to do.** Before writing a figure, measure it again and note next to it what data and what date it came from. Quantity words ("almost," "more than," "most") are numbers in disguise: measure them the same way. And if an image has calculations in it, have the same script that draws it do the math. Next to a sourced claim, copy the source's scope too: who measured it, over what population, when, and for a survey the question that was asked; an absolute word the source doesn't have goes. What you didn't find is said as yours ("we found no study"), and a recommendation with no source is signed ("we recommend"). A figure copied from a twin text, or told by a made-up character, is measured again on this text's own data; a cost is added up from each item's own record, not from one rate for every item.
+**What to do.** Before writing a figure, measure it again and note next to it what data and what date it came from. Quantity words ("almost," "more than," "most") are numbers in disguise: measure them the same way. And if an image has calculations in it, have the same script that draws it do the math. Next to a sourced claim, copy the source's scope too: who measured it, over what population, when, and for a survey the question that was asked; an absolute word the source doesn't have goes. What you didn't find is said as yours ("we found no study"), and a recommendation with no source is signed ("we recommend"). A figure copied from a twin text, or told by a made-up character, is measured again on this text's own data; a cost is added up from each item's own record, not from one rate for every item. A search capped at "the main ones" and presented as complete is lesson 16.
 
 ### 50. If two explanations predict the same thing, your example doesn't choose between them
 

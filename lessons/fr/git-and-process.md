@@ -86,7 +86,7 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 ### 47. Ce qui est travaillé en parallèle entre en collision dans ce qui est partagé
 
-`from: 28067331` · `by: ai`
+`from: ab294366` · `by: ai`
 
 **L'idée.** Quand plusieurs personnes travaillent en même temps, chacune voit clairement sa propre partie. Ce qu'elles partagent (les tests, les données, les documents de tout le projet) combine leurs modifications : des noms qui se heurtent, des copies qui prennent du retard, des tests qui lisent le travail à moitié fini de quelqu'un d'autre. Intégrer est un travail, pas un copier-coller.
 
@@ -96,11 +96,13 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 **Encore un exemple.** Les tests d'une branche ont obtenu un « 404 » sur une nouvelle page qui existait pourtant. Le port de test, fixé dans la configuration, était occupé par le serveur du dossier principal, qui lançait ses propres tests ; attendre ne le libérait pas. La correction : un port que chaque dossier peut choisir avec une variable d'environnement, l'usuel restant la valeur par défaut.
 
-**Question détectrice.** Quel fichier deux parties touchent-elles en même temps, et qui l'intègre ? Mon test lit-il le travail à moitié fini de quelqu'un d'autre ? Sur quelle branche se trouve ce dossier juste avant le commit, et qui d'autre l'utilise ? Quelle ressource fixe (un port, une base de test) les copies séparées partagent-elles encore ?
+**Un quatrième exemple.** Six leçons d'une même histoire ont été écrites en même temps, chaque auteur décidant de mémoire ce qu'un personnage avait ou faisait. L'un disait qu'un personnage « n'a pas de marteau » alors que la leçon précédente le faisait le chercher dans sa boîte à outils ; un autre avait un personnage trop fatigué pour ramer, et un quiz dont la bonne réponse était qu'il avait ramé. Les relecteurs ont trouvé les deux comme questions de quiz à deux réponses défendables. Dans le même genre de travail, six agents ont dessiné les illustrations d'un module en même temps, chacun inventant ses propres conventions : le contour d'un personnage est sorti en pointillés alors que la légende d'une leçon disait que les pointillés signifient une flèche. Et un nouveau cours qui réutilisait des modules d'un autre a donné à son mentor le nom d'un personnage que l'un des modules réutilisés avait déjà.
 
-**Signal d'alarme.** « Chacun a testé sa partie » · « l'échec est dans une autre partie » · « chacun touche des fichiers différents, ils ne se heurtent pas. » · « Ça échoue avec 404, mais ça se charge dans mon navigateur. »
+**Question détectrice.** Quelles deux parties touchent en même temps (un fichier, des faits partagés), et qui les intègre ? Mon test lit-il le travail à moitié fini de quelqu'un d'autre ? Sur quelle branche se trouve ce dossier avant le commit, et qui d'autre l'utilise ? Quelle ressource fixe (un port, une base) les copies séparées partagent-elles encore ?
 
-**Que faire.** Confiez à une seule personne l'intégration de ce qui est partagé, avec une étape qui s'arrête si un nom entre en conflit. Faites lire les tests à l'original, pas à une copie. Lancez toute la suite de tests une fois que tout le monde a fini, ou sans les parties qui changent encore, et dites lesquelles ont été exclues. Enregistrez ensemble les parties qui partagent des fichiers, pour que chaque version enregistrée fonctionne en entier. Donnez à chaque session son propre dossier (`git worktree`), lisez `git status -sb` avant chaque commit, et après un push vérifiez que la branche distante contient le commit. Les dossiers séparés partagent encore ce que la configuration fixe : rendez chaque ressource fixe choisissable par une variable, avec la valeur habituelle par défaut, et quand un test échoue avec « not found », trouvez qui occupe le port avant de toucher au code (voir la leçon 27).
+**Signal d'alarme.** « Chacun a testé sa partie » · « l'échec est dans une autre partie » · « chacun touche des fichiers différents, ils ne se heurtent pas. » · « Ça échoue avec 404, mais ça se charge dans mon navigateur. » · « Chacun aura sa propre leçon, on unifiera après. »
+
+**Que faire.** Confiez à une seule personne l'intégration de ce qui est partagé, avec une étape qui s'arrête si un nom entre en conflit. Faites lire les tests à l'original, pas à une copie. Lancez toute la suite de tests une fois que tout le monde a fini, ou sans les parties qui changent encore, et dites lesquelles ont été exclues. Enregistrez ensemble les parties qui partagent des fichiers, pour que chaque version enregistrée fonctionne en entier. Donnez à chaque session son propre dossier (`git worktree`), lisez `git status -sb` avant chaque commit, et après un push vérifiez que la branche distante contient le commit. Les dossiers séparés partagent encore ce que la configuration fixe : rendez chaque ressource fixe choisissable par une variable, avec la valeur habituelle par défaut, et quand un test échoue avec « not found », trouvez qui occupe le port avant de toucher au code (voir la leçon 27). Ce que les parties partagent sans fichier (les faits d'une histoire, une légende, les noms déjà pris) va sur une feuille écrite avant de répartir le travail : chaque auteur la lit d'abord et y ajoute ce qu'il crée, et avant d'utiliser un nom, il le cherche là et dans chaque partie empruntée (voir la leçon 6).
 
 ### 65. Une règle sur la manière de travailler n'a pas d'exception pour les petites étapes
 
@@ -118,7 +120,7 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 ### 70. Une demande ouverte dérive vers ce qui est le plus facile à critiquer : le but et le périmètre vont dans la consigne
 
-`from: 129f524c` · `by: ai`
+`from: c5a61b04` · `by: ai`
 
 **L'idée.** Quand on demande à un relecteur (une personne ou un agent) « qu'est-ce qui nous manque ? » ou « où est le plus gros levier ? », il répond sur ce qui se voit ou se critique le plus facilement depuis sa place, et non sur ce que vous vouliez améliorer. Si le but n'existe que dans votre tête, le relecteur n'a aucun moyen de savoir qu'il l'a laissé de côté.
 
@@ -128,7 +130,7 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 **Signal d'alarme.** « Je leur laisse une liberté totale, pour qu'ils voient ce qu'on n'a pas vu. »
 
-**Que faire.** Écrivez dans la consigne le but de la personne qui a demandé le travail, dans ses mots, plus une ligne sur ce qui est hors périmètre. Si vous voulez laisser une liberté pour trouver les angles morts, accordez-la à l'intérieur de ce périmètre, et réservez une seule ligne pour tout ce qui serait trouvé en dehors.
+**Que faire.** Écrivez dans la consigne le but de la personne qui a demandé le travail, dans ses mots, plus une ligne sur ce qui est hors périmètre. Si vous voulez laisser une liberté pour trouver les angles morts, accordez-la à l'intérieur de ce périmètre, et réservez une seule ligne pour tout ce qui serait trouvé en dehors. Dire à la consigne où vit chaque fait métier relève de la leçon 6 ; un « tout trouver » devenu « top N » relève de la leçon 16.
 
 ### 76. Une approbation vaut pour la pièce pour laquelle elle a été donnée
 

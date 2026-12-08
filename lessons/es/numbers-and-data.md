@@ -24,7 +24,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 ### 2. Dos cosas con el mismo nombre no son la misma cosa
 
-`from: 229af8ff` · `by: ai`
+`from: 5e58faa1` · `by: ai`
 
 **La idea.** «Cliente activo», «fecha», «el jefe», «el umbral»: la misma palabra suele esconder dos definiciones. Cuando dos reportes no cuadran, casi siempre es esto.
 
@@ -38,11 +38,13 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 **Un quinto ejemplo.** Seis scripts de lecciones decían «el portal mezcla el orden de las opciones». Era cierto para el cuestionario, no para el ejercicio de ordenar, que muestra sus tarjetas en el orden en que se escribieron, agrupadas por respuesta, así que se podían adivinar por su posición. Y el ejercicio de ordenar toma el orden escrito como respuesta: los bloques copiados desordenados del script dejaban sin poder terminar a quien armaba bien la oración. Un revisor que leyó el código de cada componente encontró los dos problemas.
 
-**Pregunta detectora.** ¿Hay una regla que es verdad para una de las dos cosas y falsa para la otra? Y si combino dos cifras en una cuenta, ¿vienen del mismo universo, de la misma escala y del mismo periodo? Cuando «el sistema» hace algo: ¿en qué componente, y en sus hermanos?
+**Un sexto ejemplo.** Una cohorte se dividió en dos sesiones semanales, miércoles y sábado. La página de inicio, las tarjetas de opción y el formulario de inscripción decían «Empieza el lunes 14», el día en que se desbloquea el primer módulo, más el horario de cada sesión, pero en ningún lado decían «primera sesión: miércoles 16 / sábado 19». Tuvo que señalarlo el dueño.
 
-**Señal de alarma.** «Es la misma fecha» · «la vista ya lo filtra» · «las dos están en pesos» · «El portal lo mezcla».
+**Pregunta detectora.** ¿Hay una regla que es verdad para una de las dos cosas y falsa para la otra? Y si combino dos cifras, ¿vienen del mismo universo, de la misma escala y del mismo periodo? Cuando «el sistema» hace algo: ¿en qué componente, y en sus hermanos? ¿Es la fecha que se muestra la que la persona planea?
 
-**Qué hacer.** Dale a cada variante un nombre distinto en el código y en la pantalla, aunque quede feo. Y antes de dividir o restar dos cifras de fuentes distintas, anota de dónde sale cada una: si un resultado sale igual en todos los casos (todas pierden, todas ganan), sospecha de la escala antes que del negocio. Cuando una cifra sale de un campo o de un conteo, lee cómo se calcula (su documentación o su código) y escribe la unidad junto al número: «19 bloques», no «23 líneas». Cuando un nombre es lo que hace coincidir dos registros (un título, una etiqueta), agrega una clave que solo pueda tener el correcto, como su autor o su id, antes de actuar sobre la coincidencia. Para obtener la cifra por otro camino, ver la lección 12. Una frase sobre lo que hace «el sistema» nombra el componente, comprobado en su código («el cuestionario mezcla; el ordenar no»; ver la lección 38).
+**Señal de alarma.** «Es la misma fecha» · «la vista ya lo filtra» · «las dos están en pesos» · «El portal lo mezcla» · «La fecha de inicio ya está en la página».
+
+**Qué hacer.** Dale a cada variante un nombre distinto en el código y en la pantalla, aunque quede feo. Y antes de dividir o restar dos cifras de fuentes distintas, anota de dónde sale cada una: si un resultado sale igual en todos los casos (todas pierden, todas ganan), sospecha de la escala antes que del negocio. Cuando una cifra sale de un campo o de un conteo, lee cómo se calcula (su documentación o su código) y escribe la unidad junto al número: «19 bloques», no «23 líneas». Cuando un nombre es lo que hace coincidir dos registros (un título, una etiqueta), agrega una clave que solo pueda tener el correcto, como su autor o su id, antes de actuar sobre la coincidencia. Para obtener la cifra por otro camino, ver la lección 12. Una frase sobre lo que hace «el sistema» nombra el componente, comprobado en su código («el cuestionario mezcla; el ordenar no»; ver la lección 38). Donde una persona elige entre opciones, cada opción muestra la fecha con la que la persona planea (su primera sesión, no el inicio del curso), tomada del calendario en que corre el sistema, en cada lugar que la ofrece (ver la lección 8).
 
 ### 3. El periodo en curso siempre está incompleto
 
@@ -108,7 +110,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 ### 36. Mide antes de escribir
 
-`from: 086f1f80` · `by: ai`
+`from: 7f939dd3` · `by: ai`
 
 **La idea.** Cada cifra de un documento viene de una medición con fecha y fuente, no de la memoria ni de una versión anterior del documento.
 
@@ -126,7 +128,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 **Señal de alarma.** «Es la cifra que ya teníamos» · «da más o menos eso» · «se ve que todas pasan» · «eso es lo que dice la fuente, más o menos». · Una afirmación movida a un lugar más visible (el inicio de una página, una gráfica, una publicación) sin releerla contra su fuente.
 
-**Qué hacer.** Antes de escribir una cifra, mídela otra vez y anota junto a ella de qué dato y de qué fecha salió. Las palabras de cantidad («casi», «más de», «la mayoría») son cifras con disfraz: se miden igual. Y si una imagen trae cuentas, que las haga el mismo script que la dibuja. Junto a una afirmación con fuente, copia también el alcance de la fuente: quién lo midió, sobre qué población, cuándo y, en una encuesta, la pregunta que se hizo; una palabra absoluta que la fuente no tiene, se quita. Lo que no encontraste se dice como tuyo («no encontramos ningún estudio»), y una recomendación sin fuente va firmada («recomendamos»). Una cifra copiada de un texto gemelo, o contada por un personaje inventado, se vuelve a medir con los datos de este texto; un costo se suma desde el registro propio de cada elemento, no con una sola tarifa para todos.
+**Qué hacer.** Antes de escribir una cifra, mídela otra vez y anota junto a ella de qué dato y de qué fecha salió. Las palabras de cantidad («casi», «más de», «la mayoría») son cifras con disfraz: se miden igual. Y si una imagen trae cuentas, que las haga el mismo script que la dibuja. Junto a una afirmación con fuente, copia también el alcance de la fuente: quién lo midió, sobre qué población, cuándo y, en una encuesta, la pregunta que se hizo; una palabra absoluta que la fuente no tiene, se quita. Lo que no encontraste se dice como tuyo («no encontramos ningún estudio»), y una recomendación sin fuente va firmada («recomendamos»). Una cifra copiada de un texto gemelo, o contada por un personaje inventado, se vuelve a medir con los datos de este texto; un costo se suma desde el registro propio de cada elemento, no con una sola tarifa para todos. Una búsqueda limitada a «las principales» y presentada como completa es la lección 16.
 
 ### 50. Si dos explicaciones predicen lo mismo, tu ejemplo no elige entre ellas
 

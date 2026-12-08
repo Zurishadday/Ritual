@@ -4,7 +4,7 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 
 ### 27. Antes de dudar del sistema, duda del instrumento
 
-`from: 82624501` · `by: ai`
+`from: 9369276d` · `by: ai`
 
 **La idea.** Si un número no cambió cuando debía, o cambió justo cuando lo mirabas, sospecha en este orden: la caché, otro proceso que escribe en la misma tabla, la herramienta con la que miras, y solo al final el sistema.
 
@@ -16,11 +16,13 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 
 **Un cuarto ejemplo.** Justo después de desplegar una página en un servidor de pruebas, una comprobación automática reportó 528 px de desbordamiento horizontal y advertencias de accesibilidad; segundos después todo pasaba. El sitio seguía sirviendo la hoja de estilos anterior. Pasó dos veces, hasta que la comprobación esperó por el archivo nuevo.
 
-**Pregunta detectora.** ¿Estoy mirando el sistema, o una caché, una copia o una herramienta que guardó una foto vieja de él o lo cambió en el camino?
+**Un quinto ejemplo.** A la mañana siguiente de haber interrumpido a medias una cadena de compilación, cada compilación fallaba con «module not found» por unas fuentes descargadas, lo que parecía un problema de red. Se perdieron 3 corridas antes de renombrar la carpeta de caché de compilación, y todo volvió a compilar: la interrupción la había dejado a medio escribir.
+
+**Pregunta detectora.** ¿Estoy mirando el sistema, o una caché, una copia o una herramienta que guardó una foto vieja de él o lo cambió en el camino? ¿Qué interrumpí a medias justo antes de que empezara a fallar?
 
 **Señal de alarma.** «Ya lo arreglé y sigue igual» · «esta vez sí lo escribí bien» · «acabo de desplegarlo, ya puedo revisar».
 
-**Qué hacer.** Toma una segunda foto unos minutos después, antes de declarar una catástrofe. Si un instrumento ya te falló de la misma forma, cámbialo en lugar de vigilarlo: un tropiezo repetido no es mala suerte, es la herramienta equivocada. Una consola que transforma `\n` o `\\` en el camino no sirve para pasarle código: el código va en un archivo, escrito con una herramienta que no lo toque, y se corre desde ahí. Y lo que es mecánico (un comando que ya falló tres veces) se bloquea con un guardia, no se recuerda. Antes de medir un servidor, revisa qué proceso ocupa su puerto. Antes de leer el historial de una copia, revisa si es superficial (`git rev-parse --is-shallow-repository`), y si lo es, pregunta al remoto. Después de un despliegue, espera hasta que el sitio sirva una marca que solo tiene esta versión (una clase, un texto, una consulta `?v=`), en un bucle con un límite de intentos, antes de medir.
+**Qué hacer.** Toma una segunda foto unos minutos después, antes de declarar una catástrofe. Si un instrumento ya te falló de la misma forma, cámbialo en lugar de vigilarlo: un tropiezo repetido no es mala suerte, es la herramienta equivocada. Una consola que transforma `\n` o `\\` en el camino no sirve para pasarle código: el código va en un archivo, escrito con una herramienta que no lo toque, y se corre desde ahí. Y lo que es mecánico (un comando que ya falló tres veces) se bloquea con un guardia, no se recuerda. Antes de medir un servidor, revisa qué proceso ocupa su puerto. Antes de leer el historial de una copia, revisa si es superficial (`git rev-parse --is-shallow-repository`), y si lo es, pregunta al remoto. Después de un despliegue, espera hasta que el sitio sirva una marca que solo tiene esta versión (una clase, un texto, una consulta `?v=`), en un bucle con un límite de intentos, antes de medir. Después de interrumpir una compilación, aparta su caché antes de la siguiente corrida (se puede volver a construir); ante un error de compilación extraño, compara la hora de la caché con la última vez que se interrumpió algo.
 
 ### 29. Verifica el comando antes de pasárselo a otro
 
@@ -88,15 +90,17 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 
 ### 62. Parar un trabajo en segundo plano es parar lo que lo lanza, y luego comprobar que no queda nada
 
-`from: 9276f71e` · `by: ai`
+`from: 6ce10c02` · `by: ai`
 
 **La idea.** El trabajo largo en segundo plano suele tener un lanzador (un script que corre los pasos uno tras otro) y procesos hijos (cada paso). Si matas solo al hijo, el lanzador arranca el siguiente paso; la GPU, el disco o la red siguen ocupados mientras tú reportas «quedó detenido».
 
 **Ejemplo.** Un usuario pidió detener un entrenamiento de modelo que corría desde la noche. Se detuvo primero el agente que lo había lanzado, y luego el proceso de Python que entrenaba. Una comprobación encontró otro proceso de Python entrenando con un PID nuevo: el script lanzador había pasado al siguiente paso. Hizo falta encontrar todo el árbol de procesos, cerrar el lanzador y un `tail -f` que seguía el registro, y confirmar con `nvidia-smi` qué seguía usando la GPU.
 
+**Otro ejemplo.** Una cadena en segundo plano de «compilar, correr las comprobaciones, tomar capturas» para varias secciones se detuvo para que no corriera sobre archivos que se estaban editando. Se revisó el puerto y se mató el servidor. Aun así, los procesos de las capturas siguieron y terminaron otras dos secciones.
+
 **Pregunta detectora.** ¿Quién lanzó este proceso, y lo volverá a lanzar si lo cierro? Después de detenerlo, ¿qué comando demuestra que nada mío sigue corriendo?
 
-**Señal de alarma.** «Maté el proceso, ya está detenido».
+**Señal de alarma.** «Maté el proceso, ya está detenido» · «revisé el puerto» · archivos escritos después de la parada.
 
 **Qué hacer.** Cierra todo el árbol desde el lanzador (`taskkill /t /f` en Windows, matar el grupo de procesos en Unix). Luego busca en los procesos en ejecución, por línea de comandos, cualquier cosa que quede de ese trabajo, y revisa el recurso (GPU, puerto, bloqueo de archivo) hasta que esté libre; di «detenido» solo después de esa comprobación (ver la 38). Por diseño, dale al trabajo una parada limpia (un archivo `STOP` que revisa antes de cada paso), y haz que el lanzador se detenga cuando se mate un paso, en lugar de pasar al siguiente.
 
@@ -169,3 +173,17 @@ Lo que aplica cuando corres comandos, servidores, pruebas o capturas, y cuando l
 **Señal de alarma.** «Es solo el arranque» · los mismos segundos perdidos en cada llamada.
 
 **Qué hacer.** Dale al proceso hijo la entrada que necesita y ciérrala, o ignórala (`stdio: ["ignore", "pipe", "pipe"]` en Node, `stdin=subprocess.DEVNULL` en Python, `< /dev/null` en una shell). Lee su salida de error una vez antes de medir su velocidad. Fija las opciones de arranque en una prueba, para que un cambio posterior no vuelva a abrir la entrada. Un comando que funciona en la shell y falla desde el código es la lección 78.
+
+### 88. En Windows y macOS, «AR.txt» y «ar.txt» son el mismo archivo
+
+`from: 3ceae570` · `by: ai`
+
+**La idea.** Los discos de Windows, y los de macOS por defecto, no distinguen mayúsculas de minúsculas en los nombres de archivo. Dos nombres que solo difieren en mayúsculas apuntan al mismo archivo: borrar uno borra el otro, y escribir uno sobrescribe el otro.
+
+**Ejemplo.** Un comando guardó dos URL en `AR.txt` y `PE.txt`, y al final borró unos archivos temporales viejos llamados `ar.txt` y `pe.txt`. Cuando después se leyeron las URL, los archivos ya no estaban: el borrado se los había llevado. Hubo que volver a generarlos.
+
+**Pregunta detectora.** ¿Este comando usa dos nombres que solo difieren en mayúsculas? En el disco donde corre, ¿son el mismo archivo?
+
+**Señal de alarma.** Un archivo que «acabas de crear» desaparece después de un `rm` o un `mv` con un nombre parecido.
+
+**Qué hacer.** Usa nombres que difieran en algo más que las mayúsculas, o imprime la salida directamente en lugar de guardarla. Si un archivo desapareció después de un borrado, revisa primero si su nombre solo difería en mayúsculas. Una diferencia entre máquinas, incluidas las mayúsculas, es la lección 55; dos cosas bajo un mismo nombre, el error contrario, es la lección 2.

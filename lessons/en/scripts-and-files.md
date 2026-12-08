@@ -4,7 +4,7 @@ What applies when a program writes, generates, transforms, or moves files and da
 
 ### 6. The business definition lives in one place
 
-`origin: field · ~opus · 2026-08` · `groups: tests-and-checks` · `seen: claude-opus-5-5 2026-10`
+`origin: field · ~opus · 2026-08` · `groups: tests-and-checks, git-and-process` · `seen: claude-opus-5-5 2026-10`
 
 **The idea.** If the rule for "what counts as active" is repeated in every query, the copies will drift apart. It's not a question of if, but when.
 
@@ -12,11 +12,13 @@ What applies when a program writes, generates, transforms, or moves files and da
 
 **Another example.** A practice simulator of customer conversations secretly made one in three customers "not a fit", with a list of reasons written in its code; an evaluator then graded the person practicing against the sales manual. One reason in the code was not in the manual's rule. The simulated customer refused to buy for it, and the evaluator blamed the person for not ruling the customer out. The verdict measured the gap between two copies of the rule, and the person concluded the simulator was built so nobody could sell.
 
-**Detector question.** If I change this definition, how many files do I have to touch? If it's more than one, the rule isn't set up in one place. Do the code that builds a case and the code that judges it read the rule from the same place?
+**One more example.** The agent building a checkout was not told the product's name. It read the instructions of another folder of the project, which still had the old name, and wrote it by hand into the name shown at payment. The owner saw it on the payment screen. The fix was to read the name from the database table where it lives.
 
-**Warning sign.** "I'll put it here too, it's just one line" · "that number won't change" · "this list is only for generating cases".
+**Detector question.** If I change this definition, how many files do I have to touch? If it's more than one, the rule isn't set up in one place. Do the code that builds a case and the code that judges it read the rule from the same place? A fact an agent will write (a name, a price): did I tell it where it lives?
 
-**What to do.** Put the definition in one spot that every query goes through, and have all of them read from there. A hand-typed number that copies a value from somewhere else is also a repeated definition. A generator of cases and its judge read the same rules file, and a test fails if the generator produces a condition that file doesn't know. Before blaming whoever was judged, check the case against the official rule.
+**Warning sign.** "I'll put it here too, it's just one line" · "that number won't change" · "this list is only for generating cases" · a name, price or date written by hand in code an agent produced.
+
+**What to do.** Put the definition in one spot that every query goes through, and have all of them read from there. A hand-typed number that copies a value from somewhere else is also a repeated definition. A generator of cases and its judge read the same rules file, and a test fails if the generator produces a condition that file doesn't know. Before blaming whoever was judged, check the case against the official rule. A brief to an agent gives one line per business fact the work needs, with where it lives ("the course name comes from the courses table; never write it by hand"); when the work comes back, search it for those facts written by hand.
 
 **Not to be confused with.** Repeating an explanation on purpose, in learning material, is not copying a definition. What you shouldn't copy is the rule that computes the value.
 

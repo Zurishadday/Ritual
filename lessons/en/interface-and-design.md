@@ -232,6 +232,34 @@ What applies when a person is going to see or use what you build: screens, compo
 
 **What to do.** Write each state with its entry and its exit together. Tell apart what is asked for on purpose (a button, a key: it stays until asked again) from what appears on passing (it leaves on leaving). On touch, a second tap removes it. Test it: enter, leave, and check that it is gone. Testing the other path too is lesson 45; a reset that clears every copy is lesson 9.
 
+### 89. Each rule that rejects says its own name
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** When an answer can fail several rules and all of them show the same message, the person who got it wrong does not know what to change. They try at random, get frustrated and stall, even if they understood what is being taught.
+
+**Example.** An exercise asked the learner to write a complete question. Internally it required question marks and at least ten words, and both failures said the same thing: "Write it as a complete sentence, with its four parts". The owner, testing it, could not get past it. The fix: one message per rule ("start with ¿ and end with ?", "use at least ten words") and, from the second attempt, the shape of the answer without the answer itself.
+
+**Detector question.** How many conditions can this answer break? Does each one have its own message that names it, and is any rejecting rule missing from the instructions?
+
+**Warning sign.** An `if (a || b)` that rejects with a single text, or a validation rule the instructions never mention.
+
+**What to do.** Split the conditions and give each one a message that says which one failed and what to do. Every rule that rejects is also stated in the instructions. Test it by breaking each rule on its own. Walking the error path is lesson 45; a hint that points at the cause, not the answer, is EDU-5.
+
+### 90. Work scheduled after its container ends does not happen, and nothing warns
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: scripts-and-files`
+
+**The idea.** Work timed to run later (an action in a scene, a delayed callback, an assertion that waits) lives inside something that has an end: the scene, the process, the test. If its time falls after that end, because the container got shorter or because the time was chained after another step, it simply never runs. Nothing fails, and what is left looks almost right.
+
+**Example.** A tutorial video rendered with code ticked five boxes of a checklist while it showed a forum post being filled in. The first box was ticked when typing the title finished, but typing finished after the end of the scene: the box was never ticked, and the script had passed two reviews. It was seen only when reviewing frames: fewer ticked boxes than the narration counted.
+
+**Detector question.** For each thing timed to happen later, does its time fall before the end of what contains it (the scene, the process, the test)? If the time is computed from another step, what happens when that step or the container gets shorter?
+
+**Warning sign.** A time computed as "when the previous one ends" · a scene or a run shortened after the times were set · a final state with fewer marks than the plan counts.
+
+**What to do.** Clamp every computed time to the end of its container (whichever comes first: the time, or the end minus a margin), or make the container wait for the pending work. Then check the final state against what the plan says has already happened: in a video, the last frame of each scene against the narration. Placing each action on the word that names it is lesson VIDEO-1; a test that switches itself off without saying so is lesson 15.
+
 ### VIDEO-1. In a video, each action lands when the narration names it
 
 `origin: field · claude-opus-5-5 · 2026-10` · `groups: writing-and-docs` · `packages: video`

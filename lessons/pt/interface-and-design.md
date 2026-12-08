@@ -233,6 +233,34 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 **O que fazer.** Escreva cada estado junto com a sua entrada e a sua saída. Distinga o que é pedido de propósito (um botão, uma tecla: fica até ser pedido de novo) do que aparece ao passar (sai ao afastar). No toque, um segundo toque remove. Teste: entre, saia e confira que sumiu. Testar o outro caminho também é a lição 45; um reset que limpa todas as cópias é a lição 9.
 
+### 89. Cada regra que rejeita diz o próprio nome
+
+`from: 88493ceb` · `by: ai`
+
+**A ideia.** Quando uma resposta pode falhar em várias regras e todas mostram a mesma mensagem, quem errou não sabe o que mudar. Tenta às cegas, se frustra e trava, mesmo que tenha entendido o que está sendo ensinado.
+
+**Exemplo.** Um exercício pedia que o aluno escrevesse uma pergunta completa. Por dentro, ela exigia pontos de interrogação e pelo menos 10 palavras, e as duas falhas diziam a mesma coisa: “Escreva como uma frase completa, com suas 4 partes”. O dono, testando, não conseguia passar. A correção: uma mensagem por regra (“comece com ¿ e termine com ?”, “use pelo menos 10 palavras”) e, a partir da segunda tentativa, a forma da resposta, sem a resposta em si.
+
+**Pergunta detectora.** Em quantas condições esta resposta pode falhar? Cada uma tem uma mensagem própria que a nomeia, e alguma regra que rejeita está faltando nas instruções?
+
+**Sinal de alerta.** Um `if (a || b)` que rejeita com um único texto, ou uma regra de validação que as instruções nunca mencionam.
+
+**O que fazer.** Separe as condições e dê a cada uma uma mensagem que diga qual falhou e o que fazer. Toda regra que rejeita também está dita nas instruções. Teste quebrando cada regra sozinha. Percorrer o caminho do erro é a lição 45; uma dica que aponta a causa, e não a resposta, é a EDU-5.
+
+### 90. Trabalho agendado depois do fim do que o contém não acontece, e nada avisa
+
+`from: eb2765bd` · `by: ai`
+
+**A ideia.** Trabalho programado para rodar mais tarde (uma ação numa cena, um callback atrasado, uma asserção que espera) vive dentro de algo que tem fim: a cena, o processo, o teste. Se o seu horário cai depois desse fim, seja porque o contêiner encurtou, seja porque o horário foi encadeado depois de outra etapa, ele simplesmente nunca roda. Nada falha, e o que sobra quase parece certo.
+
+**Exemplo.** Um vídeo de tutorial, gerado por código, marcou 5 caixas de uma lista de verificação enquanto mostrava um post de fórum sendo preenchido. A primeira caixa era marcada quando a digitação do título terminava, mas a digitação terminava depois do fim da cena: a caixa nunca foi marcada, e o script tinha passado por duas revisões. Só foi percebido ao revisar quadros: menos caixas marcadas do que a narração contava.
+
+**Pergunta detectora.** Para cada coisa programada para acontecer depois, o horário dela cai antes do fim do que a contém (a cena, o processo, o teste)? Se o horário é calculado a partir de outra etapa, o que acontece quando essa etapa ou o contêiner encurta?
+
+**Sinal de alerta.** Um horário calculado como “quando a anterior terminar” · uma cena ou uma execução encurtada depois de os horários terem sido definidos · um estado final com menos marcas do que o plano conta.
+
+**O que fazer.** Limite cada horário calculado ao fim do seu contêiner (o que vier primeiro: o horário, ou o fim menos uma margem), ou faça o contêiner esperar pelo trabalho pendente. Depois confira o estado final contra o que o plano diz que já deveria ter acontecido: num vídeo, o último quadro de cada cena contra a narração. Pôr cada ação na palavra que a nomeia é a lição VIDEO-1; um teste que se desliga sem avisar é a lição 15.
+
 ### VIDEO-1. Em um vídeo, cada ação cai quando a narração a nomeia
 
 `from: 0fa6dd51` · `by: ai`

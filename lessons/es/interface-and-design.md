@@ -233,6 +233,34 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 **Qué hacer.** Escribe cada estado con su entrada y su salida juntas. Distingue lo que se pide a propósito (un botón, una tecla: se queda hasta pedir otra vez) de lo que aparece al pasar (se va al salir). En pantalla táctil, un segundo toque lo quita. Pruébalo: entra, sal, y comprueba que ya no está. Probar también el otro camino es la lección 45; un reinicio que limpia todas las copias es la lección 9.
 
+### 89. Cada regla que rechaza dice su propio nombre
+
+`from: 88493ceb` · `by: ai`
+
+**La idea.** Cuando una respuesta puede fallar varias reglas y todas muestran el mismo mensaje, quien se equivocó no sabe qué cambiar. Prueba al azar, se frustra y se atasca, aunque haya entendido lo que se enseña.
+
+**Ejemplo.** Un ejercicio pedía a quien aprende escribir una pregunta completa. Por dentro exigía signos de interrogación y al menos diez palabras, y las dos fallas decían lo mismo: «Escríbela como una oración completa, con sus cuatro partes». El dueño, al probarlo, no pudo pasarlo. La corrección: un mensaje por regla («empieza con ¿ y termina con ?», «usa al menos 10 palabras») y, desde el segundo intento, la forma de la respuesta sin la respuesta misma.
+
+**Pregunta detectora.** ¿Cuántas condiciones puede romper esta respuesta? ¿Cada una tiene su propio mensaje que la nombra? ¿Y hay alguna regla que rechace y no esté en las instrucciones?
+
+**Señal de alarma.** Un `if (a || b)` que rechaza con un solo texto, o una regla de validación que las instrucciones nunca mencionan.
+
+**Qué hacer.** Separa las condiciones y dale a cada una un mensaje que diga cuál falló y qué hacer. Toda regla que rechaza también está escrita en las instrucciones. Pruébalo rompiendo cada regla por separado. Recorrer el camino del error es la lección 45; una pista que apunta a la causa, no a la respuesta, es la lección EDU-5.
+
+### 90. El trabajo programado después del final de lo que lo contiene no ocurre, y nadie avisa
+
+`from: eb2765bd` · `by: ai`
+
+**La idea.** El trabajo programado para más tarde (una acción en una escena, un callback con retraso, una aserción que espera) vive dentro de algo que tiene un final: la escena, el proceso, la prueba. Si su momento cae después de ese final, porque lo que lo contiene se acortó o porque el momento se encadenó después de otro paso, simplemente nunca se ejecuta. No falla nada, y lo que queda se ve casi bien.
+
+**Ejemplo.** Un video tutorial hecho con código marcó 5 casillas de una lista de verificación mientras mostraba un mensaje de foro que se llenaba. La primera casilla debía marcarse cuando terminaba de escribirse el título, pero la escritura acababa después del final de la escena: la casilla nunca se marcó, y el script había pasado dos revisiones. Se vio solo al revisar los cuadros: había menos casillas marcadas de las que contaba la narración.
+
+**Pregunta detectora.** Para cada cosa programada para después, ¿su momento cae antes del final de lo que la contiene (la escena, el proceso, la prueba)? Si el momento se calcula a partir de otro paso, ¿qué pasa cuando ese paso o el contenedor se acorta?
+
+**Señal de alarma.** Un momento calculado como «cuando termine el anterior» · una escena o una corrida que se acortó después de fijar los tiempos · un estado final con menos marcas de las que cuenta el plan.
+
+**Qué hacer.** Acota cada tiempo calculado al final de su contenedor (lo que llegue primero: el tiempo, o el final menos un margen), o haz que el contenedor espere el trabajo pendiente. Luego compara el estado final con lo que el plan dice que ya debió pasar: en un video, el último cuadro de cada escena contra la narración. Colocar cada acción en la palabra que la nombra es la lección VIDEO-1; una prueba que se apaga sola sin decirlo es la lección 15.
+
 ### VIDEO-1. En un video, cada acción cae cuando la narración la nombra
 
 `from: 0fa6dd51` · `by: ai`

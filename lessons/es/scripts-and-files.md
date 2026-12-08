@@ -4,7 +4,7 @@ Lo que aplica cuando un programa escribe, genera, transforma o mueve archivos y 
 
 ### 6. La definición de negocio vive en un solo lugar
 
-`from: 4a309d46` · `by: ai`
+`from: 502ef98e` · `by: ai`
 
 **La idea.** Si la regla de «qué cuenta como activo» se repite en cada consulta, las copias van a divergir. No es si acaso, sino cuándo.
 
@@ -12,11 +12,13 @@ Lo que aplica cuando un programa escribe, genera, transforma o mueve archivos y 
 
 **Otro ejemplo.** Un simulador de prácticas de conversaciones con clientes hacía en secreto que uno de cada tres clientes «no encajara», con una lista de razones escrita en su código; después, un evaluador calificaba a la persona que practicaba según el manual de ventas. Una de las razones del código no estaba en la regla del manual. El cliente simulado se negaba a comprar por ella, y el evaluador culpaba a la persona por no haber descartado al cliente. El veredicto medía la distancia entre dos copias de la regla, y la persona concluyó que el simulador estaba hecho para que nadie pudiera vender.
 
-**Pregunta detectora.** Si cambio esta definición, ¿cuántos archivos tengo que tocar? Si es más de uno, la regla no está en un solo lugar. ¿El código que arma un caso y el que lo juzga leen la regla del mismo lugar?
+**Un ejemplo más.** Al agente que armaba una pantalla de pago no le dieron el nombre del producto. Leyó las instrucciones de otra carpeta del proyecto, que todavía tenía el nombre viejo, y lo escribió a mano en el nombre que se muestra al pagar. El dueño lo vio en la pantalla de pago. La corrección fue leer el nombre de la tabla de la base de datos donde vive.
 
-**Señal de alarma.** «Lo pongo aquí también, total es una línea» · «ese número no va a cambiar» · «esta lista es solo para generar casos».
+**Pregunta detectora.** Si cambio esta definición, ¿cuántos archivos tengo que tocar? Si es más de uno, la regla no está en un solo lugar. ¿El código que arma un caso y el que lo juzga leen la regla del mismo lugar? Un dato que un agente va a escribir (un nombre, un precio): ¿le dije dónde vive?
 
-**Qué hacer.** Pon la definición en un punto que todas las consultas crucen, y haz que todas consuman de ahí. Un número escrito a mano que copia un dato de otro lugar también es una definición repetida. Un generador de casos y su juez leen el mismo archivo de reglas, y una prueba falla si el generador produce una condición que ese archivo no conoce. Antes de culpar a quien fue juzgado, revisa el caso contra la regla oficial.
+**Señal de alarma.** «Lo pongo aquí también, total es una línea» · «ese número no va a cambiar» · «esta lista es solo para generar casos» · un nombre, precio o fecha escrito a mano en código que produjo un agente.
+
+**Qué hacer.** Pon la definición en un punto que todas las consultas crucen, y haz que todas consuman de ahí. Un número escrito a mano que copia un dato de otro lugar también es una definición repetida. Un generador de casos y su juez leen el mismo archivo de reglas, y una prueba falla si el generador produce una condición que ese archivo no conoce. Antes de culpar a quien fue juzgado, revisa el caso contra la regla oficial. Un encargo a un agente da una línea por cada dato del negocio que necesita el trabajo, con dónde vive («el nombre del curso sale de la tabla de cursos; nunca lo escribas a mano»); cuando el trabajo regresa, búscale esos datos escritos a mano.
 
 **No la confundas con.** Repetir una explicación a propósito, en un material para aprender, no es copiar una definición. Lo que no se copia es la regla que calcula el dato.
 

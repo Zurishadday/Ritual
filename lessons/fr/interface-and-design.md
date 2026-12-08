@@ -233,6 +233,34 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 **Que faire.** Écrivez chaque état avec son entrée et sa sortie ensemble. Distinguez ce qui est demandé volontairement (un bouton, une touche : cela reste jusqu'à ce qu'on le redemande) de ce qui apparaît au passage (cela part quand on s'éloigne). Sur écran tactile, un deuxième appui le retire. Testez : entrez, sortez, et vérifiez qu'il a disparu. Tester aussi l'autre chemin est la leçon 45 ; une remise à zéro qui vide chaque copie est la leçon 9.
 
+### 89. Chaque règle qui rejette dit son propre nom
+
+`from: 88493ceb` · `by: ai`
+
+**L'idée.** Quand une réponse peut échouer à plusieurs règles et que toutes affichent le même message, la personne qui s'est trompée ne sait pas quoi changer. Elle essaie au hasard, s'agace et se bloque, même si elle a compris ce qu'on lui enseigne.
+
+**Exemple.** Un exercice demandait à l'apprenant d'écrire une question complète. En interne, il exigeait des points d'interrogation et au moins dix mots, et les deux échecs disaient la même chose : « Écrivez-la comme une phrase complète, avec ses quatre parties ». Le propriétaire, en le testant, n'arrivait pas à le dépasser. La correction : un message par règle (« commencer par ¿ et finir par ? », « utiliser au moins dix mots ») et, à partir de la deuxième tentative, la forme de la réponse, sans la réponse elle-même.
+
+**Question détectrice.** Combien de conditions cette réponse peut-elle enfreindre ? Chacune a-t-elle son propre message qui la nomme, et une règle qui rejette manque-t-elle dans les consignes ?
+
+**Signal d'alarme.** Un `if (a || b)` qui rejette avec un seul texte, ou une règle de validation que les consignes ne mentionnent jamais.
+
+**Que faire.** Séparez les conditions et donnez à chacune un message qui dit laquelle a échoué et quoi faire. Chaque règle qui rejette est aussi énoncée dans les consignes. Testez-la en enfreignant chaque règle seule. Parcourir le chemin d'erreur relève de la leçon 45 ; un indice qui pointe vers la cause, et non vers la réponse, relève de EDU-5.
+
+### 90. Un travail programmé après la fin de ce qui le contient n'a pas lieu, et rien ne le signale
+
+`from: eb2765bd` · `by: ai`
+
+**L'idée.** Un travail programmé pour plus tard (une action dans une scène, un rappel différé, une assertion qui attend) vit dans quelque chose qui a une fin : la scène, le processus, le test. Si son moment tombe après cette fin, parce que ce qui le contient a été raccourci ou parce que le moment a été enchaîné après une autre étape, il ne s'exécute tout simplement jamais. Rien ne plante, et ce qui reste paraît presque juste.
+
+**Exemple.** Une vidéo de tutoriel générée avec du code cochait cinq cases d'une liste pendant qu'elle montrait un message de forum en train d'être rempli. La première case était cochée à la fin de la saisie du titre, mais la saisie se terminait après la fin de la scène : la case n'a jamais été cochée, et le script avait passé deux relectures. Cela n'a été vu qu'en relisant les images : moins de cases cochées que ne le comptait la narration.
+
+**Question détectrice.** Pour chaque chose programmée pour plus tard, son moment tombe-t-il avant la fin de ce qui la contient (la scène, le processus, le test) ? Si le moment est calculé à partir d'une autre étape, que se passe-t-il si cette étape ou ce conteneur se raccourcit ?
+
+**Signal d'alarme.** Un moment calculé comme « quand le précédent se termine » · une scène ou une exécution raccourcie après le réglage des moments · un état final avec moins de marques que ne le compte le plan.
+
+**Que faire.** Bornez chaque moment calculé à la fin de ce qui le contient (le premier des deux : le moment, ou la fin moins une marge), ou faites attendre le conteneur le travail en attente. Puis comparez l'état final à ce que le plan dit déjà avoir eu lieu : dans une vidéo, la dernière image de chaque scène face à la narration. Placer chaque action sur le mot qui la nomme relève de VIDEO-1 ; un test qui se désactive lui-même sans le signaler relève de la leçon 15.
+
 ### VIDEO-1. Dans une vidéo, chaque action tombe au moment où la narration la nomme
 
 `from: 0fa6dd51` · `by: ai`

@@ -58,7 +58,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 16. O filtro do seu verificador costuma deixar de fora exatamente o que importa
 
-`from: fdb6779a` · `by: ai`
+`from: 0951f89e` · `by: ai`
 
 **A ideia.** Toda revisão automática filtra pelo que é “relevante”, e esse filtro pode deixá-la cega justamente onde está o problema.
 
@@ -70,11 +70,13 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Um quarto exemplo.** Uma varredura de acessibilidade de um banner de consentimento foi limitada a um id escrito de memória, que pertencia ao título do banner. Ela relatou zero problemas para esse título; os botões e a caixa de seleção nunca foram verificados. Só se percebeu porque, no mesmo script, procurar os botões dentro desse seletor voltou uma lista vazia. Na mesma sessão, um filtro num log de servidor buscava a palavra “cron”, mas as linhas de execução agendada mostram o agendamento (`*/5 * * * *`): o resultado voltou vazio e quase pareceu “o job não rodou” (lição 1).
 
-**Pergunta detectora.** O que meu filtro deixa de fora? Escreva antes de acreditar no resultado. E quantos ele selecionou? Zero não é aprovação. O que ele selecionou é o que eu queria, e copiei o seletor da página ou da memória?
+**Um quinto exemplo.** Para descobrir quais lições de um curso online precisavam de uma animação explicativa, pediu-se a um agente “de 12 a 20 itens, por prioridade”. Ele leu em profundidade 24 das 139 lições e as demais só pelos títulos, e disse isso no relatório. A lista foi entregue como a análise, e o dono precisou perguntar por que uma lacuna óbvia tinha ficado de fora. Numa segunda rodada, sem limite e com nove agentes, cada um listando os arquivos que tinha lido por inteiro, foram encontrados 340 conceitos. Em outro projeto, 6 lições foram redigidas numa pasta temporária que o validador nunca lê, e chegaram com 5 falhas que ele teria pego.
 
-**Sinal de alerta.** “Encontrou 48 diferenças, já tenho a lista” · “o teste percorre todas elas” · “a execução filtrada passou” · “0 problemas” de uma varredura cuja seleção eu não contei.
+**Pergunta detectora.** O que meu filtro deixa de fora? Escreva antes de acreditar no resultado. E quantos ele selecionou? Zero não é aprovação. O que ele selecionou é o que eu queria, e copiei o seletor da página ou da memória? Limitei um “encontre tudo” (os N primeiros, por prioridade)?
 
-**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44). Antes de acreditar numa verificação limitada, imprima quantos elementos ou linhas ela pegou e um deles (a tag ou o texto), com o seletor ou a palavra copiados da página ou de uma linha de saída real (ver a lição 29).
+**Sinal de alerta.** “Encontrou 48 diferenças, já tenho a lista” · “o teste percorre todas elas” · “a execução filtrada passou” · “0 problemas” de uma varredura cuja seleção eu não contei. · “Revisei X de Y em profundidade”, repassado sem o Y.
+
+**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44). Antes de acreditar numa verificação limitada, imprima quantos elementos ou linhas ela pegou e um deles (a tag ou o texto), com o seletor ou a palavra copiados da página ou de uma linha de saída real (ver a lição 29). Uma pasta também é um filtro: um trabalho redigido fora da pasta que o validador lê nunca foi validado, então rode-o lá antes de entregar. E um limite também é: numa varredura, peça tudo e priorize depois por conta própria; cada agente informa quantos itens leu por inteiro do total, e a cobertura parcial é dita quando o resultado é apresentado, ou o restante é dividido entre mais agentes.
 
 ### 17. Código que compila não é código que roda
 
@@ -150,17 +152,19 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 55. Verde na sua máquina é o veredito de uma máquina só
 
-`from: 4bc0daad` · `by: ai`
+`from: f61d172a` · `by: ai`
 
 **A ideia.** Uma verificação que passou onde eu a rodei diz que o trabalho se sustenta naquela máquina: o sistema, a velocidade, o relógio, o fuso horário, os nomes dos arquivos. Onde o trabalho vai rodar de verdade (outro sistema, um servidor, o CI, o computador do usuário), qualquer um desses pode ser diferente, e a mesma verificação pode falhar lá enquanto ainda passa aqui.
 
 **Exemplo.** O teste de um resumo passou na máquina Windows do desenvolvedor e foi enviado, seis commits seguidos. Nos runners Linux do CI falhou sempre: as máquinas eram rápidas o bastante para registrar uma entrada no mesmo milissegundo da marca que o teste acabara de escrever, então “depois da marca” a deixava de fora. O veredito local foi lido todas as vezes; o veredito das outras máquinas ficou num e-mail até o usuário encontrá-lo.
 
-**Pergunta detectora.** Onde isto vai rodar de verdade, e minha verificação rodou ali, ou só aqui? Se existe um veredito de lá (CI, um servidor de homologação, o dispositivo do usuário), eu o li antes de dizer que funciona?
+**Outro exemplo.** Um site ficou bem na pasta onde o trabalho foi feito e falhou na pasta de onde foi publicado, com um erro sobre uma fonte da web. A primeira pasta tinha um cache do compilador de dias antes e nunca baixou a fonte de novo; a outra compilou do zero e esbarrou num bug do compilador. Parecia que “a outra pasta está mal configurada”.
 
-**Sinal de alerta.** “Funciona na minha máquina”, ou um push seguido da tarefa seguinte enquanto o CI ainda roda ou está vermelho. Qualquer coisa que dependa de tempo, ordem, velocidade, maiúsculas em nomes de arquivo, separadores de caminho, quebras de linha, idioma ou fuso horário.
+**Pergunta detectora.** Onde isto vai rodar de verdade, e minha verificação rodou ali, ou só aqui? Se existe um veredito de lá (CI, um servidor de homologação, o dispositivo do usuário), eu o li antes de dizer que funciona? Rodou do zero, sem o meu cache, do jeito que o deploy roda?
 
-**O que fazer.** Nomeie as máquinas em que o trabalho roda e obtenha um veredito de cada uma: leia o CI até o fim depois de cada push (cada job, não só o primeiro verde), rode no servidor ou numa cópia dele, ou peça o resultado do usuário. Uma falha em uma dessas máquinas é real mesmo que nunca apareça aqui: reproduza-a aqui forçando a diferença (uma data fixa, um relógio rápido, um caminho sensível a maiúsculas) antes de corrigir, e corrija a suposição, não a máquina.
+**Sinal de alerta.** “Funciona na minha máquina”, ou um push seguido da tarefa seguinte enquanto o CI ainda roda ou está vermelho. Qualquer coisa que dependa de tempo, ordem, velocidade, maiúsculas em nomes de arquivo, separadores de caminho, quebras de linha, idioma ou fuso horário. O mesmo commit passa numa pasta e falha em outra.
+
+**O que fazer.** Nomeie as máquinas em que o trabalho roda e obtenha um veredito de cada uma: leia o CI até o fim depois de cada push (cada job, não só o primeiro verde), rode no servidor ou numa cópia dele, ou peça o resultado do usuário. Uma falha em uma dessas máquinas é real mesmo que nunca apareça aqui: reproduza-a aqui forçando a diferença (uma data fixa, um relógio rápido, um caminho sensível a maiúsculas) antes de corrigir, e corrija a suposição, não a máquina. Um build do zero é uma dessas máquinas: antes de dizer que o build funciona, rode-o sem o cache (numa cópia da pasta, afaste o cache para o lado; nunca apague o de outra pessoa).
 
 ### 71. Uma nota média deixa passar o único erro que importa
 
@@ -192,17 +196,47 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 74. Se a nota vem dos mesmos casos com que você ajustou, ela mede o quanto você decorou esses casos
 
-`from: 33f0d9bf` · `by: ai`
+`from: 546bb328` · `by: ai`
 
 **A ideia.** Quando você ajusta algo (um prompt, regras, limiares) olhando os erros de alguns casos e depois mede nesses mesmos casos, a nota sobe mesmo que nada de geral tenha sido aprendido. Se você ainda cola trechos desses casos nas instruções como exemplos, a prova já traz as respostas.
 
 **Exemplo.** Um assistente de LLM foi ajustado ao longo de seis versões olhando apenas duas conversas de prática, e chegou a 92.5%. As instruções dele traziam, como exemplos, quatro linhas tiradas dessas mesmas conversas. Em uma conversa que nunca tinha visto, ele fez 64%. Com um conjunto de dez conversas, quatro reservadas só para medir, a versão seguinte subiu nos casos de ajuste (de 62% para 67%) e não subiu nos reservados (de 64.8% para 60.2%, em quatro conversas).
 
-**Pergunta detectora.** Esta nota vem de casos que também usei para decidir a mudança, ou que estão dentro das instruções como exemplos? Há casos reservados que ninguém olhou durante o ajuste?
+**Outro exemplo.** Um agente corrigiu as regras de padrão que avaliam as respostas livres dos alunos em duas lições e depois escreveu 40 frases de controle “às cegas”: todas as 40 passaram, e ele admitiu que já conhecia as regras. Um segundo agente leu apenas o que o aluno vê, anotou o que esperava antes de abrir as regras e escreveu 48 frases: 3 eram frases erradas que as regras aceitavam como corretas.
 
-**Sinal de alerta.** “Chegou a 92%”, medido nos casos de sempre · “Vou pôr este caso como exemplo para ele acertar”.
+**Pergunta detectora.** Esta nota vem de casos que também usei para decidir a mudança, ou que estão dentro das instruções como exemplos? Há casos reservados que ninguém olhou durante o ajuste, escritos por alguém que não fez o ajuste?
 
-**O que fazer.** Desde o início, separe casos para ajustar e casos só para medir, com variedade. As mudanças saem só do primeiro conjunto e ficam apenas se a nota do segundo subir. Nenhum exemplo das instruções vem de um caso do conjunto; os exemplos são inventados. Cada olhada nos casos reservados os gasta um pouco: depois de várias olhadas, monte novos. Escolher um ajuste com base nas amostras extremas é a lição 67; um exercício que traz a própria resposta: EDU-2.
+**Sinal de alerta.** “Chegou a 92%”, medido nos casos de sempre · “Vou pôr este caso como exemplo para ele acertar” · “Todos passaram sem ajuste”, dito por quem acabou de ajustar.
+
+**O que fazer.** Desde o início, separe casos para ajustar e casos só para medir, com variedade. As mudanças saem só do primeiro conjunto e ficam apenas se a nota do segundo subir. Nenhum exemplo das instruções vem de um caso do conjunto; os exemplos são inventados. Cada olhada nos casos reservados os gasta um pouco: depois de várias olhadas, monte novos. Escolher um ajuste com base nas amostras extremas é a lição 67; um exercício que traz a própria resposta: EDU-2. Os casos reservados são escritos por alguém que não fez o ajuste, e essa pessoa anota o resultado esperado de cada um antes de ver o verificador; se não há mais ninguém, ponha tempo e outra tarefa no meio, e diga isso ao relatar (ver a lição 28).
+
+### 87. Um caso do conjunto não fala pelo conjunto
+
+`from: e6539178` · `by: ai`
+
+**A ideia.** Quando o que o usuário vê depende de um atributo dele (país, idioma, navegador, moeda), testar um só valor prova apenas esse valor. Um provedor pode cobrir alguns valores e deixar outros de fora sem avisar.
+
+**Exemplo.** Para saber se compradores de uma região veriam o checkout na moeda local, testou-se um país, que mostrou a moeda local. A pessoa perguntou por que só aquele. Testar os 18 países mostrou que 3 ainda viam a moeda da casa do vendedor: o provedor de pagamento não converte para a deles. Foi preciso cobrar em dólares americanos.
+
+**Pergunta detectora.** De qual atributo do usuário este resultado depende? Testei todos os valores que meus usuários trazem, ou um só e presumi os demais? Quais o provedor talvez não cubra?
+
+**Sinal de alerta.** “Funciona para X, então funciona para todos.”
+
+**O que fazer.** Liste os valores que seus usuários trazem, teste cada um (ou um por grupo que o provedor trata de forma diferente), e mostre o resultado em tabela, valor por valor. A mesma verificação entre máquinas é a lição 55, entre layouts de teclado a lição 57; uma configuração escolhida numa amostra é a lição 67.
+
+### 91. Rode a lista de verificação do revisor antes de chamar o revisor
+
+`from: eab7af38` · `by: ai`
+
+**A ideia.** Quando um revisor caro aplica sempre a mesma lista e metade dela pode ser contada (a opção mais longa, uma palavra que só a resposta certa tem, um negrito sem fechar, um exemplo que repete outra resposta), um script roda essa metade antes de o revisor ser chamado.
+
+**Exemplo.** Uma rodada de revisão de um módulo de 6 lições usou 15 agentes e cerca de 2.6 milhões de tokens. A maioria dos achados que precisavam ser corrigidos já estava na lista fixa do revisor: uma opção correta 20 % mais longa que as outras, o exemplo de uma rodada idêntico a uma resposta posterior, um marcador de negrito quebrado. Um script de 100 linhas, calibrado nessas versões, pega os 3 erros e deixa passar as correções deles.
+
+**Pergunta detectora.** Do que o revisor vai procurar, o que um script consegue achar primeiro? Eu o rodei no que entrego, na pasta onde ele vai ficar?
+
+**Sinal de alerta.** “O revisor vai pegar isso” · um rascunho que nunca encontrou o validador porque “ainda não está no lugar”.
+
+**O que fazer.** Transforme cada item contável da lista do revisor em um script, calibre-o em versões reais que tinham o erro e nas correções delas, e faça quem escreve e quem corrige rodá-lo até zerar os achados antes de entregar. Peça que ele imprima quantos itens verificou e falhe quando for zero. Calibrar uma verificação no erro real é a lição 13; uma pasta que o validador não lê é a lição 16.
 
 ### EDU-1. Se a resposta sai igual sem a habilidade, o exercício não a mede
 

@@ -4,7 +4,7 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 ### 27. Douter de l'instrument avant de douter du système
 
-`from: 82624501` · `by: ai`
+`from: 9369276d` · `by: ai`
 
 **L'idée.** Si un chiffre n'a pas changé alors qu'il aurait dû, ou a changé juste au moment où vous le regardiez, soupçonnez dans cet ordre : le cache, un autre processus qui écrit dans la même table, l'outil à travers lequel vous regardez, et seulement en dernier lieu le système lui-même.
 
@@ -16,11 +16,13 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 **Un quatrième exemple.** Juste après le déploiement d'une page sur un serveur de préproduction, une vérification automatique a signalé 528 px de débordement horizontal et des avertissements d'accessibilité ; quelques secondes plus tard, tout passait. Le site renvoyait encore la feuille de style précédente. Cela s'est produit deux fois avant que la vérification n'attende le nouveau fichier.
 
-**Question détectrice.** Est-ce que je regarde le système, ou un cache, une copie, ou un outil qui a gardé un ancien instantané de celui-ci ou l'a modifié en cours de route ?
+**Un cinquième exemple.** Le lendemain du jour où une chaîne de compilation avait été arrêtée en plein milieu, chaque build échouait avec « module not found » à propos de polices téléchargées, ce qui ressemblait à un problème de réseau. Trois exécutions ont été perdues avant que le dossier du cache de compilation soit renommé et que tout compile à nouveau : l'arrêt l'avait laissé à moitié écrit.
+
+**Question détectrice.** Est-ce que je regarde le système, ou un cache, une copie, ou un outil qui a gardé un ancien instantané de celui-ci ou l'a modifié en cours de route ? Qu'ai-je interrompu à mi-parcours juste avant que ça commence à échouer ?
 
 **Signal d'alarme.** « Je l'ai déjà corrigé et c'est toujours pareil » · « cette fois, je l'ai vraiment bien tapé » · « je viens de déployer, je peux vérifier maintenant ».
 
-**Que faire.** Prenez un second instantané quelques minutes plus tard avant de déclarer un désastre. Si un instrument vous a déjà trompé de la même façon, remplacez-le au lieu de continuer à le surveiller : un raté qui se répète n'est pas de la malchance, c'est le mauvais outil. Une console qui transforme `\n` ou `\\` en cours de route ne convient pas pour lui passer du code : le code va dans un fichier, écrit avec un outil qui n'y touche pas, et s'exécute depuis là. Et tout ce qui est mécanique (une commande qui a déjà échoué trois fois) se bloque par un garde-fou, il ne se retient pas de mémoire. Avant de mesurer un serveur, vérifiez quel processus occupe son port. Avant de lire l'historique d'une copie, vérifiez si elle est superficielle (`git rev-parse --is-shallow-repository`), et si c'est le cas, interrogez le dépôt distant. Après un déploiement, attendez que le site renvoie un marqueur que cette seule version possède (une classe, un texte, un paramètre `?v=`), dans une boucle avec un nombre maximal de tentatives, avant de mesurer.
+**Que faire.** Prenez un second instantané quelques minutes plus tard avant de déclarer un désastre. Si un instrument vous a déjà trompé de la même façon, remplacez-le au lieu de continuer à le surveiller : un raté qui se répète n'est pas de la malchance, c'est le mauvais outil. Une console qui transforme `\n` ou `\\` en cours de route ne convient pas pour lui passer du code : le code va dans un fichier, écrit avec un outil qui n'y touche pas, et s'exécute depuis là. Et tout ce qui est mécanique (une commande qui a déjà échoué trois fois) se bloque par un garde-fou, il ne se retient pas de mémoire. Avant de mesurer un serveur, vérifiez quel processus occupe son port. Avant de lire l'historique d'une copie, vérifiez si elle est superficielle (`git rev-parse --is-shallow-repository`), et si c'est le cas, interrogez le dépôt distant. Après un déploiement, attendez que le site renvoie un marqueur que cette seule version possède (une classe, un texte, un paramètre `?v=`), dans une boucle avec un nombre maximal de tentatives, avant de mesurer. Après avoir interrompu un build, mettez son cache de côté avant le lancement suivant (il peut être reconstruit) ; face à une erreur de build étrange, comparez l'heure du cache à la dernière fois où quelque chose a été interrompu.
 
 ### 29. Vérifier la commande avant de la transmettre à quelqu'un d'autre
 
@@ -88,15 +90,17 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 ### 62. Arrêter un travail en arrière-plan, c'est arrêter ce qui le lance, puis prouver qu'il ne reste rien
 
-`from: 9276f71e` · `by: ai`
+`from: 6ce10c02` · `by: ai`
 
 **L'idée.** Un travail de fond a généralement un lanceur (un script qui enchaîne les étapes une à une) et des processus enfants (chaque étape). Si vous ne tuez que l'enfant, le lanceur passe à l'étape suivante ; le GPU, le disque ou le réseau restent occupés pendant que vous annoncez « c'est arrêté ».
 
 **Exemple.** Un utilisateur a demandé d'arrêter un entraînement de modèle qui tournait pendant la nuit. L'agent qui l'avait lancé a été arrêté, puis le processus Python qui entraînait le modèle. Une vérification a trouvé un autre processus Python en train de s'entraîner sous un nouveau PID : le script lanceur était passé à l'étape suivante. Il a fallu trouver tout l'arbre des processus, fermer le lanceur et un `tail -f` qui suivait encore le journal, puis confirmer avec `nvidia-smi` ce qui utilisait encore le GPU.
 
+**Autre exemple.** Un travail en arrière-plan qui enchaînait « construire, lancer les vérifications, prendre des captures d'écran » pour plusieurs sections a été arrêté pour qu'il ne tourne pas sur des fichiers en cours de modification. Le port a été vérifié et le serveur tué. Malgré cela, les processus de capture ont continué et ont terminé deux sections de plus.
+
 **Question détectrice.** Qui a lancé ce processus, et le relancera-t-il si je le ferme ? Après l'avoir arrêté, quelle commande prouve que rien de ce qui est à moi ne tourne encore ?
 
-**Signal d'alarme.** « J'ai tué le processus, il est arrêté. »
+**Signal d'alarme.** « J'ai tué le processus, il est arrêté. » · « J'ai vérifié le port. » · Des fichiers écrits après l'arrêt.
 
 **Que faire.** Fermez tout l'arbre depuis le lanceur (`taskkill /t /f` sous Windows, tuez le groupe de processus sous Unix). Puis cherchez dans les processus en cours, par ligne de commande, ce qui reste de ce travail, et vérifiez la ressource (GPU, port, verrou de fichier) jusqu'à ce qu'elle soit libre ; ne dites « arrêté » qu'après cette vérification (voir la leçon 38). Par conception, donnez au travail un arrêt propre (un fichier `STOP` qu'il vérifie avant chaque étape), et faites en sorte que le lanceur s'arrête quand une étape est tuée au lieu de passer à la suivante.
 
@@ -169,3 +173,17 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 **Signal d'alarme.** « C'est juste le démarrage » · les mêmes secondes perdues à chaque appel.
 
 **Que faire.** Donnez au processus enfant l'entrée dont il a besoin puis fermez-la, ou ignorez-la (`stdio: ["ignore", "pipe", "pipe"]` en Node, `stdin=subprocess.DEVNULL` en Python, `< /dev/null` dans un shell). Lisez sa sortie d'erreur une fois avant de mesurer sa vitesse. Figez les options de démarrage dans un test, pour qu'un changement ultérieur ne rouvre pas l'entrée. Une commande qui marche dans le shell et échoue depuis le code relève de la leçon 78.
+
+### 88. Sous Windows et macOS, « AR.txt » et « ar.txt » sont le même fichier
+
+`from: 3ceae570` · `by: ai`
+
+**L'idée.** Les disques Windows, et les disques macOS par défaut, ignorent la casse des noms de fichiers. Deux noms qui ne diffèrent que par la casse désignent le même fichier : en supprimer un supprime l'autre, et en écrire un écrase l'autre.
+
+**Exemple.** Une commande a enregistré deux URL dans `AR.txt` et `PE.txt`, puis, à la fin, a supprimé de vieux fichiers temporaires nommés `ar.txt` et `pe.txt`. Quand on a relu les URL, les fichiers n'existaient plus : la suppression les avait emportés. Il a fallu les régénérer.
+
+**Question détectrice.** Cette commande utilise-t-elle deux noms qui ne diffèrent que par la casse ? Sur le disque où elle s'exécute, sont-ils le même fichier ?
+
+**Signal d'alarme.** Un fichier que vous venez de créer a disparu après un `rm` ou un `mv` avec un nom proche.
+
+**Que faire.** Utilisez des noms qui diffèrent par plus que la casse, ou affichez la sortie directement au lieu de l'enregistrer. Si un fichier a disparu après une suppression, vérifiez d'abord si son nom ne différait que par la casse. Une différence entre machines, casse comprise, relève de la leçon 55 ; deux choses sous un même nom, l'erreur inverse, de la leçon 2.

@@ -54,6 +54,8 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **71.** [Une note moyenne laisse passer l'unique erreur qui compte](tests-and-checks.md#71-une-note-moyenne-laisse-passer-lunique-erreur-qui-compte)
 - **72.** [Un juge qui a vu ses propres verdicts précédents n'est plus indépendant](tests-and-checks.md#72-un-juge-qui-a-vu-ses-propres-verdicts-précédents-nest-plus-indépendant)
 - **74.** [Si le score vient des cas sur lesquels vous avez ajusté, il mesure à quel point vous les avez mémorisés](tests-and-checks.md#74-si-le-score-vient-des-cas-sur-lesquels-vous-avez-ajusté-il-mesure-à-quel-point-vous-les-avez-mémorisés)
+- **87.** [Un seul cas de l'ensemble ne parle pas pour l'ensemble](tests-and-checks.md#87-un-seul-cas-de-lensemble-ne-parle-pas-pour-lensemble)
+- **91.** [Lancez la liste de contrôle du relecteur avant d'appeler le relecteur](tests-and-checks.md#91-lancez-la-liste-de-contrôle-du-relecteur-avant-dappeler-le-relecteur)
 - **EDU-1.** [Si la réponse est la même sans la compétence, l'exercice ne la mesure pas](tests-and-checks.md#edu-1-si-la-réponse-est-la-même-sans-la-compétence-lexercice-ne-la-mesure-pas)
 - **EDU-4.** [Si l'on peut deviner la bonne option à sa place, à sa longueur ou à son apparence, le quiz mesure la devinette](tests-and-checks.md#edu-4-si-lon-peut-deviner-la-bonne-option-à-sa-place-à-sa-longueur-ou-à-son-apparence-le-quiz-mesure-la-devinette)
 
@@ -95,6 +97,8 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **77.** [Un graphique animé ne doit pas mentir à mi-parcours](interface-and-design.md#77-un-graphique-animé-ne-doit-pas-mentir-à-mi-parcours)
 - **80.** [Le look d'un personnage ne vient pas de l'étiquette de son groupe](interface-and-design.md#80-le-look-dun-personnage-ne-vient-pas-de-létiquette-de-son-groupe)
 - **85.** [Ce qui apparaît au survol doit disparaître quand le pointeur s'en va](interface-and-design.md#85-ce-qui-apparaît-au-survol-doit-disparaître-quand-le-pointeur-sen-va)
+- **89.** [Chaque règle qui rejette dit son propre nom](interface-and-design.md#89-chaque-règle-qui-rejette-dit-son-propre-nom)
+- **90.** [Un travail programmé après la fin de ce qui le contient n'a pas lieu, et rien ne le signale](interface-and-design.md#90-un-travail-programmé-après-la-fin-de-ce-qui-le-contient-na-pas-lieu-et-rien-ne-le-signale)
 - **VIDEO-1.** [Dans une vidéo, chaque action tombe au moment où la narration la nomme](interface-and-design.md#video-1-dans-une-vidéo-chaque-action-tombe-au-moment-où-la-narration-la-nomme)
 - **VIDEO-2.** [Dans une vidéo, ce qui change sans être montré est signalé](interface-and-design.md#video-2-dans-une-vidéo-ce-qui-change-sans-être-montré-est-signalé)
 - **WEB-2.** [Un formulaire public reçoit des robots dès le premier jour](interface-and-design.md#web-2-un-formulaire-public-reçoit-des-robots-dès-le-premier-jour)
@@ -115,6 +119,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **79.** [Un générateur qui ne retrouve pas ce qu'il a déjà fait refait tout](console-and-tools.md#79-un-générateur-qui-ne-retrouve-pas-ce-quil-a-déjà-fait-refait-tout)
 - **82.** [Un outil qui vide son dossier au démarrage emporte ce que d'autres y ont enregistré](console-and-tools.md#82-un-outil-qui-vide-son-dossier-au-démarrage-emporte-ce-que-dautres-y-ont-enregistré)
 - **83.** [Un programme lancé depuis du code avec son entrée restée ouverte peut attendre une entrée qui n'arrive jamais](console-and-tools.md#83-un-programme-lancé-depuis-du-code-avec-son-entrée-restée-ouverte-peut-attendre-une-entrée-qui-narrive-jamais)
+- **88.** [Sous Windows et macOS, « AR.txt » et « ar.txt » sont le même fichier](console-and-tools.md#88-sous-windows-et-macos--artxt--et--artxt--sont-le-même-fichier)
 
 ## Git et processus
 
