@@ -1,6 +1,6 @@
 {
   "name": "ritual",
-  "description": "Every mistake becomes a lesson, every lesson a rule, and every rule, when it can, a check. A library of field lessons plus /ritual, which turns the errors of a session into rules, hooks and tests.",
+  "description": "Claude makes a mistake once; Ritual makes sure it's the last time. Lessons from real mistakes, asked at the step where each one happens; a guard that blocks commands that already failed; and /ritual, which turns your session's mistakes into rules, tests and guards.",
   "author": { "name": "Zurishadday" },
   "homepage": "https://github.com/Zurishadday/Ritual",
   "repository": "https://github.com/Zurishadday/Ritual",

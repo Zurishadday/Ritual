@@ -14,11 +14,18 @@ A Claude Code plugin that turns every mistake into a lesson, every lesson into a
 
 </div>
 
-Other tools write down what was learned; Ritual goes as far as checking it, because a rule that only lives in text gets forgotten in a long session, and one that checks itself does not.
+Other tools write down what was learned; Ritual checks it, because a rule that only lives in text gets forgotten in a long session.
 
-It ships **91 field lessons**, each born from a real mistake; **packages per kind of project**, whose lessons come from real mistakes in that kind of project or from watching a model build one and break it; and **one command**, `/ritual`, that turns the mistakes of your session into your own lessons, and your lessons into rules that enforce themselves.
+```console
+$ git push --force origin main
+Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
+```
 
-**Measured:** a web task Ritual never learned from, built four times without Ritual and four with it, every build reviewed blind. The mistakes that get decided while writing (the error path, keyboard focus, a damaged data file), a group set before the runs, showed up 11 times without Ritual and once with its lessons at the start, as it ships (5 times with the close on too). The mistakes only seen by running did not drop, nor did new mistakes or the total, by the rule set before the runs: Ritual stops the mistakes it has a lesson for, while the code is being written. A build with Ritual and no review ended with no more of the package's mistakes than a build without Ritual after a review and a fix (3.5 against 4.5 on average, within the spread), for $0.61 against $2.64. One task, four builds per arm, one model: the data and the method are in [simulations](simulations/clinic/RESULTS.md).
+- **91 lessons from real mistakes**, ready from your first session, plus packages per kind of project (web, apps, AI, education, video…). Each one is a question Claude asks itself right before the step where that mistake happens.
+- **A guard** that blocks the commands your project has already seen fail, and says what to use instead.
+- **`/ritual`**, which turns the mistakes of your session into your own lessons, and your lessons into tests and guards.
+
+**Does it pay off?** On a web task Ritual never learned from, with every build reviewed blind, the mistakes its lessons cover went from 11 to 1. A build with Ritual and no review ended with no more of those mistakes than a build without Ritual after a full review and a fix, for about a quarter of the cost: $0.61 against $2.64. What it doesn't stop: mistakes that only show when the code runs, and kinds of mistakes it has no lesson for yet. One task, four builds per arm, one model: [the data and the method](simulations/clinic/RESULTS.md).
 
 <p align="center"><a href="simulations/clinic/RESULTS.md"><img src="assets/ab-chart.png" alt="With Ritual, the mistakes decided while writing went from 11 to 1, and a build without any review matched a build without Ritual that was reviewed and fixed, at a quarter of the cost" width="540"></a></p>
 

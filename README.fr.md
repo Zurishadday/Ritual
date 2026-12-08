@@ -16,11 +16,18 @@ Un plugin pour Claude Code qui transforme chaque erreur en leçon, chaque leçon
 
 </div>
 
-D'autres outils notent ce qui a été appris ; Ritual va plus loin et le vérifie, car une règle qui n'existe que sous forme de texte finit par être oubliée au milieu d'une longue session, alors qu'une règle qui se vérifie elle-même ne l'est pas.
+D'autres outils notent ce qui a été appris ; Ritual le vérifie, car une règle qui n'existe que sous forme de texte finit par être oubliée au milieu d'une longue session.
 
-Il livre **91 leçons de terrain**, chacune née d'une vraie erreur ; des **paquets par type de projet**, dont les leçons viennent de vraies erreurs dans ce type de projet ou de l'observation d'un modèle en train d'en construire un puis de le casser ; et **une seule commande**, `/ritual`, qui transforme les erreurs de votre session en vos propres leçons, et vos leçons en règles qui s'appliquent d'elles-mêmes.
+```console
+$ git push --force origin main
+Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
+```
 
-**Mesuré :** sur une tâche web que Ritual n'a jamais apprise, quatre constructions faites sans Ritual et quatre avec, chacune relue à l'aveugle. Les erreurs qui se décident pendant l'écriture (le chemin d'erreur, le focus du clavier, un fichier de données endommagé), un groupe fixé avant les essais, sont apparues 11 fois sans Ritual et une fois avec ses leçons au départ, telles qu'elles sont livrées (5 fois avec la clôture activée aussi). Les erreurs qui ne se voient qu'en exécutant n'ont pas baissé, ni les nouvelles erreurs, ni le total, selon la règle fixée avant les essais : Ritual évite les erreurs pour lesquelles il a une leçon, pendant l'écriture du code. Une construction avec Ritual et sans relecture s'est terminée avec pas plus d'erreurs du paquet qu'une construction sans Ritual après relecture et correction (3,5 contre 4,5 en moyenne, dans la dispersion), pour $0.61 contre $2.64. Une tâche, quatre constructions par bras, un seul modèle : les données et la méthode sont dans [simulations](simulations/clinic/RESULTS.md).
+- **91 leçons tirées d'erreurs réelles**, disponibles dès votre première session, plus des paquets par type de projet (web, apps, IA, éducation, vidéo…). Chacune est une question que Claude se pose juste avant l'étape où cette erreur se produit.
+- **Une garde** qui bloque les commandes que votre projet a déjà vu échouer, et indique quoi utiliser à la place.
+- **`/ritual`**, qui transforme les erreurs de votre session en vos propres leçons, et vos leçons en tests et en gardes.
+
+**Ça vaut la peine ?** Sur une tâche web que Ritual n'a jamais apprise, avec chaque construction relue à l'aveugle, les erreurs que ses leçons couvrent sont passées de 11 à 1. Une construction avec Ritual et sans relecture n'a pas eu plus de ces erreurs qu'une construction sans Ritual après une relecture complète et une correction, pour environ un quart du coût : $0.61 contre $2.64. Ce qu'il n'arrête pas : les erreurs qui n'apparaissent qu'à l'exécution du code, et les types d'erreurs pour lesquels il n'a pas encore de leçon. Une tâche, quatre constructions par bras, un seul modèle : [les données et la méthode](simulations/clinic/RESULTS.md).
 
 <p align="center"><a href="simulations/clinic/RESULTS.md"><img src="assets/ab-chart.png" alt="Avec Ritual, les erreurs décidées à l'écriture sont passées de 11 à 1, et une construction sans aucune relecture a égalé une construction sans Ritual relue et corrigée, pour un quart du coût" width="540"></a></p>
 

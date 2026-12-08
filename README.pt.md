@@ -16,11 +16,18 @@ Um plugin do Claude Code que transforma cada erro em lição, cada lição em re
 
 </div>
 
-Outras ferramentas anotam o que foi aprendido; esta vai até o fim e confere, porque uma regra que existe só em texto é esquecida numa sessão longa, e uma que se confere sozinha não.
+Outras ferramentas anotam o que foi aprendido; o Ritual confere, porque uma regra que existe só em texto é esquecida numa sessão longa.
 
-Ele traz **91 lições de campo**, cada uma nascida de um erro real; **pacotes por tipo de projeto**, cujas lições vêm de erros reais nesse tipo de projeto ou de observar um modelo construir um e quebrá-lo; e **um comando**, `/ritual`, que transforma os erros da sua sessão em lições suas, e suas lições em regras que se aplicam sozinhas.
+```console
+$ git push --force origin main
+Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
+```
 
-**Medido:** uma tarefa web que o Ritual nunca aprendeu, construída quatro vezes sem o Ritual e quatro com ele, com cada construção revisada às cegas. Os erros decididos durante a escrita (o caminho de erro, o foco do teclado, um arquivo de dados danificado), um grupo definido antes das execuções, apareceram 11 vezes sem o Ritual e uma vez com suas lições desde o início, como ele é distribuído (5 vezes com o fechamento também ativo). Os erros que só aparecem ao executar não diminuíram, nem os erros novos, nem o total, pela regra definida antes das execuções: o Ritual evita os erros para os quais tem uma lição, enquanto o código é escrito. Uma construção com o Ritual e sem nenhuma revisão terminou com não mais erros do pacote do que uma construção sem o Ritual depois de revisão e correção (3,5 contra 4,5 em média, dentro da variação), por $0.61 contra $2.64. Uma tarefa, quatro construções por grupo, um modelo: os dados e o método estão em [simulações](simulations/clinic/RESULTS.md).
+- **91 lições de erros reais**, disponíveis desde a sua primeira sessão, além de pacotes por tipo de projeto (web, apps, AI, education, video…). Cada uma é uma pergunta que o Claude se faz logo antes do passo em que aquele erro acontece.
+- **Uma guarda** que bloqueia os comandos que o seu projeto já viu falhar, e diz o que usar no lugar.
+- **`/ritual`**, que transforma os erros da sua sessão em lições suas, e suas lições em testes e guardas.
+
+**Compensa?** Numa tarefa web que o Ritual nunca aprendeu, com cada construção revisada às cegas, os erros cobertos pelas suas lições caíram de 11 para 1. Uma construção com o Ritual e sem nenhuma revisão terminou sem mais desses erros do que uma construção sem o Ritual depois de revisão completa e correção, por cerca de um quarto do custo: $0.61 contra $2.64. O que ele não impede: erros que só aparecem ao executar o código, e tipos de erro para os quais ainda não tem lição. Uma tarefa, quatro construções por grupo, um modelo: [os dados e o método](simulations/clinic/RESULTS.md).
 
 <p align="center"><a href="simulations/clinic/RESULTS.md"><img src="assets/ab-chart.png" alt="Com o Ritual, os erros decididos durante a escrita caíram de 11 para 1, e uma construção sem nenhuma revisão igualou uma construção sem o Ritual que foi revisada e corrigida, a um quarto do custo" width="540"></a></p>
 
