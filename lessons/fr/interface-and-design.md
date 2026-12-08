@@ -84,8 +84,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 ### 41. Vérifier dans le format que le lecteur voit réellement
 
-`from: 10a08b3c` · `by: ai`
-
+`from: 2ea94f41` · `by: ai`
 
 **L'idée.** Trouver un mot dans le texte ne prouve pas qu'il s'affiche. Le texte peut se trouver ailleurs dans le document pendant que le format censé l'afficher sort vide.
 
@@ -101,7 +100,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 **Signal d'alarme.** « Le mot est dans le fichier » · « c'est une correction d'une ligne ».
 
-**Que faire.** Vérifiez l'élément exact, par exemple « ces trois étapes, en puces », et regardez la page comme le lecteur la verra au moins une fois. Une petite correction se vérifie aussi : c'est justement là qu'on attend le moins qu'une autre règle la remplace. Et la première fois que vous utilisez une nouvelle ressource sur la page (un bloc de code, un en-tête fixe), regardez-la aussi sur mobile.
+**Que faire.** Vérifiez l'élément exact, par exemple « ces trois étapes, en puces », et regardez la page comme le lecteur la verra au moins une fois. Une petite correction se vérifie aussi : c'est justement là qu'on attend le moins qu'une autre règle la remplace. Et la première fois que vous utilisez une nouvelle ressource sur la page (un bloc de code, un en-tête fixe), regardez-la aussi sur mobile, avant qu'elle n'aille dans un second endroit (voir la leçon 93).
 
 ### 45. Quelqu'un parcourt aussi le chemin d'erreur
 

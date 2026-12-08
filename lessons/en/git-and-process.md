@@ -145,3 +145,17 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 **Warning sign.** "This was already approved."
 
 **What to do.** Before reusing an approved text or pattern, name the piece it was approved for. If the new piece has another job, treat the reuse as a proposal: decide from that piece's references and say in one line what you reuse and why. Ask only what belongs to the owner (data, prices, promises).
+
+### 92. What the owner approves in the conversation is written down as a task the same day
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** When the owner says yes to something as what to build (a demo, a mockup, "yes, like that", how often each piece should appear), that is an agreement, not a passing idea. If it is not written down as a task with what proves it done, the work drifts toward what was written down, and the agreement is lost without anyone deciding to drop it.
+
+**Example.** In one round the owner approved, through clickable demos, five redesigns of existing exercise types in a course (a multiple-choice question asked by a character who reacts, a prediction shown as big cards with a token, a sorting exercise as a deck of cards, a more visual drag-to-boxes, and a "?" with an example of how each game is played), and agreed that the prediction exercise would appear in only one course lesson of every three. The written brief only covered shortening the course lessons and the new games. 140 course lessons were shortened and published, and the owner found the old exercises in production: none of the five redesigns was built, and the prediction exercise was in 81 places.
+
+**Detector question.** What did the owner say yes to in this conversation, and where is each one written down as a task? Before closing or publishing: is each one done, or stated as pending?
+
+**Warning sign.** A brief or progress log that does not name something the owner approved · a "done" checked only against the written brief, not against the conversation.
+
+**What to do.** The day the owner approves something to build, write it in the progress log as a task, with the property that proves it done ("checkout: one page, saved card first; done when it looks like the approved mockup at the real address", see lesson 86). A brief for whoever builds carries every one of those tasks (see lesson 70). Before publishing, walk the conversation's agreements one by one, from the conversation and not from memory (see lesson 8), and mark each done, pending, or dropped by the owner. A written item that went stale is lesson 35; what an approval covers is lesson 76.

@@ -94,7 +94,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 18. Verificar a fonte não é verificar o que chega
 
-`from: fd2f11f3` · `by: ai`
+`from: 42cc369a` · `by: ai`
 
 **A ideia.** Se você verifica X e a pessoa recebe Y, derivado de X, há um código no meio que ninguém está olhando.
 
@@ -106,7 +106,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Sinal de alerta.** “Vem de dados que já foram verificados” · “o arquivo está certo”.
 
-**O que fazer.** Verifique no ponto em que chega à pessoa: a página como é vista, o arquivo que ela baixa, a mensagem que ela recebe (ver também a lição 41).
+**O que fazer.** Verifique no ponto em que chega à pessoa: a página como é vista, o arquivo que ela baixa, a mensagem que ela recebe (ver também a lição 41). Quando olhar uma peça nova, antes de ela ser copiada, é a lição 93.
 
 ### 26. O que está em produção também pode estragar
 
@@ -237,6 +237,20 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 **Sinal de alerta.** “O revisor vai pegar isso” · um rascunho que nunca encontrou o validador porque “ainda não está no lugar”.
 
 **O que fazer.** Transforme cada item contável da lista do revisor em um script, calibre-o em versões reais que tinham o erro e nas correções delas, e faça quem escreve e quem corrige rodá-lo até zerar os achados antes de entregar. Peça que ele imprima quantos itens verificou e falhe quando for zero. Calibrar uma verificação no erro real é a lição 13; uma pasta que o validador não lê é a lição 16.
+
+### 93. Uma peça nova é vista funcionando no primeiro uso, antes de ser copiada para um segundo lugar
+
+`from: ba541e56` · `by: ai`
+
+**A ideia.** Uma peça nova (um controle, um widget, um modelo) que é copiada para muitos lugares antes de alguém vê-la funcionando transforma cada correção em trabalho em cada lugar: cada ajuste toca todas as cópias e obriga a testar todas de novo. Vê-la uma vez, no primeiro uso, do jeito que o leitor a recebe e nos estados de sucesso e de falha, custa uma revisão; vê-la no fim custa uma rodada completa.
+
+**Exemplo.** Numa noite, dezessete widgets interativos novos foram construídos e espalhados por um produto inteiro. Eles passaram no linter e nos testes, mas ninguém tinha olhado; uma revisão de capturas de tela estava planejada para o fim, tudo junto. Essa revisão encontrou vinte e um problemas: tabelas que perdiam os cabeçalhos no celular, uma mensagem “Pronto” exibida depois de perder, o verde que marca uma resposta certa usado para colorir uma série de dados comum, um gráfico de dispersão subindo enquanto o texto dizia que descia. Corrigi-los tocou oitenta páginas e exigiu mais uma rodada completa de testes.
+
+**Pergunta detectora.** Esta peça nova, que vai ser reutilizada: alguém a viu do jeito que o leitor a recebe (em cada visualização e nos estados de sucesso e de falha) no primeiro uso, antes de ela ir para um segundo lugar?
+
+**Sinal de alerta.** Várias peças novas que “passam nos testes” e ninguém viu · a revisão visual planejada “no final, tudo junto” · uma captura de tela que mostra só o estado de sucesso.
+
+**O que fazer.** No primeiro lugar em que a peça nova é usada, capture-a em cada visualização que o leitor tem (tamanhos de tela, navegadores e aplicativos, temas) e no estado de falha (ver a lição 45), e peça que alguém diferente do autor a revise (ver a lição 28). Só então copie para um segundo lugar. O que se repetir nessa revisão vira uma regra da peça ou uma verificação calibrada nela (ver a lição 13). Conferir onde a peça chega à pessoa é a lição 18; conferir no formato que o leitor vê, a lição 41.
 
 ### EDU-1. Se a resposta sai igual sem a habilidade, o exercício não a mede
 

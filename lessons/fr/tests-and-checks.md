@@ -94,7 +94,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 18. Vérifier la source n'est pas vérifier ce qui est livré
 
-`from: fd2f11f3` · `by: ai`
+`from: 42cc369a` · `by: ai`
 
 **L'idée.** Si vous vérifiez X et que l'utilisateur reçoit Y, dérivé de X, il existe entre les deux un code que personne ne regarde.
 
@@ -106,7 +106,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Signal d'alarme.** « Ça vient de données déjà vérifiées » · « le fichier est bon ».
 
-**Que faire.** Vérifiez au point où cela atteint la personne : la page telle qu'elle est vue, le fichier qu'elle télécharge, le message qu'elle reçoit (voir aussi la leçon 41).
+**Que faire.** Vérifiez au point où cela atteint la personne : la page telle qu'elle est vue, le fichier qu'elle télécharge, le message qu'elle reçoit (voir aussi la leçon 41). Quand regarder une nouvelle pièce, avant de la copier, relève de la leçon 93.
 
 ### 26. Ce qui est en production peut aussi se dégrader
 
@@ -237,6 +237,20 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 **Signal d'alarme.** « Le relecteur va attraper ça » · un brouillon qui n'a jamais rencontré le validateur parce que « ce n'est pas encore en place ».
 
 **Que faire.** Transformez chaque élément comptable de la liste du relecteur en script, calibrez-le sur de vraies versions qui avaient l'erreur et sur leurs corrections, et faites-le passer, pour celui qui écrit comme pour celui qui corrige, jusqu'à 0 constat avant de remettre. Qu'il affiche combien d'éléments il a vérifiés, et qu'il échoue si ce nombre est nul. Calibrer un contrôle sur la vraie erreur relève de la leçon 13 ; un dossier que le validateur ne lit pas relève de la leçon 16.
+
+### 93. Une nouvelle pièce se vérifie à sa première utilisation, avant d'être copiée ailleurs
+
+`from: ba541e56` · `by: ai`
+
+**L'idée.** Une nouvelle pièce (un élément d'interface, un composant, un modèle) recopiée à de nombreux endroits avant que quelqu'un l'ait vue fonctionner transforme chaque correction en travail à chaque endroit : chaque correction touche toutes les copies et oblige à les retester toutes. La voir une fois, à sa première utilisation, telle que son lecteur la reçoit et dans ses états de réussite et d'échec, coûte une relecture ; la voir à la fin coûte un tour complet.
+
+**Exemple.** En une seule nuit, dix-sept nouveaux composants interactifs ont été construits et répartis dans tout un produit. Ils passaient le linter et les tests, mais personne ne les avait regardés ; une relecture des captures d'écran était prévue pour la fin, tous ensemble. Cette relecture a trouvé vingt et un problèmes : des tableaux qui perdaient leurs en-têtes sur téléphone, un message « Terminé » affiché après une défaite, le vert qui marque une bonne réponse servait à colorer une série de données ordinaire, un nuage de points qui montait alors que son texte disait qu'il descendait. Les corriger a touché quatre-vingts pages et a exigé un nouveau passage complet des tests.
+
+**Question détectrice.** Cette nouvelle pièce, qui va être réutilisée, a-t-elle été vue comme la reçoit son lecteur (chaque vue, qu'elle réussisse ou échoue) à sa première utilisation, avant d'être passée à un second endroit ?
+
+**Signal d'alarme.** Plusieurs nouvelles pièces qui « passent les tests » et que personne n'a vues · la relecture visuelle prévue « à la fin, tous ensemble » · une capture d'écran qui ne montre que l'état de réussite.
+
+**Que faire.** Au premier endroit où une nouvelle pièce est utilisée, capturez-la dans chaque vue qu'a son lecteur (tailles d'écran, navigateurs et applications, thèmes) et dans son état d'échec (voir la leçon 45), puis faites-la relire par quelqu'un d'autre que son auteur (voir la leçon 28). Ce n'est qu'alors qu'on la copie à un second endroit. Ce qui revient dans cette relecture devient une règle de la pièce, ou un contrôle calibré dessus (voir la leçon 13). Vérifier à l'endroit où le résultat atteint la personne relève de la leçon 18 ; vérifier dans le format que le lecteur voit, de la leçon 41.
 
 ### EDU-1. Si la réponse est la même sans la compétence, l'exercice ne la mesure pas
 

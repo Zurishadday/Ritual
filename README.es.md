@@ -23,7 +23,7 @@ $ git push --force origin main
 Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
 ```
 
-- **91 lecciones de errores reales**, listas desde tu primera sesión, más paquetes por tipo de proyecto (web, apps, IA, educación, video…). Cada una es una pregunta que Claude se hace justo antes del paso donde ocurre ese error.
+- **93 lecciones de errores reales**, listas desde tu primera sesión, más paquetes por tipo de proyecto (web, apps, IA, educación, video…). Cada una es una pregunta que Claude se hace justo antes del paso donde ocurre ese error.
 - **Una guardia** que bloquea los comandos que tu proyecto ya vio fallar, y dice qué usar en su lugar.
 - **`/ritual`**, que convierte los errores de tu sesión en lecciones tuyas, y tus lecciones en pruebas y guardias.
 

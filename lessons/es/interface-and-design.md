@@ -84,8 +84,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 ### 41. Comprueba en el formato que lee la gente
 
-`from: 10a08b3c` · `by: author`
-
+`from: 2ea94f41` · `by: ai`
 
 **La idea.** Buscar una palabra en el texto no prueba que se vea. El texto puede estar en otro lugar del documento mientras el formato que lo debía mostrar sale vacío.
 
@@ -101,7 +100,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 **Señal de alarma.** «La palabra está en el archivo» · «es un arreglo de una línea».
 
-**Qué hacer.** Verifica el elemento exacto, como «estos tres pasos, como viñetas», y mira al menos una vez la página tal como la verá el lector. Un arreglo chico se mira igual: es donde menos se espera que otra regla lo anule. Y la primera vez que usas un recurso nuevo en la página (un bloque de código, un encabezado fijo), míralo también en el celular.
+**Qué hacer.** Verifica el elemento exacto, como «estos tres pasos, como viñetas», y mira al menos una vez la página tal como la verá el lector. Un arreglo chico se mira igual: es donde menos se espera que otra regla lo anule. Y la primera vez que usas un recurso nuevo en la página (un bloque de código, un encabezado fijo), míralo también en el celular, antes de que pase a un segundo lugar (ver la lección 93).
 
 ### 45. El camino del error también lo recorre alguien
 

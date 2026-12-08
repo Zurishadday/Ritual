@@ -84,8 +84,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 ### 41. Confira no formato que o leitor de fato vê
 
-`from: 10a08b3c` · `by: ai`
-
+`from: 2ea94f41` · `by: ai`
 
 **A ideia.** Encontrar uma palavra no texto não prova que ela aparece. O texto pode estar em algum lugar do documento enquanto o formato que deveria exibi-lo sai vazio.
 
@@ -101,7 +100,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 **Sinal de alerta.** “A palavra está no arquivo” · “é uma correção de uma linha”.
 
-**O que fazer.** Confira o elemento exato, como “estes três passos, como marcadores”, e veja a página como o leitor vai vê-la pelo menos uma vez. Uma correção pequena também é conferida: é onde outra regra menos se espera que a sobrescreva. E na primeira vez que usar um recurso novo na página (um bloco de código, um cabeçalho fixo), veja também no celular.
+**O que fazer.** Confira o elemento exato, como “estes três passos, como marcadores”, e veja a página como o leitor vai vê-la pelo menos uma vez. Uma correção pequena também é conferida: é onde outra regra menos se espera que a sobrescreva. E na primeira vez que usar um recurso novo na página (um bloco de código, um cabeçalho fixo), veja também no celular, antes de ele ir para um segundo lugar (ver a lição 93).
 
 ### 45. Alguém também percorre o caminho do erro
 

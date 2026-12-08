@@ -54,6 +54,7 @@
 - **74.** [If the score comes from the same cases you tuned on, it measures how well you memorized them](tests-and-checks.md#74-if-the-score-comes-from-the-same-cases-you-tuned-on-it-measures-how-well-you-memorized-them)
 - **87.** [One case of the set does not speak for the set](tests-and-checks.md#87-one-case-of-the-set-does-not-speak-for-the-set)
 - **91.** [Run the reviewer's checklist before you call the reviewer](tests-and-checks.md#91-run-the-reviewers-checklist-before-you-call-the-reviewer)
+- **93.** [A new piece is seen working at its first use, before it is copied to a second place](tests-and-checks.md#93-a-new-piece-is-seen-working-at-its-first-use-before-it-is-copied-to-a-second-place)
 - **EDU-1.** [If the answer comes out the same without the skill, the exercise doesn't measure it](tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it)
 - **EDU-4.** [If you can guess the right option by its place, its length or its look, the quiz measures guessing](tests-and-checks.md#edu-4-if-you-can-guess-the-right-option-by-its-place-its-length-or-its-look-the-quiz-measures-guessing)
 
@@ -130,3 +131,4 @@
 - **65.** [A rule about how to work has no exception for small steps](git-and-process.md#65-a-rule-about-how-to-work-has-no-exception-for-small-steps)
 - **70.** [An open-ended brief drifts to what is easiest to criticize: the goal and the scope belong in the brief](git-and-process.md#70-an-open-ended-brief-drifts-to-what-is-easiest-to-criticize-the-goal-and-the-scope-belong-in-the-brief)
 - **76.** [An approval covers the piece it was given for](git-and-process.md#76-an-approval-covers-the-piece-it-was-given-for)
+- **92.** [What the owner approves in the conversation is written down as a task the same day](git-and-process.md#92-what-the-owner-approves-in-the-conversation-is-written-down-as-a-task-the-same-day)

@@ -56,6 +56,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **74.** [Se a nota vem dos mesmos casos com que você ajustou, ela mede o quanto você decorou esses casos](tests-and-checks.md#74-se-a-nota-vem-dos-mesmos-casos-com-que-você-ajustou-ela-mede-o-quanto-você-decorou-esses-casos)
 - **87.** [Um caso do conjunto não fala pelo conjunto](tests-and-checks.md#87-um-caso-do-conjunto-não-fala-pelo-conjunto)
 - **91.** [Rode a lista de verificação do revisor antes de chamar o revisor](tests-and-checks.md#91-rode-a-lista-de-verificação-do-revisor-antes-de-chamar-o-revisor)
+- **93.** [Uma peça nova é vista funcionando no primeiro uso, antes de ser copiada para um segundo lugar](tests-and-checks.md#93-uma-peça-nova-é-vista-funcionando-no-primeiro-uso-antes-de-ser-copiada-para-um-segundo-lugar)
 - **EDU-1.** [Se a resposta sai igual sem a habilidade, o exercício não a mede](tests-and-checks.md#edu-1-se-a-resposta-sai-igual-sem-a-habilidade-o-exercício-não-a-mede)
 - **EDU-4.** [Se dá para adivinhar a opção certa pela posição, pelo tamanho ou pela aparência, o quiz mede adivinhação](tests-and-checks.md#edu-4-se-dá-para-adivinhar-a-opção-certa-pela-posição-pelo-tamanho-ou-pela-aparência-o-quiz-mede-adivinhação)
 
@@ -132,3 +133,4 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **65.** [Uma regra sobre como trabalhar não tem exceção para passos pequenos](git-and-process.md#65-uma-regra-sobre-como-trabalhar-não-tem-exceção-para-passos-pequenos)
 - **70.** [Um pedido aberto deriva para o que é mais fácil de criticar: o objetivo e o escopo devem estar no pedido](git-and-process.md#70-um-pedido-aberto-deriva-para-o-que-é-mais-fácil-de-criticar-o-objetivo-e-o-escopo-devem-estar-no-pedido)
 - **76.** [Uma aprovação vale para a peça para a qual foi dada](git-and-process.md#76-uma-aprovação-vale-para-a-peça-para-a-qual-foi-dada)
+- **92.** [O que o dono aprova na conversa vira tarefa escrita no mesmo dia](git-and-process.md#92-o-que-o-dono-aprova-na-conversa-vira-tarefa-escrita-no-mesmo-dia)

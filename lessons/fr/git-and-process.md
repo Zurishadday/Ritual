@@ -145,3 +145,17 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 **Signal d'alarme.** « Ça a déjà été approuvé. »
 
 **Que faire.** Avant de réutiliser un texte ou un modèle approuvé, nommez la pièce pour laquelle il a été approuvé. Si la nouvelle pièce a une autre fonction, traitez la réutilisation comme une proposition : décidez à partir des références de cette pièce, et dites en une ligne ce que vous réutilisez et pourquoi. Ne demandez que ce qui appartient au responsable (données, prix, promesses).
+
+### 92. Ce que le responsable approuve dans la conversation est noté comme tâche le jour même
+
+`from: 6bbf2b39` · `by: ai`
+
+**L'idée.** Quand le responsable dit oui à quelque chose à construire (une démo, une maquette, « oui, comme ça », la fréquence d'apparition de chaque élément), c'est un accord, pas une idée passagère. S'il n'est pas noté comme tâche, avec ce qui prouve qu'elle est terminée, le travail se conforme à ce qui a été écrit, et l'accord se perd sans que personne ait décidé de l'abandonner.
+
+**Exemple.** Dans un tour de travail, le responsable a approuvé, à partir de démos cliquables, cinq refontes d'exercices existants dans un cours (une question à choix multiple posée par un personnage qui réagit, une prédiction présentée en grandes cartes avec un jeton, un exercice de tri sous forme de paquet de cartes, un glisser-déposer vers des boîtes, plus visuel, et un « ? » accompagné d'un exemple de la façon dont chaque jeu se joue), et a accepté que l'exercice de prédiction n'apparaisse que dans une leçon de cours sur trois. La consigne écrite ne couvrait que la réduction des leçons de cours et les nouveaux jeux. 140 leçons de cours ont été raccourcies et publiées, et le responsable a retrouvé les anciens exercices en production : aucune des cinq refontes n'avait été construite, et l'exercice de prédiction se trouvait à 81 endroits.
+
+**Question détectrice.** À quoi le responsable a-t-il dit oui dans cette conversation, et où est écrit chacun de ces oui comme tâche ? Avant de clore ou de publier : chacun est-il fait, ou signalé comme en attente ?
+
+**Signal d'alarme.** Une consigne ou un journal d'avancement qui ne nomme pas une chose approuvée par le responsable · un « fait » vérifié seulement contre la consigne écrite, et pas contre la conversation.
+
+**Que faire.** Le jour où le responsable approuve quelque chose à construire, notez-le dans le journal d'avancement comme tâche, avec la propriété qui prouve qu'elle est faite (« paiement : une seule page, carte enregistrée d'abord ; fait quand elle ressemble à la maquette approuvée à l'adresse réelle », voir la leçon 86). La consigne de celui qui construit reprend chacune de ces tâches (voir la leçon 70). Avant de publier, repassez un à un les accords de la conversation, à partir de la conversation et non de mémoire (voir la leçon 8), et marquez chacun comme fait, en attente, ou abandonné par le responsable. Un élément écrit devenu périmé relève de la leçon 35 ; ce que couvre une approbation, de la leçon 76.

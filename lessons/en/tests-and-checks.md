@@ -106,7 +106,7 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Warning sign.** "It comes from data that's already verified" · "the file is fine."
 
-**What to do.** Check at the point where it reaches the person: the page as it is seen, the file they download, the message they receive (see also lesson 41).
+**What to do.** Check at the point where it reaches the person: the page as it is seen, the file they download, the message they receive (see also lesson 41). When to look at a new piece, before it is copied, is lesson 93.
 
 ### 26. What's in production can go bad too
 
@@ -237,6 +237,20 @@ What applies when you check something: automated tests, validators, reviews, cal
 **Warning sign.** "The review will catch that" · a draft that never met the validator because "it isn't in place yet".
 
 **What to do.** Turn each countable item of the reviewer's checklist into a script, calibrate it on real versions that had the error and on their fixes, and make whoever writes and whoever fixes run it down to 0 findings before handing over. Have it print how many items it checked and fail on zero. Calibrating a check on the real error is lesson 13; a folder the validator doesn't read is lesson 16.
+
+### 93. A new piece is seen working at its first use, before it is copied to a second place
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: interface-and-design`
+
+**The idea.** A new piece (a control, a widget, a template) that is copied into many places before anyone has seen it working turns every fix into work in every place: each correction touches all the copies and forces a retest of all of them. Seeing it once, at its first use, the way its reader gets it and in its success and failure states, costs one review; seeing it at the end costs a full round.
+
+**Example.** In one night seventeen new interactive widgets were built and spread across a whole product. They passed the linter and the tests, but nobody had looked at them; a screenshot review was planned for the end, all together. That review found twenty-one problems: tables that lost their headers on a phone, a "Done" message shown after losing, the green that marks a right answer used to color an ordinary data series, a scatter plot going up while its text said it went down. Fixing them touched eighty pages and required one more full test run.
+
+**Detector question.** This new piece that will be reused: did someone see it the way its reader gets it (every view, succeeding and failing) at its first use, before it went into a second place?
+
+**Warning sign.** Several new pieces that "pass the tests" and nobody has seen · the visual review planned "at the end, all together" · a screenshot that only shows the success state.
+
+**What to do.** At the first place a new piece is used, capture it in every view its reader has (screen sizes, clients, themes) and in its failure state (see lesson 45), and have someone other than its author review it (see lesson 28). Only then copy it to a second place. Whatever repeats in that review becomes a rule of the piece or a check calibrated on it (see lesson 13). Checking where it reaches the person is lesson 18; checking in the format the reader sees, lesson 41.
 
 ### EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it
 

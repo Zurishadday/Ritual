@@ -145,3 +145,17 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 **Sinal de alerta.** “Isto já foi aprovado.”
 
 **O que fazer.** Antes de reutilizar um texto ou um padrão aprovado, diga para qual peça ele foi aprovado. Se a nova peça tem outro trabalho, trate o reaproveitamento como proposta: decida a partir das referências dessa peça e diga em uma linha o que reaproveita e por quê. Pergunte só o que pertence ao dono (dados, preços, promessas).
+
+### 92. O que o dono aprova na conversa vira tarefa escrita no mesmo dia
+
+`from: 6bbf2b39` · `by: ai`
+
+**A ideia.** Quando o dono diz sim a algo para construir (uma demonstração, uma maquete, “sim, assim”, com que frequência cada peça deve aparecer), isso é um acordo, não uma ideia de passagem. Se ele não é anotado como tarefa, com o que prova que ficou pronto, o trabalho escorrega para o que foi escrito, e o acordo se perde sem que ninguém decida largá-lo.
+
+**Exemplo.** Numa rodada, o dono aprovou, por meio de demonstrações clicáveis, cinco redesenhos de tipos de exercício existentes em um curso (uma pergunta de múltipla escolha feita por um personagem que reage, uma previsão mostrada em cartões grandes com uma ficha, um exercício de ordenação como um baralho de cartas, um arrastar-para-caixas mais visual, e um “?” com um exemplo de como se joga cada jogo), e combinou que o exercício de previsão apareceria em só uma aula do curso a cada três. O briefing escrito cobria apenas encurtar as aulas do curso e os jogos novos. 140 aulas foram encurtadas e publicadas, e o dono encontrou os exercícios antigos em produção: nenhum dos cinco redesenhos foi feito, e o exercício de previsão estava em 81 lugares.
+
+**Pergunta detectora.** O que o dono disse sim nesta conversa, e onde cada coisa está anotada como tarefa? Antes de fechar ou publicar: cada uma está feita, ou marcada como pendente?
+
+**Sinal de alerta.** Um briefing ou registro de progresso que não cita algo que o dono aprovou · um “pronto” conferido só contra o briefing escrito, e não contra a conversa.
+
+**O que fazer.** No dia em que o dono aprova algo para construir, escreva isso no registro de progresso como tarefa, com a propriedade que prova que ficou pronto (“checkout: uma página, cartão salvo primeiro; pronto quando parecer com a maquete aprovada no endereço real”, ver a lição 86). Um briefing para quem constrói carrega cada uma dessas tarefas (ver a lição 70). Antes de publicar, percorra os acordos da conversa um a um, a partir da conversa e não da memória (ver a lição 8), e marque cada um como feito, pendente ou abandonado pelo dono. Um item escrito que ficou desatualizado é a lição 35; o que uma aprovação cobre é a lição 76.

@@ -100,7 +100,7 @@ What applies when a person is going to see or use what you build: screens, compo
 
 **Warning sign.** "The word is in the file" · "it's a one-line fix."
 
-**What to do.** Check the exact element, like "these three steps, as bullets," and look at the page as the reader will see it at least once. A small fix still gets checked: it's where another rule is least expected to override it. And the first time you use a new resource on the page (a code block, a fixed header), look at it on mobile too.
+**What to do.** Check the exact element, like "these three steps, as bullets," and look at the page as the reader will see it at least once. A small fix still gets checked: it's where another rule is least expected to override it. And the first time you use a new resource on the page (a code block, a fixed header), look at it on mobile too, before it goes into a second place (see lesson 93).
 
 ### 45. Someone walks the error path too
 

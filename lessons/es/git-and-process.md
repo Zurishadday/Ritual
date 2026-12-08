@@ -145,3 +145,17 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 **Señal de alarma.** «Esto ya estaba aprobado».
 
 **Qué hacer.** Antes de reutilizar un texto o un patrón aprobado, di para qué pieza se aprobó. Si la pieza nueva tiene otra función, trata la reutilización como una propuesta: decide a partir de las referencias de esa pieza y di en una línea qué reutilizas y por qué. Pregunta solo lo que le toca al dueño (datos, precios, promesas).
+
+### 92. Lo que el dueño aprueba en la conversación se anota como tarea el mismo día
+
+`from: 6bbf2b39` · `by: ai`
+
+**La idea.** Cuando el dueño dice que sí a algo para construir (una demo, un boceto, «sí, así», con qué frecuencia debe aparecer cada pieza), eso es un acuerdo, no una idea de paso. Si no se anota como tarea, con lo que demuestra que está terminada, el trabajo se desvía hacia lo que quedó escrito y el acuerdo se pierde sin que nadie decida soltarlo.
+
+**Ejemplo.** En una ronda, el dueño aprobó con demos clicables cinco rediseños de ejercicios que ya existían en un curso (una pregunta de opción múltiple que hace un personaje que reacciona, una predicción mostrada como tarjetas grandes con una ficha, un ejercicio de ordenar como mazo de cartas, un arrastrar a cajas más visual, y un «?» con un ejemplo de cómo se juega cada juego), y acordó que el ejercicio de predicción apareciera en solo una lección de cada tres del curso. El brief escrito solo cubría acortar las lecciones del curso y los juegos nuevos. Se acortaron y publicaron 140 lecciones del curso, y el dueño encontró los ejercicios viejos en producción: ninguno de los cinco rediseños se construyó, y el ejercicio de predicción estaba en 81 lugares.
+
+**Pregunta detectora.** ¿A qué le dijo que sí el dueño en esta conversación, y dónde está anotado cada uno como tarea? Antes de cerrar o publicar: ¿está hecho cada uno, o dicho como pendiente?
+
+**Señal de alarma.** Un brief o un registro de avance que no nombra algo que el dueño aprobó · un «hecho» verificado solo contra el brief escrito, no contra la conversación.
+
+**Qué hacer.** El día que el dueño aprueba algo para construir, anótalo en el registro de avance como tarea, con la propiedad que lo demuestra terminado («página de pago: un solo paso, primero la tarjeta guardada; listo cuando se vea como el boceto aprobado en la dirección real», ver la lección 86). Un brief para quien construye lleva cada una de esas tareas (ver la lección 70). Antes de publicar, repasa uno por uno los acuerdos de la conversación, desde la conversación y no de memoria (ver la lección 8), y marca cada uno como hecho, pendiente o descartado por el dueño. Un ítem escrito que quedó viejo es la lección 35; lo que cubre una aprobación es la lección 76.

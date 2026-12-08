@@ -56,6 +56,7 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **74.** [Si la puntuación sale de los mismos casos con los que afinaste, mide qué tan bien los memorizaste](tests-and-checks.md#74-si-la-puntuación-sale-de-los-mismos-casos-con-los-que-afinaste-mide-qué-tan-bien-los-memorizaste)
 - **87.** [Un caso del conjunto no dice nada del conjunto](tests-and-checks.md#87-un-caso-del-conjunto-no-dice-nada-del-conjunto)
 - **91.** [Corre la lista de revisión del revisor antes de llamar al revisor](tests-and-checks.md#91-corre-la-lista-de-revisión-del-revisor-antes-de-llamar-al-revisor)
+- **93.** [Una pieza nueva se mira funcionando en su primer uso, antes de copiarla a un segundo lugar](tests-and-checks.md#93-una-pieza-nueva-se-mira-funcionando-en-su-primer-uso-antes-de-copiarla-a-un-segundo-lugar)
 - **EDU-1.** [Si la respuesta sale igual sin la habilidad, el ejercicio no la mide](tests-and-checks.md#edu-1-si-la-respuesta-sale-igual-sin-la-habilidad-el-ejercicio-no-la-mide)
 - **EDU-4.** [Si adivinas la correcta por su lugar, su largo o su aspecto, el quiz mide la suerte](tests-and-checks.md#edu-4-si-adivinas-la-correcta-por-su-lugar-su-largo-o-su-aspecto-el-quiz-mide-la-suerte)
 
@@ -132,3 +133,4 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **65.** [Una regla sobre cómo trabajar no tiene excepción para los pasos chicos](git-and-process.md#65-una-regla-sobre-cómo-trabajar-no-tiene-excepción-para-los-pasos-chicos)
 - **70.** [Un encargo abierto deriva hacia lo más fácil de criticar: el objetivo y el alcance van en el encargo](git-and-process.md#70-un-encargo-abierto-deriva-hacia-lo-más-fácil-de-criticar-el-objetivo-y-el-alcance-van-en-el-encargo)
 - **76.** [Una aprobación cubre la pieza para la que se dio](git-and-process.md#76-una-aprobación-cubre-la-pieza-para-la-que-se-dio)
+- **92.** [Lo que el dueño aprueba en la conversación se anota como tarea el mismo día](git-and-process.md#92-lo-que-el-dueño-aprueba-en-la-conversación-se-anota-como-tarea-el-mismo-día)
