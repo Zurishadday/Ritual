@@ -12,6 +12,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: [20, 22, 24, 26]
+        # GitHub's macOS machines are scarce: on 2026-12-08 macOS jobs were cancelled ten times over four pushes, waiting for
+        # one, with no test failing. One macOS job covers what differs on macOS (case-insensitive file names, paths); the Node
+        # versions are covered on Linux and Windows.
+        exclude:
+          - { os: macos-latest, node: 20 }
+          - { os: macos-latest, node: 22 }
+          - { os: macos-latest, node: 26 }
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.os }} · Node ${{ matrix.node }}
     steps:

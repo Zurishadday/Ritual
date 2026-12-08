@@ -24,7 +24,7 @@ Something not working? Type `/ritual doctor` and paste its output in a [bug repo
 
 - Node only, no dependencies, and everything in English: code, names, comments, docs.
 - Every hook, checker or guard rule comes with its cases, seen failing against the real mistake before it passes.
-- `npm test` must pass. GitHub runs it on Windows, macOS and Linux with Node 20 to 26 on every pull request.
+- `npm test` must pass. GitHub runs it on every pull request: on Windows and Linux with Node 20 to 26, and on macOS with Node 24.
 - Core lessons are never renumbered or deleted: a redundant one says `Merged into N.`
 
 ## How a contribution goes in
