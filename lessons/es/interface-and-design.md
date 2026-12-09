@@ -20,7 +20,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 ### 19. Una revisión de una sola dimensión no es una revisión
 
-`from: e2d5ae25` · `by: author`
+`from: 6343f717` · `by: ai`
 
 **La idea.** «Ya están iguales» exige haber comparado todas las propiedades que se ven, no solo una.
 
@@ -32,7 +32,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 **Señal de alarma.** «Ya coincide el tamaño, entonces el diseño es el mismo».
 
-**Qué hacer.** Enumera todas las diferencias antes de corregir la primera. Y en tus registros, el verbo te delata: «queda», «pasa a» son intención; «dice», «muestra» son medición.
+**Qué hacer.** Enumera todas las diferencias antes de corregir la primera. Y en tus registros, el verbo te delata: «queda», «pasa a» son intención; «dice», «muestra» son medición. Las pruebas y las capturas de defectos también son una sola propiedad: usar la pieza como la usa su usuario es la lección 95.
 
 ### 31. Nada técnico en pantalla si no cambia una decisión
 
@@ -259,6 +259,20 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 **Señal de alarma.** Un momento calculado como «cuando termine el anterior» · una escena o una corrida que se acortó después de fijar los tiempos · un estado final con menos marcas de las que cuenta el plan.
 
 **Qué hacer.** Acota cada tiempo calculado al final de su contenedor (lo que llegue primero: el tiempo, o el final menos un margen), o haz que el contenedor espere el trabajo pendiente. Luego compara el estado final con lo que el plan dice que ya debió pasar: en un video, el último cuadro de cada escena contra la narración. Colocar cada acción en la palabra que la nombra es la lección VIDEO-1; una prueba que se apaga sola sin decirlo es la lección 15.
+
+### 94. La ayuda que pide el usuario se abre al lado de lo que explica, nunca encima
+
+`from: 62e56760` · `by: ai`
+
+**La idea.** La ayuda que pide el usuario (una traducción, una explicación, un consejo) va donde no tape lo que mira ni lo que explica. Cuando la regla «nada encima de la vista principal» vive solo en un comentario del código o en la memoria de alguien, el siguiente panel ocupa el lugar que ya está encima, porque es el cambio más corto. Una regla de ubicación que importa se vuelve una prueba que mide las cajas.
+
+**Ejemplo.** Un juego para aprender idiomas recibió un botón de «mostrar traducción». El panel nuevo se dibujó en el mismo lugar que la pista flotante, encima del mapa. La captura se revisó solo para ver que «el botón funciona», no para ver qué tapaba, y el dueño lo encontró ocultando el mapa, después de que lo mismo se hubiera arreglado una vez antes.
+
+**Pregunta detectora.** Cuando aparece este panel nuevo, ¿qué tapa, en cada tamaño de pantalla? ¿La regla de ubicación está en una prueba que mide su caja, o solo en un comentario? Al mirar la captura, ¿revisé qué tapa o solo que funciona?
+
+**Señal de alarma.** «Lo pongo donde ya aparece la pista» · una capa superpuesta nueva (overlay o modal; en CSS, `absolute` o `fixed`) encima del área principal · una captura aprobada porque «sí aparece».
+
+**Qué hacer.** Pon la ayuda pedida junto a la zona principal o debajo de ella, o en una barra de herramientas en pantallas chicas. En la prueba de extremo a extremo, abre el panel y compara su caja con la de la vista principal: no deben cruzarse. Míralo fallar contra la ubicación vieja antes de confiar en ella (ver la lección 13). Un cambio que el usuario no ve es el caso gemelo, la lección 32; una captura juzgada por una sola propiedad es la lección 19.
 
 ### VIDEO-1. En un video, cada acción cae cuando la narración la nombra
 

@@ -148,7 +148,7 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Warning sign.** "The report already says what the cause is."
 
-**What to do.** Measure before and after the fix. A fix that only partly improves the symptom is not closed yet.
+**What to do.** Measure before and after the fix. A fix that only partly improves the symptom is not closed yet. A person's complaint that comes with its cause ("why do I see X? it changed") is the same: read the record before acting on the cause (see lesson 38).
 
 ### 55. Green on your machine is one machine's verdict
 
@@ -250,11 +250,25 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Warning sign.** Several new pieces that "pass the tests" and nobody has seen · the visual review planned "at the end, all together" · a screenshot that only shows the success state.
 
-**What to do.** At the first place a new piece is used, capture it in every view its reader has (screen sizes, clients, themes) and in its failure state (see lesson 45), and have someone other than its author review it (see lesson 28). Only then copy it to a second place. Whatever repeats in that review becomes a rule of the piece or a check calibrated on it (see lesson 13). Checking where it reaches the person is lesson 18; checking in the format the reader sees, lesson 41.
+**What to do.** At the first place a new piece is used, capture it in every view its reader has (screen sizes, clients, themes) and in its failure state (see lesson 45), and have someone other than its author review it (see lesson 28). Only then copy it to a second place. Whatever repeats in that review becomes a rule of the piece or a check calibrated on it (see lesson 13). Checking where it reaches the person is lesson 18; checking in the format the reader sees, lesson 41; using it as its user does, against what it is for, lesson 95.
+
+### 95. A piece that works is not yet a piece its user understands: use it as they do
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: interface-and-design`
+
+**The idea.** Seeing a new piece work (green tests, screenshots without overflow, no accessibility findings) does not tell you whether its user knows what to do, whether the choice it asks for means anything, or whether it can be won without the skill. Only using it as its user does, against criteria written down beforehand, tells you that; and what you find goes to the owner before they discover it themselves.
+
+**Example.** About forty interactive exercises in a course passed their tests and had their screenshots checked for defects. The owner played them all: nearly all were text on text, one asked the learner to pick abstract labels and the result explained nothing, and ten could be won without the skill (any text was accepted, the matching pair always sat opposite, a slider went to the limit the instructions named). The owner asked why nobody had said so.
+
+**Detector question.** Did I use this piece as its user does, failing on purpose and succeeding, against a written list of what it is for, and did I tell the owner what I found? Or did only the tests and the screenshots run?
+
+**Warning sign.** "Tests pass and the screenshots look fine" as the only report on pieces the owner has not used yet.
+
+**What to do.** Before shipping a piece the user operates, write with the owner what it is for (what to do is clear at once, it shows where to look, every action gets an answer, the choice matters, it can't be won without the skill) and use it against that list, as its user would. Hand the owner a piece-by-piece diagnosis with a verdict and the screenshot. Whatever on the list can be counted becomes an automatic check. When to look is lesson 93; one property reviewed is lesson 19; seeing it as the reader does, lesson 41; won without the skill, lessons EDU-1, EDU-2 and EDU-4.
 
 ### EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it
 
-`origin: field · ~opus · 2026-10` · `packages: education` · `seen: claude-opus-5-5 2026-10`
+`origin: field · ~opus · 2026-10` · `packages: education` · `seen: claude-opus-5-5 2026-10, claude-opus-5-5 2026-12`
 
 **The idea.** An exercise checks a skill only if someone who skips that skill gets a different result. If the starting point, an example or a shortcut already produces the right answer, the exercise passes everyone. It is lesson 13 for exercises: a check is worth something only once you have seen it reject the mistake.
 
@@ -266,11 +280,13 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **A fourth example.** In a mini-game where learners build English questions from a request in their own language, all four "habit" requests used the word for "usually" and all four "right now" requests used the word for "now". The rule "usually → does, now → is" won every round without telling a habit from an action happening now. A reviewer caught it; the random-guess test did not, because it measured the order of the tiles, not this strategy.
 
-**Detector question.** What result does someone get who skips exactly what I teach, or who submits the exercise untouched? Is it different from the right one? Did I pick a case where both calculations happen to match (the first group, the first step, the total)? Does one word in the prompt give it away?
+**A fifth example.** In a demo of an "up, down or the same?" exercise, each wrong arrow went grey and the rest stayed active. The owner pressed one, then another, and said anyone would find the right one by pressing everything. Four exercises already published (a multiple-choice chat, an elimination puzzle, sorting into piles, dropping into boxes) worked the same way, and a reviewer of the demo had not flagged it.
 
-**Warning sign.** "With the right answer it gives the number, so it works." · "They'll do the setup anyway." · "The prompt's cue makes it clear."
+**Detector question.** What result does someone get who skips what I teach, who submits it untouched, or who taps every option in turn? Is it different from the right one? Did I pick a case where both calculations happen to match (the first group, the first step, the total)? Does one word in the prompt give it away?
 
-**What to do.** Solve every exercise three times: untouched, with the most likely mistake, and correctly. Only the third may pass. Then run the same list of shortcuts on every exercise: the number typed by hand, the starting code with the answer added at the end, the symptom fixed by hand instead of the cause, the required word used empty, and a run with memory left over from an earlier attempt. Keep any tolerance smaller than the distance between the answer and the most likely mistake, and write three correct forms a learner would use, so the check doesn't reject what is right. When the practice happens in another tool and only a typed number comes back, ask for one that only appears after the taught step (a calculation the setup affects), not a value stored in the file, and add "the setup skipped" to the shortcuts. In a sorting exercise, keep everything equal except the feature being taught. In a drawn interface, check the route, not only the end state: the taught action has to happen, so closing the lesson's tab must not count as switching tabs. And count each item once, whatever happens to it afterwards. Add "a rule that reads only the cue word" to the shortcuts: each answer type gets at least one prompt without its usual cue, with the meaning said another way, and a test fails if every prompt of one type shares a cue again (counting a pattern across the whole set is lesson EDU-4).
+**Warning sign.** "With the right answer it gives the number, so it works." · "They'll do the setup anyway." · "The prompt's cue makes it clear." · A wrong option that greys out and leaves the others active · an error count only the system keeps.
+
+**What to do.** Solve every exercise three times: untouched, with the most likely mistake, and correctly. Only the third may pass. Then run the same list of shortcuts on every exercise: the number typed by hand, the starting code with the answer added at the end, the symptom fixed by hand instead of the cause, the required word used empty, and a run with memory left over from an earlier attempt. Keep any tolerance smaller than the distance between the answer and the most likely mistake, and write three correct forms a learner would use, so the check doesn't reject what is right. When the practice happens in another tool and only a typed number comes back, ask for one that only appears after the taught step (a calculation the setup affects), not a value stored in the file, and add "the setup skipped" to the shortcuts. In a sorting exercise, keep everything equal except the feature being taught. In a drawn interface, check the route, not only the end state: the taught action has to happen, so closing the lesson's tab must not count as switching tabs. And count each item once, whatever happens to it afterwards. Add "a rule that reads only the cue word" to the shortcuts: each answer type gets at least one prompt without its usual cue, with the meaning said another way, and a test fails if every prompt of one type shares a cue again (counting a pattern across the whole set is lesson EDU-4). Add "every option pressed in turn" too: where the exercise measures, the learner chooses, confirms and gets one attempt for each question; on a miss, show what happened next to what they chose, with the why, and move on, ending with "N of M right" (what that feedback says is lesson EDU-5). A test checks that after confirming, the other options can no longer be pressed, seen failing on the old component.
 
 ### EDU-4. If you can guess the right option by its place, its length or its look, the quiz measures guessing
 

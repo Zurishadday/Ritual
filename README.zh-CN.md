@@ -23,7 +23,7 @@ $ git push --force origin main
 Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
 ```
 
-- **93 条源于真实错误的教训**，从你的第一次会话起即可使用，外加按项目类型划分的课程包（web、apps、AI、education、video…）。每一条都是 Claude 在犯那个错误的步骤之前会问自己的一个问题。
+- **95 条源于真实错误的教训**，从你的第一次会话起即可使用，外加按项目类型划分的课程包（web、apps、AI、education、video…）。每一条都是 Claude 在犯那个错误的步骤之前会问自己的一个问题。
 - **一道守卫**，拦下你的项目已经见过失败的命令，并说明应该改用什么。
 - **`/ritual`**，把你会话中的错误变成你自己的教训，再把教训变成测试和守卫。
 

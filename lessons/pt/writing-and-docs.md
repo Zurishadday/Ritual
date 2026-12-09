@@ -40,7 +40,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 38. O que você não sabe fica marcado, não inventado
 
-`from: dc2fde6c` · `by: ai`
+`from: 30af6d48` · `by: ai`
 
 **A ideia.** Um documento oficial afirma tudo com a mesma autoridade. Um detalhe inventado, como um responsável, um prazo ou um tempo de resposta, parece igual a um real.
 
@@ -52,11 +52,13 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Variante.** O detalhe pode ser o estado atual de uma ferramenta, ou o que aconteceu antes. Em dois dias, duas afirmações sobre ferramentas vieram de memória e estavam erradas: que um comando de atualização reconstruía um índice inteiro (ele lê só o que mudou), e que as atualizações automáticas de um plugin estavam “provavelmente” desligadas (o próprio comando `doctor` do plugin dizia que estavam ligadas). Uma olhada em cada ferramenta teria respondido. E quando as regras de um projeto foram passadas para um formato novo, vários de seus exemplos foram refeitos de memória e não batiam com o que tinha acontecido; um deles contava um erro que nunca ocorreu. Foram corrigidos abrindo o registro antigo.
 
-**Pergunta detectora.** Eu conheço este detalhe, ou estou assumindo porque soa razoável? Uma causa, um nome, um número, o que uma ferramenta faz, como ela está configurada: eu vi, ou é o meu melhor palpite? De qual registro copiei este exemplo?
+**Um quarto exemplo.** Uma página do curso dizia “Começa: segunda, dia 14”, o dia em que a primeira semana é liberada, enquanto as aulas são na quarta e no sábado. O dono perguntou por que dizia segunda, dia 14, se a data tinha mudado. Todos os registros diziam dia 14, com as primeiras aulas na quarta, dia 16, e no sábado, dia 19, como estava decidido. Mesmo assim, o agente ofereceu “a data mudou” como causa e depois uma “segunda, dia 21” inventada como opção, que o dono escolheu, e o calendário de produção foi movido uma semana. O dono: “combinamos o dia 16; por que você mudou?”. Foi revertido.
 
-**Sinal de alerta.** “Certamente é assim.” · “Deve ser por isso.” · “Devem querer dizer…” · “Foi mais ou menos assim que aconteceu.”
+**Pergunta detectora.** Eu conheço este detalhe, ou estou assumindo porque soa razoável? Uma causa, um nome, um número, o que uma ferramenta faz, como ela está configurada: eu vi, ou é o meu melhor palpite? De qual registro copiei este exemplo? Uma opção que eu ofereço: de qual registro vem o seu valor?
 
-**O que fazer.** Marque o que falta de forma visível, como “Pendente” em vermelho, e pergunte a quem sabe. Redação neutra é melhor que redação falsa. Numa mensagem de commit, uma causa que ninguém viu numa saída é escrita como palpite (“provavelmente”). Um nome que você não reconhece é pesquisado exatamente como foi escrito; se nada aparecer, pergunte qual deles a pessoa quis dizer. Antes de dizer o que uma ferramenta faz ou como ela está configurada, rode a verificação mais barata (o `doctor` dela, o `--help`, a configuração, uma busca) e diga o que ela mostrou, ou marque a afirmação como não verificada (ver a lição 29 e a lição 52). O “correto” de um revisor também é palpite, a menos que ele tenha olhado (ver a lição 28). Um exemplo do que aconteceu é copiado do seu registro (o log, o commit), nunca refeito de memória.
+**Sinal de alerta.** “Certamente é assim.” · “Deve ser por isso.” · “Devem querer dizer…” · “Foi mais ou menos assim que aconteceu.” · Uma opção com uma data ou um número que não li em lugar nenhum.
+
+**O que fazer.** Marque o que falta de forma visível, como “Pendente” em vermelho, e pergunte a quem sabe. Redação neutra é melhor que redação falsa. Numa mensagem de commit, uma causa que ninguém viu numa saída é escrita como palpite (“provavelmente”). Um nome que você não reconhece é pesquisado exatamente como foi escrito; se nada aparecer, pergunte qual deles a pessoa quis dizer. Antes de dizer o que uma ferramenta faz ou como ela está configurada, rode a verificação mais barata (o `doctor` dela, o `--help`, a configuração, uma busca) e diga o que ela mostrou, ou marque a afirmação como não verificada (ver a lição 29 e a lição 52). O “correto” de um revisor também é palpite, a menos que ele tenha olhado (ver a lição 28). Um exemplo do que aconteceu é copiado do seu registro (o log, o commit), nunca refeito de memória. Antes de mudar um valor sobre o qual alguém pergunta (“por que eu vejo X?”), leia o registro dele e repita para a pessoa (“gravado: primeira aula quarta, dia 16”); se bater com a última decisão dela, o que confunde é a forma como está mostrado (ver a lição 2). Não ofereça nenhuma opção cujo valor não venha de nenhum registro: peça o novo valor com as palavras da pessoa e liste o que se move junto antes de aplicar (ver a lição 8).
 
 **Não confundir com.** A marca serve para quem decide, não para o leitor final. Um “aguardando confirmação” dentro de um texto publicado é mais um dado que não deveria estar lá. Se o documento sair antes de ser confirmado, use uma redação neutra que não afirme o que falta, e deixe o item pendente no relatório ou no registro do projeto.
 

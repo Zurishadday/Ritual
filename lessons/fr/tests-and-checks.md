@@ -138,7 +138,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 34. Croire le symptôme d'un constat QA et mesurer la cause
 
-`from: b3b868fb` · `by: ai`
+`from: e54fde62` · `by: ai`
 
 **L'idée.** Un rapport QA a généralement raison sur le symptôme, mais propose une cause qui n'est qu'une hypothèse.
 
@@ -148,7 +148,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Signal d'alarme.** « Le rapport dit déjà quelle est la cause. »
 
-**Que faire.** Mesurez avant et après la correction. Une correction qui n'améliore qu'en partie le symptôme n'est pas encore close.
+**Que faire.** Mesurez avant et après la correction. Une correction qui n'améliore qu'en partie le symptôme n'est pas encore close. Une plainte de personne qui arrive avec sa cause (« pourquoi est-ce que je vois X ? ça a changé ») relève de la même règle : lisez la fiche avant d'agir sur la cause (voir la leçon 38).
 
 ### 55. Le vert sur votre machine n'est que le verdict d'une seule machine
 
@@ -240,7 +240,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 93. Une nouvelle pièce se vérifie à sa première utilisation, avant d'être copiée ailleurs
 
-`from: ba541e56` · `by: ai`
+`from: 6c13cec7` · `by: ai`
 
 **L'idée.** Une nouvelle pièce (un élément d'interface, un composant, un modèle) recopiée à de nombreux endroits avant que quelqu'un l'ait vue fonctionner transforme chaque correction en travail à chaque endroit : chaque correction touche toutes les copies et oblige à les retester toutes. La voir une fois, à sa première utilisation, telle que son lecteur la reçoit et dans ses états de réussite et d'échec, coûte une relecture ; la voir à la fin coûte un tour complet.
 
@@ -250,11 +250,25 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Signal d'alarme.** Plusieurs nouvelles pièces qui « passent les tests » et que personne n'a vues · la relecture visuelle prévue « à la fin, tous ensemble » · une capture d'écran qui ne montre que l'état de réussite.
 
-**Que faire.** Au premier endroit où une nouvelle pièce est utilisée, capturez-la dans chaque vue qu'a son lecteur (tailles d'écran, navigateurs et applications, thèmes) et dans son état d'échec (voir la leçon 45), puis faites-la relire par quelqu'un d'autre que son auteur (voir la leçon 28). Ce n'est qu'alors qu'on la copie à un second endroit. Ce qui revient dans cette relecture devient une règle de la pièce, ou un contrôle calibré dessus (voir la leçon 13). Vérifier à l'endroit où le résultat atteint la personne relève de la leçon 18 ; vérifier dans le format que le lecteur voit, de la leçon 41.
+**Que faire.** Au premier endroit où une nouvelle pièce est utilisée, capturez-la dans chaque vue qu'a son lecteur (tailles d'écran, navigateurs et applications, thèmes) et dans son état d'échec (voir la leçon 45), puis faites-la relire par quelqu'un d'autre que son auteur (voir la leçon 28). Ce n'est qu'alors qu'on la copie à un second endroit. Ce qui revient dans cette relecture devient une règle de la pièce, ou un contrôle calibré dessus (voir la leçon 13). Vérifier à l'endroit où le résultat atteint la personne relève de la leçon 18 ; vérifier dans le format que le lecteur voit, de la leçon 41 ; l'utiliser comme le fait son utilisateur, en la confrontant à son usage prévu, relève de la leçon 95.
+
+### 95. Une pièce qui fonctionne n'est pas encore une pièce que son utilisateur comprend : utilisez-la comme lui
+
+`from: 1303fc5e` · `by: ai`
+
+**L'idée.** Voir une nouvelle pièce fonctionner (tests verts, captures sans débordement, aucun constat d'accessibilité) ne dit pas si son utilisateur sait quoi faire, si le choix qu'elle demande a un sens, ou si on peut la gagner sans la compétence. Seul le fait de l'utiliser comme son utilisateur, face à des critères écrits à l'avance, le dit ; et ce que vous trouvez va au propriétaire avant qu'il ne le découvre lui-même.
+
+**Exemple.** Une quarantaine d'exercices interactifs d'un cours ont passé leurs tests, et leurs captures d'écran ont été vérifiées pour les défauts. Le propriétaire les a tous joués : presque tous étaient du texte sur du texte ; l'un demandait à l'apprenant de choisir des étiquettes abstraites, et le résultat n'expliquait rien ; et dix pouvaient être gagnés sans la compétence (n'importe quel texte était accepté, la paire correspondante se trouvait toujours en face, un curseur allait jusqu'à la limite que la consigne nommait). Le propriétaire a demandé pourquoi personne ne l'avait dit.
+
+**Question détectrice.** Ai-je utilisé cette pièce comme son utilisateur, en échouant volontairement puis en réussissant, face à une liste écrite de ce à quoi elle sert, et ai-je dit au propriétaire ce que j'ai trouvé ? Ou seuls les tests et les captures ont-ils tourné ?
+
+**Signal d'alarme.** « Les tests passent et les captures ont l'air bien » comme seul compte rendu sur des pièces que le propriétaire n'a pas encore utilisées.
+
+**Que faire.** Avant de livrer une pièce que l'utilisateur manipule, écrivez avec le propriétaire à quoi elle sert (ce qu'il faut faire est clair d'emblée, elle montre où regarder, chaque action reçoit une réponse, le choix compte, on ne peut pas la gagner sans la compétence), puis utilisez-la face à cette liste, comme le ferait son utilisateur. Remettez au propriétaire un diagnostic pièce par pièce, avec un verdict et la capture d'écran. Tout ce qui, sur la liste, peut se compter devient un contrôle automatique. Quand regarder relève de la leçon 93 ; une seule propriété relue, de la leçon 19 ; le voir comme le lecteur, de la leçon 41 ; gagné sans la compétence, des leçons EDU-1, EDU-2 et EDU-4.
 
 ### EDU-1. Si la réponse est la même sans la compétence, l'exercice ne la mesure pas
 
-`from: df65d22e` · `by: ai`
+`from: 77f9a23e` · `by: ai`
 
 **L'idée.** Un exercice ne vérifie une compétence que si quelqu'un qui saute cette compétence obtient un résultat différent. Si le point de départ, un exemple ou un raccourci produit déjà la bonne réponse, l'exercice valide tout le monde. C'est la leçon 13 appliquée aux exercices : un contrôle n'a de valeur qu'une fois que vous l'avez vu rejeter l'erreur.
 
@@ -266,11 +280,13 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Un quatrième exemple.** Dans un mini-jeu où les apprenants construisent des questions en anglais à partir d'une demande formulée dans leur langue, les quatre demandes d'habitude contenaient le mot qui signifie « souvent », et les quatre demandes du moment contenaient le mot qui signifie « maintenant ». La règle « usually → does, now → is » gagnait à chaque tour sans distinguer une habitude d'une action en cours. Un relecteur l'a repéré ; le test au hasard, lui, ne l'a pas vu, car il mesurait l'ordre des tuiles et non cette stratégie.
 
-**Question détectrice.** Quel résultat obtient quelqu'un qui saute exactement ce que j'enseigne, ou qui rend l'exercice sans y toucher ? Est-il différent du bon ? Ai-je choisi un cas où les deux calculs tombent juste par hasard (le premier groupe, la première étape, le total) ? Un seul mot de la consigne le donne-t-il à voir ?
+**Un cinquième exemple.** Dans une démo d'un exercice « plus haut, plus bas ou pareil ? », chaque flèche fausse devenait grise et les autres restaient actives. Le propriétaire en a appuyé une, puis une autre, et a dit que n'importe qui trouverait la bonne en appuyant sur toutes. Quatre exercices déjà publiés (une conversation à choix multiple, un puzzle d'élimination, un tri en piles, un glisser-déposer dans des boîtes) fonctionnaient de la même façon, et un relecteur de la démo ne l'avait pas signalé.
 
-**Signal d'alarme.** « Avec la bonne réponse, il donne le chiffre, donc ça marche. » · « De toute façon, ils feront le réglage. » · « L'indice de la consigne rend ça clair. »
+**Question détectrice.** Quel résultat obtient quelqu'un qui saute ce que j'enseigne, qui rend l'exercice sans y toucher, ou qui appuie sur chaque option à tour de rôle ? Est-il différent du bon ? Ai-je choisi un cas où les deux calculs tombent juste par hasard (le premier groupe, la première étape, le total) ? Un seul mot de la consigne le donne-t-il à voir ?
 
-**Que faire.** Résolvez chaque exercice trois fois : sans y toucher, avec l'erreur la plus probable, et correctement. Seule la troisième version doit passer. Puis appliquez la même liste de raccourcis à chaque exercice : le nombre tapé à la main, le code de départ avec la réponse ajoutée à la fin, le symptôme corrigé à la main au lieu de la cause, le mot exigé employé à vide, et une exécution avec la mémoire laissée par une tentative précédente. Gardez toute tolérance inférieure à l'écart entre la réponse et l'erreur la plus probable, et écrivez trois formes correctes qu'un apprenant utiliserait, pour que le contrôle ne rejette pas ce qui est juste. Quand l'exercice se fait dans un autre outil et que seul un nombre tapé revient, demandez un nombre qui n'apparaît qu'après l'étape enseignée (un calcul que le réglage affecte), et non une valeur stockée dans le fichier ; ajoutez « le réglage sauté » aux raccourcis. Dans un exercice de tri, gardez tout identique, sauf la fonctionnalité enseignée. Dans une interface dessinée, vérifiez le chemin, pas seulement l'état final : l'action enseignée doit avoir lieu, donc fermer l'onglet de la leçon ne doit pas compter comme changer d'onglet. Et comptez chaque élément une fois, quoi qu'il lui arrive ensuite. Ajoutez « une règle qui ne lit que le mot-indice » aux raccourcis : chaque type de réponse a au moins une consigne sans son indice habituel, avec le sens exprimé autrement, et un test échoue si toutes les consignes d'un type partagent de nouveau un indice (compter un motif sur l'ensemble des consignes, c'est la leçon EDU-4).
+**Signal d'alarme.** « Avec la bonne réponse, il donne le chiffre, donc ça marche. » · « De toute façon, ils feront le réglage. » · « L'indice de la consigne rend ça clair. » · Une option fausse qui se grise et laisse les autres actives · un compte d'erreurs que seul le système garde.
+
+**Que faire.** Résolvez chaque exercice trois fois : sans y toucher, avec l'erreur la plus probable, et correctement. Seule la troisième version doit passer. Puis appliquez la même liste de raccourcis à chaque exercice : le nombre tapé à la main, le code de départ avec la réponse ajoutée à la fin, le symptôme corrigé à la main au lieu de la cause, le mot exigé employé à vide, et une exécution avec la mémoire laissée par une tentative précédente. Gardez toute tolérance inférieure à l'écart entre la réponse et l'erreur la plus probable, et écrivez trois formes correctes qu'un apprenant utiliserait, pour que le contrôle ne rejette pas ce qui est juste. Quand l'exercice se fait dans un autre outil et que seul un nombre tapé revient, demandez un nombre qui n'apparaît qu'après l'étape enseignée (un calcul que le réglage affecte), et non une valeur stockée dans le fichier ; ajoutez « le réglage sauté » aux raccourcis. Dans un exercice de tri, gardez tout identique, sauf la fonctionnalité enseignée. Dans une interface dessinée, vérifiez le chemin, pas seulement l'état final : l'action enseignée doit avoir lieu, donc fermer l'onglet de la leçon ne doit pas compter comme changer d'onglet. Et comptez chaque élément une fois, quoi qu'il lui arrive ensuite. Ajoutez « une règle qui ne lit que le mot-indice » aux raccourcis : chaque type de réponse a au moins une consigne sans son indice habituel, avec le sens exprimé autrement, et un test échoue si toutes les consignes d'un type partagent de nouveau un indice (compter un motif sur l'ensemble des consignes, c'est la leçon EDU-4). Ajoutez aussi « chaque option appuyée à tour de rôle » : là où l'exercice mesure, l'apprenant choisit, valide et n'a qu'une tentative par question ; en cas d'erreur, montrez ce qui s'est passé à côté de son choix, avec le pourquoi, puis passez à la suite, en finissant par « N bonnes réponses sur M » (ce que dit ce retour relève de la leçon EDU-5). Un test vérifie qu'après validation les autres options ne peuvent plus être appuyées, et on l'a vu échouer sur l'ancien composant.
 
 ### EDU-4. Si l'on peut deviner la bonne option à sa place, à sa longueur ou à son apparence, le quiz mesure la devinette
 

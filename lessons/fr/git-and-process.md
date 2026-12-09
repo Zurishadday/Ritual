@@ -4,7 +4,7 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 ### 8. Lister les consommateurs, ne pas s'en souvenir
 
-`from: 74a3645f` · `by: ai`
+`from: 9aa0b62b` · `by: ai`
 
 **L'idée.** Quand vous modifiez une donnée que d'autres lisent par son nom, la liste de ceux qui la lisent doit être écrite. La mémoire en oublie toujours un.
 
@@ -14,11 +14,13 @@ Ce qui s'applique quand vous sauvegardez, clôturez, transmettez ou coordonnez :
 
 **Encore un exemple.** Une modification a été enregistrée avec la liste des fichiers écrite de mémoire, et l'un d'eux manquait : celui qui faisait fonctionner la nouveauté. La liste des changements en attente, relue ensuite, l'a montré. Une autre fois, un commit annonçait qu'une copie de certains fichiers était « à jour » alors que trois d'entre eux manquaient ; un autre relecteur l'a repéré.
 
-**Question détectrice.** D'où vient la liste de ceux qui utilisent ceci : d'une recherche ou de ma mémoire ?
+**Un quatrième exemple.** Toute une conversation portait sur la page d'accueil d'un site. Une capture d'écran d'une liste de blocs de programme est arrivée avec « améliore ça ». La recherche du texte de la liste n'a trouvé que le fichier de la page d'un événement passé : la page d'accueil ne contenait pas ce texte, elle importait la liste depuis ce fichier. La page de l'événement a été modifiée et publiée, et la page d'accueil est restée telle quelle. La personne : « c'était pour la page d'accueil ; cet événement est terminé depuis longtemps ». Une recherche de qui importait la liste aurait tout de suite montré la page d'accueil.
 
-**Signal d'alarme.** « J'ai déjà couvert les trois endroits où c'est utilisé » · « ils l'ont déjà vu » · « j'ai déjà tout ajouté ».
+**Question détectrice.** D'où vient la liste de ceux qui utilisent ceci : d'une recherche ou de ma mémoire ? Un texte que la personne désigne : quels écrans l'affichent, et duquel parle-t-on ?
 
-**Que faire.** Tenez une carte écrite des impacts par type de modification. Parcourez-la en entier en disant « modifié » ou « sans objet parce que… », et si la modification crée un nouveau consommateur, ajoutez-le dans la même modification. Avant de citer une source, copiez la phrase que vous affirmez à partir de cette source : ce que quelqu'un dit qu'une autre personne a fait ou vu doit aussi être vérifié. Avant d'écrire qu'une copie est « complète » ou « à jour », comparez la liste de ce qu'elle devrait contenir à la liste de ce qu'elle contient.
+**Signal d'alarme.** « J'ai déjà couvert les trois endroits où c'est utilisé » · « ils l'ont déjà vu » · « j'ai déjà tout ajouté » · Une recherche qui trouve le texte dans un seul fichier, et ce n'est pas l'écran de la conversation.
+
+**Que faire.** Tenez une carte écrite des impacts par type de modification. Parcourez-la en entier en disant « modifié » ou « sans objet parce que… », et si la modification crée un nouveau consommateur, ajoutez-le dans la même modification. Avant de citer une source, copiez la phrase que vous affirmez à partir de cette source : ce que quelqu'un dit qu'une autre personne a fait ou vu doit aussi être vérifié. Avant d'écrire qu'une copie est « complète » ou « à jour », comparez la liste de ce qu'elle devrait contenir à la liste de ce qu'elle contient. Quand la personne désigne quelque chose (« ceci », une capture d'écran), les écrans qui importent son texte en sont les lecteurs : cherchez qui utilise le texte, pas seulement où il est écrit ; ouvrez l'écran dont parle la conversation, regardez-y l'élément avant de le modifier, et demandez lequel si deux correspondent (voir les leçons 41 et 38).
 
 ### 9. Un état vit dans plusieurs fiches : déplacez-les ensemble
 

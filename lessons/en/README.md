@@ -55,6 +55,7 @@
 - **87.** [One case of the set does not speak for the set](tests-and-checks.md#87-one-case-of-the-set-does-not-speak-for-the-set)
 - **91.** [Run the reviewer's checklist before you call the reviewer](tests-and-checks.md#91-run-the-reviewers-checklist-before-you-call-the-reviewer)
 - **93.** [A new piece is seen working at its first use, before it is copied to a second place](tests-and-checks.md#93-a-new-piece-is-seen-working-at-its-first-use-before-it-is-copied-to-a-second-place)
+- **95.** [A piece that works is not yet a piece its user understands: use it as they do](tests-and-checks.md#95-a-piece-that-works-is-not-yet-a-piece-its-user-understands-use-it-as-they-do)
 - **EDU-1.** [If the answer comes out the same without the skill, the exercise doesn't measure it](tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it)
 - **EDU-4.** [If you can guess the right option by its place, its length or its look, the quiz measures guessing](tests-and-checks.md#edu-4-if-you-can-guess-the-right-option-by-its-place-its-length-or-its-look-the-quiz-measures-guessing)
 
@@ -98,6 +99,7 @@
 - **85.** [What appears on hover has to go away when the pointer leaves](interface-and-design.md#85-what-appears-on-hover-has-to-go-away-when-the-pointer-leaves)
 - **89.** [Each rule that rejects says its own name](interface-and-design.md#89-each-rule-that-rejects-says-its-own-name)
 - **90.** [Work scheduled after its container ends does not happen, and nothing warns](interface-and-design.md#90-work-scheduled-after-its-container-ends-does-not-happen-and-nothing-warns)
+- **94.** [Requested help opens beside what it explains, never over it](interface-and-design.md#94-requested-help-opens-beside-what-it-explains-never-over-it)
 - **VIDEO-1.** [In a video, each action lands when the narration names it](interface-and-design.md#video-1-in-a-video-each-action-lands-when-the-narration-names-it)
 - **VIDEO-2.** [In a video, what changes without showing gets marked](interface-and-design.md#video-2-in-a-video-what-changes-without-showing-gets-marked)
 - **WEB-2.** [A public form gets bots from day one](interface-and-design.md#web-2-a-public-form-gets-bots-from-day-one)

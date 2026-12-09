@@ -32,7 +32,7 @@ What applies when a person is going to see or use what you build: screens, compo
 
 **Warning sign.** "The size matches now, so the design is the same."
 
-**What to do.** List all the differences before fixing the first one. And in your notes, the verb gives you away: "it's fixed" and "it becomes" are intentions; "it says" and "it shows" are measurements.
+**What to do.** List all the differences before fixing the first one. And in your notes, the verb gives you away: "it's fixed" and "it becomes" are intentions; "it says" and "it shows" are measurements. Tests and defect screenshots are one property too: using the piece as its user does is lesson 95.
 
 ### 31. Nothing technical on screen unless it changes a decision
 
@@ -259,6 +259,20 @@ What applies when a person is going to see or use what you build: screens, compo
 **Warning sign.** A time computed as "when the previous one ends" · a scene or a run shortened after the times were set · a final state with fewer marks than the plan counts.
 
 **What to do.** Clamp every computed time to the end of its container (whichever comes first: the time, or the end minus a margin), or make the container wait for the pending work. Then check the final state against what the plan says has already happened: in a video, the last frame of each scene against the narration. Placing each action on the word that names it is lesson VIDEO-1; a test that switches itself off without saying so is lesson 15.
+
+### 94. Requested help opens beside what it explains, never over it
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** Help the user asks for (a translation, an explanation, a tip) goes where it does not cover what the user is looking at or what it explains. When the rule "nothing over the main view" lives only in a code comment or in someone's memory, the next panel reuses the slot that already sits on top, because that is the shortest change. A placement rule that matters becomes a test that measures the boxes.
+
+**Example.** A language-learning game got a "show translation" button. The new panel was drawn in the same spot as the hint overlay, on top of the map. The screenshot was checked only for "the button works", not for what it covered, and the owner found it hiding the map, after the same thing had been fixed once before.
+
+**Detector question.** When this new panel appears, what does it cover, on every screen size? Is the placement rule in a test that measures its box, or only in a comment? Looking at the screenshot, did I check what it covers or only that it works?
+
+**Warning sign.** "I'll put it where the hint already shows" · a new floating layer (an overlay, a modal; in CSS `absolute` or `fixed`) over the main area · a screenshot approved because "it shows up".
+
+**What to do.** Put requested help beside or below the main area, or in a toolbar on small screens. In the end-to-end test, open the panel and compare its box with the main view's: the two must not overlap. See the test fail against the old placement before trusting it (see lesson 13). A change the user can't see is the twin case, lesson 32; a screenshot judged on one property is lesson 19.
 
 ### VIDEO-1. In a video, each action lands when the narration names it
 

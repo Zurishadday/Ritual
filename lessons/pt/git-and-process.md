@@ -4,7 +4,7 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 ### 8. Liste os consumidores, não os lembre
 
-`from: 74a3645f` · `by: ai`
+`from: 9aa0b62b` · `by: ai`
 
 **A ideia.** Quando você muda um dado que outros leem pelo nome, a lista de quem o lê precisa estar escrita. A memória sempre deixa um de fora.
 
@@ -14,11 +14,13 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 **Mais um exemplo.** Uma mudança foi salva com a lista de arquivos escrita de memória, e um ficou de fora: justamente o que fazia a coisa nova funcionar. A lista de mudanças pendentes, revisada depois, mostrou isso. Outra vez, um commit dizia que uma cópia de alguns arquivos estava “atualizada” enquanto três deles faltavam; outro revisor encontrou.
 
-**Pergunta detectora.** De onde tirei a lista de quem usa isto: de uma busca ou da memória?
+**Um quarto exemplo.** Uma conversa inteira era sobre a página inicial de um site. Chegou uma captura de tela de uma lista de blocos da programação com “melhore isto”. Buscar o texto da lista achou só o arquivo da página de um evento passado: a página inicial não continha o texto, ela importava a lista desse arquivo. A página do evento foi alterada e publicada, e a página inicial ficou como estava. A pessoa: “isto era para a página inicial; esse evento já passou há muito tempo”. Uma busca por quem importava a lista teria mostrado a página inicial de imediato.
 
-**Sinal de alerta.** “Já cobri os três lugares onde é usado” · “eles já viram isso” · “já adicionei tudo”.
+**Pergunta detectora.** De onde tirei a lista de quem usa isto: de uma busca ou da memória? Um texto que a pessoa aponta: em quais telas ele aparece, e de qual delas estamos falando?
 
-**O que fazer.** Mantenha um mapa escrito de impactos por tipo de mudança. Percorra-o inteiro, dizendo “muda” ou “não se aplica porque…”, e se a mudança cria um novo consumidor, adicione-o na mesma mudança. Antes de citar uma fonte, copie a frase que você está afirmando dela: o que alguém diz que outra pessoa fez ou viu também precisa ser conferido. Antes de escrever que uma cópia está “completa” ou “atualizada”, compare a lista do que ela deveria ter com a lista do que ela tem.
+**Sinal de alerta.** “Já cobri os três lugares onde é usado” · “eles já viram isso” · “já adicionei tudo”. · Uma busca que acha o texto em um arquivo, e não é a tela da conversa.
+
+**O que fazer.** Mantenha um mapa escrito de impactos por tipo de mudança. Percorra-o inteiro, dizendo “muda” ou “não se aplica porque…”, e se a mudança cria um novo consumidor, adicione-o na mesma mudança. Antes de citar uma fonte, copie a frase que você está afirmando dela: o que alguém diz que outra pessoa fez ou viu também precisa ser conferido. Antes de escrever que uma cópia está “completa” ou “atualizada”, compare a lista do que ela deveria ter com a lista do que ela tem. Quando a pessoa aponta para algo (“isto”, uma captura de tela), as telas que importam o texto dele são os seus leitores: busque quem usa o texto, e não só onde ele está escrito, abra a tela de que a conversa trata e veja ali o elemento antes de mudá-lo, e pergunte se mais de um se encaixa (ver as lições 41 e 38).
 
 ### 9. Um estado vive em vários registros: mova-os juntos
 

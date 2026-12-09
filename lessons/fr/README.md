@@ -57,6 +57,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **87.** [Un seul cas de l'ensemble ne parle pas pour l'ensemble](tests-and-checks.md#87-un-seul-cas-de-lensemble-ne-parle-pas-pour-lensemble)
 - **91.** [Lancez la liste de contrôle du relecteur avant d'appeler le relecteur](tests-and-checks.md#91-lancez-la-liste-de-contrôle-du-relecteur-avant-dappeler-le-relecteur)
 - **93.** [Une nouvelle pièce se vérifie à sa première utilisation, avant d'être copiée ailleurs](tests-and-checks.md#93-une-nouvelle-pièce-se-vérifie-à-sa-première-utilisation-avant-dêtre-copiée-ailleurs)
+- **95.** [Une pièce qui fonctionne n'est pas encore une pièce que son utilisateur comprend : utilisez-la comme lui](tests-and-checks.md#95-une-pièce-qui-fonctionne-nest-pas-encore-une-pièce-que-son-utilisateur-comprend--utilisez-la-comme-lui)
 - **EDU-1.** [Si la réponse est la même sans la compétence, l'exercice ne la mesure pas](tests-and-checks.md#edu-1-si-la-réponse-est-la-même-sans-la-compétence-lexercice-ne-la-mesure-pas)
 - **EDU-4.** [Si l'on peut deviner la bonne option à sa place, à sa longueur ou à son apparence, le quiz mesure la devinette](tests-and-checks.md#edu-4-si-lon-peut-deviner-la-bonne-option-à-sa-place-à-sa-longueur-ou-à-son-apparence-le-quiz-mesure-la-devinette)
 
@@ -100,6 +101,7 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **85.** [Ce qui apparaît au survol doit disparaître quand le pointeur s'en va](interface-and-design.md#85-ce-qui-apparaît-au-survol-doit-disparaître-quand-le-pointeur-sen-va)
 - **89.** [Chaque règle qui rejette dit son propre nom](interface-and-design.md#89-chaque-règle-qui-rejette-dit-son-propre-nom)
 - **90.** [Un travail programmé après la fin de ce qui le contient n'a pas lieu, et rien ne le signale](interface-and-design.md#90-un-travail-programmé-après-la-fin-de-ce-qui-le-contient-na-pas-lieu-et-rien-ne-le-signale)
+- **94.** [L'aide demandée s'ouvre à côté de ce qu'elle explique, jamais par-dessus](interface-and-design.md#94-laide-demandée-souvre-à-côté-de-ce-quelle-explique-jamais-par-dessus)
 - **VIDEO-1.** [Dans une vidéo, chaque action tombe au moment où la narration la nomme](interface-and-design.md#video-1-dans-une-vidéo-chaque-action-tombe-au-moment-où-la-narration-la-nomme)
 - **VIDEO-2.** [Dans une vidéo, ce qui change sans être montré est signalé](interface-and-design.md#video-2-dans-une-vidéo-ce-qui-change-sans-être-montré-est-signalé)
 - **WEB-2.** [Un formulaire public reçoit des robots dès le premier jour](interface-and-design.md#web-2-un-formulaire-public-reçoit-des-robots-dès-le-premier-jour)

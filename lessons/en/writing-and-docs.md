@@ -40,7 +40,7 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 ### 38. What you don't know gets marked, not invented
 
-`origin: field · ~opus · 2026-08` · `seen: claude-opus-5-5 2026-10`
+`origin: field · ~opus · 2026-08` · `groups: interface-and-design` · `seen: claude-opus-5-5 2026-10`
 
 **The idea.** An official document states everything with the same authority. An invented detail, like an owner, a schedule, or a response time, reads the same as a real one.
 
@@ -52,11 +52,13 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **Variant.** The detail can be the current state of a tool, or what happened earlier. In two days, two statements about tools came from memory and were false: that an update command rebuilt a whole index (it reads only what changed), and that a plugin's automatic updates were "probably" off (the plugin's own `doctor` command said on). One look at each tool would have answered it. And when a project's rules were moved to a new format, several of their examples were rebuilt from memory and didn't match what had happened; one told of a mistake that never occurred. They were fixed by opening the old log.
 
-**Detector question.** Do I know this detail, or am I assuming it because it sounds reasonable? A cause, a name, a figure, what a tool does, how a tool is set up: did I see it, or is it my best guess? Which record did I copy this example from?
+**A fourth example.** A course page said "Starts: Monday the 14th", the day the first week opens, while the classes are on Wednesday and Saturday. The owner asked why it said Monday the 14th, if the date had changed. Every record said the 14th, with first classes on Wednesday the 16th and Saturday the 19th, as decided. Still, the agent offered "the date changed" as the cause and then an invented "Monday the 21st" as an option, which the owner picked, and the production calendar was moved a week. The owner: "we agreed on the 16th; why did you change it?". It was reverted.
 
-**Warning sign.** "Surely it's like that." · "That must be why." · "They must mean…" · "That's how it happened, more or less."
+**Detector question.** Do I know this detail, or am I assuming it because it sounds reasonable? A cause, a name, a figure, what a tool does, how a tool is set up: did I see it, or is it my best guess? Which record did I copy this example from? An option I offer: which record is its value from?
 
-**What to do.** Mark what's missing in a visible way, like "Pending" in red, and ask whoever does know. Neutral wording is better than false wording. In a commit message, a cause nobody saw in an output is written as a guess ("likely"). A name you don't recognize is searched for exactly as written; if nothing matches, ask which one they mean. Before saying what a tool does or how it is set up, run the cheapest look (its `doctor`, its `--help`, its config, a search) and say what it showed, or mark the statement as unchecked (see lesson 29 and lesson 52). A reviewer's "correct" is a guess too unless they looked (see lesson 28). An example of what happened is copied from its record (the log, the commit), never rebuilt.
+**Warning sign.** "Surely it's like that." · "That must be why." · "They must mean…" · "That's how it happened, more or less." · An option with a date or a figure I didn't read anywhere.
+
+**What to do.** Mark what's missing in a visible way, like "Pending" in red, and ask whoever does know. Neutral wording is better than false wording. In a commit message, a cause nobody saw in an output is written as a guess ("likely"). A name you don't recognize is searched for exactly as written; if nothing matches, ask which one they mean. Before saying what a tool does or how it is set up, run the cheapest look (its `doctor`, its `--help`, its config, a search) and say what it showed, or mark the statement as unchecked (see lesson 29 and lesson 52). A reviewer's "correct" is a guess too unless they looked (see lesson 28). An example of what happened is copied from its record (the log, the commit), never rebuilt. Before changing a value someone asks about ("why do I see X?"), read its record and repeat it to them ("stored: first class Wednesday the 16th"); if it matches their last decision, what confuses is how it is shown (see lesson 2). Offer no option whose value comes from no record: ask for the new value in their words, and list what moves with it before applying it (see lesson 8).
 
 **Not to be confused with.** The mark is for the person deciding, not for the final reader. A "pending confirmation" inside a published text is another piece of data that shouldn't be there. If the document goes out before it's confirmed, use neutral wording that doesn't claim what's missing, and leave the pending item in the report or the project record.
 

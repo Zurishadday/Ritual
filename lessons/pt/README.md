@@ -57,6 +57,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **87.** [Um caso do conjunto não fala pelo conjunto](tests-and-checks.md#87-um-caso-do-conjunto-não-fala-pelo-conjunto)
 - **91.** [Rode a lista de verificação do revisor antes de chamar o revisor](tests-and-checks.md#91-rode-a-lista-de-verificação-do-revisor-antes-de-chamar-o-revisor)
 - **93.** [Uma peça nova é vista funcionando no primeiro uso, antes de ser copiada para um segundo lugar](tests-and-checks.md#93-uma-peça-nova-é-vista-funcionando-no-primeiro-uso-antes-de-ser-copiada-para-um-segundo-lugar)
+- **95.** [Uma peça que funciona ainda não é uma peça que o usuário entende: use-a como ele usa](tests-and-checks.md#95-uma-peça-que-funciona-ainda-não-é-uma-peça-que-o-usuário-entende-use-a-como-ele-usa)
 - **EDU-1.** [Se a resposta sai igual sem a habilidade, o exercício não a mede](tests-and-checks.md#edu-1-se-a-resposta-sai-igual-sem-a-habilidade-o-exercício-não-a-mede)
 - **EDU-4.** [Se dá para adivinhar a opção certa pela posição, pelo tamanho ou pela aparência, o quiz mede adivinhação](tests-and-checks.md#edu-4-se-dá-para-adivinhar-a-opção-certa-pela-posição-pelo-tamanho-ou-pela-aparência-o-quiz-mede-adivinhação)
 
@@ -100,6 +101,7 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **85.** [O que aparece ao passar o ponteiro tem que sumir quando ele sai](interface-and-design.md#85-o-que-aparece-ao-passar-o-ponteiro-tem-que-sumir-quando-ele-sai)
 - **89.** [Cada regra que rejeita diz o próprio nome](interface-and-design.md#89-cada-regra-que-rejeita-diz-o-próprio-nome)
 - **90.** [Trabalho agendado depois do fim do que o contém não acontece, e nada avisa](interface-and-design.md#90-trabalho-agendado-depois-do-fim-do-que-o-contém-não-acontece-e-nada-avisa)
+- **94.** [Ajuda pedida abre ao lado do que explica, nunca por cima](interface-and-design.md#94-ajuda-pedida-abre-ao-lado-do-que-explica-nunca-por-cima)
 - **VIDEO-1.** [Em um vídeo, cada ação cai quando a narração a nomeia](interface-and-design.md#video-1-em-um-vídeo-cada-ação-cai-quando-a-narração-a-nomeia)
 - **VIDEO-2.** [Em um vídeo, o que muda sem aparecer é marcado](interface-and-design.md#video-2-em-um-vídeo-o-que-muda-sem-aparecer-é-marcado)
 - **WEB-2.** [Um formulário público recebe robôs desde o primeiro dia](interface-and-design.md#web-2-um-formulário-público-recebe-robôs-desde-o-primeiro-dia)

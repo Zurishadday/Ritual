@@ -4,7 +4,7 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 ### 8. List the consumers, don't remember them
 
-`origin: field · ~opus · 2026-08` · `seen: ~opus 2026-10`
+`origin: field · ~opus · 2026-08` · `groups: interface-and-design` · `seen: ~opus 2026-10`
 
 **The idea.** When you change a piece of data that others read by its name, the list of who reads it has to be written down. Memory always leaves one out.
 
@@ -14,11 +14,13 @@ What applies when you save, close, hand off, or coordinate: commits, states, pen
 
 **One more example.** A change was saved with the list of files written from memory, and one was left out: the one that made the new thing work. The list of pending changes, reviewed afterward, showed it. Another time, a commit said a copy of some files was "up to date" while three of them were missing; another reviewer found it.
 
-**Detector question.** Where did I get the list of who uses this: from a search or from memory?
+**A fourth example.** A whole conversation was about a site's home page. A screenshot of a list of program blocks arrived with "improve this". Searching the list's text found only the file of a past event's page: the home page did not contain the text, it imported the list from that file. The event page was changed and published, and the home page stayed as it was. The person: "this was for the home page; that event is long over". A search for who imported the list would have shown the home page at once.
 
-**Warning sign.** "I already covered the three places where it's used" · "they already saw that" · "I already added everything."
+**Detector question.** Where did I get the list of who uses this: from a search or from memory? A text the person points at: which screens show it, and which one are we talking about?
 
-**What to do.** Keep a written map of impacts by type of change. Go through it in full, saying "changes" or "doesn't apply because…", and if the change creates a new consumer, add it in the same change. Before citing a source, copy the sentence you're asserting from that source: what someone says another person did or saw also needs to be checked. Before writing that a copy is "complete" or "up to date", diff the list of what it should have against the list of what it has.
+**Warning sign.** "I already covered the three places where it's used" · "they already saw that" · "I already added everything." · A search that finds the text in one file, and it is not the screen of the conversation.
+
+**What to do.** Keep a written map of impacts by type of change. Go through it in full, saying "changes" or "doesn't apply because…", and if the change creates a new consumer, add it in the same change. Before citing a source, copy the sentence you're asserting from that source: what someone says another person did or saw also needs to be checked. Before writing that a copy is "complete" or "up to date", diff the list of what it should have against the list of what it has. When the person points at something ("this", a screenshot), the screens that import its text are its readers: search who uses the text, not only where it is written, open the screen the conversation is about and see the element there before changing it, and ask if two fit (see lessons 41 and 38).
 
 ### 9. One state lives in several records: move them together
 

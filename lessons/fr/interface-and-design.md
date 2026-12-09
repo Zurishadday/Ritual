@@ -20,7 +20,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 ### 19. Une revue sur une seule dimension n'est pas une revue
 
-`from: e2d5ae25` · `by: ai`
+`from: 6343f717` · `by: ai`
 
 **L'idée.** « Ils sont déjà identiques » suppose d'avoir comparé chaque propriété visible, et non une seule.
 
@@ -32,7 +32,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 **Signal d'alarme.** « La taille correspond maintenant, donc le design est le même. »
 
-**Que faire.** Listez toutes les différences avant de corriger la première. Et dans vos notes, le verbe vous trahit : « c'est corrigé » et « ça devient » sont des intentions ; « ça dit » et « ça montre » sont des mesures.
+**Que faire.** Listez toutes les différences avant de corriger la première. Et dans vos notes, le verbe vous trahit : « c'est corrigé » et « ça devient » sont des intentions ; « ça dit » et « ça montre » sont des mesures. Les tests et les captures de défauts sont aussi une seule propriété : utiliser la pièce comme le fait son utilisateur relève de la leçon 95.
 
 ### 31. Rien de technique à l'écran, sauf si cela change une décision
 
@@ -259,6 +259,20 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 **Signal d'alarme.** Un moment calculé comme « quand le précédent se termine » · une scène ou une exécution raccourcie après le réglage des moments · un état final avec moins de marques que ne le compte le plan.
 
 **Que faire.** Bornez chaque moment calculé à la fin de ce qui le contient (le premier des deux : le moment, ou la fin moins une marge), ou faites attendre le conteneur le travail en attente. Puis comparez l'état final à ce que le plan dit déjà avoir eu lieu : dans une vidéo, la dernière image de chaque scène face à la narration. Placer chaque action sur le mot qui la nomme relève de VIDEO-1 ; un test qui se désactive lui-même sans le signaler relève de la leçon 15.
+
+### 94. L'aide demandée s'ouvre à côté de ce qu'elle explique, jamais par-dessus
+
+`from: 62e56760` · `by: ai`
+
+**L'idée.** L'aide que l'utilisateur demande (une traduction, une explication, un conseil) se place là où elle ne recouvre ni ce que l'utilisateur regarde ni ce qu'elle explique. Quand la règle « rien par-dessus la vue principale » ne vit que dans un commentaire de code ou dans la mémoire de quelqu'un, le panneau suivant réutilise l'emplacement déjà posé par-dessus, parce que c'est le changement le plus court. Une règle de placement qui compte devient un test qui mesure les boîtes.
+
+**Exemple.** Un jeu d'apprentissage des langues a reçu un bouton « afficher la traduction ». Le nouveau panneau a été dessiné au même endroit que l'indice superposé, par-dessus la carte. La capture d'écran n'a été vérifiée que pour « le bouton fonctionne », pas pour ce qu'elle recouvrait, et le propriétaire l'a trouvé en train de masquer la carte, alors que la même chose avait déjà été corrigée une fois.
+
+**Question détectrice.** Quand ce nouveau panneau apparaît, que recouvre-t-il, sur chaque taille d'écran ? La règle de placement est-elle dans un test qui mesure sa boîte, ou seulement dans un commentaire ? En regardant la capture d'écran, ai-je vérifié ce qu'il recouvre, ou seulement qu'il fonctionne ?
+
+**Signal d'alarme.** « Je le mets là où l'indice s'affiche déjà » · une nouvelle couche flottante (une superposition, une fenêtre modale ; en CSS `absolute` ou `fixed`) par-dessus la zone principale · une capture d'écran approuvée parce que « ça s'affiche ».
+
+**Que faire.** Placez l'aide demandée à côté ou sous la zone principale, ou dans une barre d'outils sur les petits écrans. Dans le test de bout en bout, ouvrez le panneau et comparez sa boîte à celle de la vue principale : les deux ne doivent pas se chevaucher. Voyez le test échouer avec l'ancien placement avant de lui faire confiance (voir la leçon 13). Un changement que l'utilisateur ne peut pas voir est le cas jumeau de la leçon 32 ; une capture d'écran jugée sur une seule propriété relève de la leçon 19.
 
 ### VIDEO-1. Dans une vidéo, chaque action tombe au moment où la narration la nomme
 

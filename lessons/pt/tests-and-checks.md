@@ -138,7 +138,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 34. Confie no sintoma de um achado de QA e meça a causa
 
-`from: b3b868fb` · `by: ai`
+`from: e54fde62` · `by: ai`
 
 **A ideia.** Um relatório de QA costuma acertar no sintoma e propor uma causa que é só hipótese.
 
@@ -148,7 +148,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Sinal de alerta.** “O relatório já diz qual é a causa.”
 
-**O que fazer.** Meça antes e depois da correção. Uma correção que melhora só em parte o sintoma ainda não está fechada.
+**O que fazer.** Meça antes e depois da correção. Uma correção que melhora só em parte o sintoma ainda não está fechada. A queixa de uma pessoa que já vem com a causa (“por que eu vejo X? mudou”) é a mesma: leia o registro antes de agir sobre a causa (ver a lição 38).
 
 ### 55. Verde na sua máquina é o veredito de uma máquina só
 
@@ -240,7 +240,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 93. Uma peça nova é vista funcionando no primeiro uso, antes de ser copiada para um segundo lugar
 
-`from: ba541e56` · `by: ai`
+`from: 6c13cec7` · `by: ai`
 
 **A ideia.** Uma peça nova (um controle, um widget, um modelo) que é copiada para muitos lugares antes de alguém vê-la funcionando transforma cada correção em trabalho em cada lugar: cada ajuste toca todas as cópias e obriga a testar todas de novo. Vê-la uma vez, no primeiro uso, do jeito que o leitor a recebe e nos estados de sucesso e de falha, custa uma revisão; vê-la no fim custa uma rodada completa.
 
@@ -250,11 +250,25 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Sinal de alerta.** Várias peças novas que “passam nos testes” e ninguém viu · a revisão visual planejada “no final, tudo junto” · uma captura de tela que mostra só o estado de sucesso.
 
-**O que fazer.** No primeiro lugar em que a peça nova é usada, capture-a em cada visualização que o leitor tem (tamanhos de tela, navegadores e aplicativos, temas) e no estado de falha (ver a lição 45), e peça que alguém diferente do autor a revise (ver a lição 28). Só então copie para um segundo lugar. O que se repetir nessa revisão vira uma regra da peça ou uma verificação calibrada nela (ver a lição 13). Conferir onde a peça chega à pessoa é a lição 18; conferir no formato que o leitor vê, a lição 41.
+**O que fazer.** No primeiro lugar em que a peça nova é usada, capture-a em cada visualização que o leitor tem (tamanhos de tela, navegadores e aplicativos, temas) e no estado de falha (ver a lição 45), e peça que alguém diferente do autor a revise (ver a lição 28). Só então copie para um segundo lugar. O que se repetir nessa revisão vira uma regra da peça ou uma verificação calibrada nela (ver a lição 13). Conferir onde a peça chega à pessoa é a lição 18; conferir no formato que o leitor vê, a lição 41. Usá-la como o usuário usa, contra o que ela é para, é a lição 95.
+
+### 95. Uma peça que funciona ainda não é uma peça que o usuário entende: use-a como ele usa
+
+`from: 1303fc5e` · `by: ai`
+
+**A ideia.** Ver uma peça nova funcionando (testes verdes, capturas de tela sem estouro, nenhum achado de acessibilidade) não diz se o usuário dela sabe o que fazer, se a escolha que ela pede tem sentido ou se ela pode ser vencida sem a habilidade. Só usá-la como o usuário usa, contra critérios escritos antes, mostra isso; e o que você achar vai para o dono antes que ele descubra sozinho.
+
+**Exemplo.** Cerca de quarenta exercícios interativos de um curso passaram nos testes e tiveram as capturas de tela conferidas por defeitos. O dono jogou todos: quase todos eram só texto sobre texto, um pedia ao aluno que escolhesse rótulos abstratos e o resultado não explicava nada, e dez podiam ser vencidos sem a habilidade (qualquer texto era aceito, o par certo sempre ficava do lado oposto, um controle deslizante ia direto ao limite citado nas instruções). O dono perguntou por que ninguém tinha dito nada.
+
+**Pergunta detectora.** Usei esta peça como o usuário usa, errando de propósito e acertando, contra uma lista escrita do que ela serve, e contei ao dono o que achei? Ou só rodaram os testes e as capturas de tela?
+
+**Sinal de alerta.** “Os testes passam e as capturas de tela estão boas” como único relatório sobre peças que o dono ainda não usou.
+
+**O que fazer.** Antes de entregar uma peça que o usuário opera, escreva com o dono para que ela serve (o que fazer fica claro de imediato, ela mostra onde olhar, cada ação tem uma resposta, a escolha importa, ela não pode ser vencida sem a habilidade) e use-a contra essa lista, como o usuário usaria. Entregue ao dono um diagnóstico peça por peça, com um veredito e a captura de tela. Tudo o que na lista puder ser contado vira uma verificação automática. Quando olhar é a lição 93; uma propriedade revisada é a lição 19; ver como o leitor vê, a lição 41; vencer sem a habilidade, as lições EDU-1, EDU-2 e EDU-4.
 
 ### EDU-1. Se a resposta sai igual sem a habilidade, o exercício não a mede
 
-`from: df65d22e` · `by: ai`
+`from: 77f9a23e` · `by: ai`
 
 **A ideia.** Um exercício só verifica uma habilidade se quem pula essa habilidade obtém um resultado diferente. Se o ponto de partida, um exemplo ou um atalho já produz a resposta certa, o exercício aprova todo mundo. É a lição 13 aplicada a exercícios: uma verificação só vale alguma coisa depois que você a viu rejeitar o erro.
 
@@ -266,11 +280,13 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Um quarto exemplo.** Num minijogo em que os alunos montam perguntas em inglês a partir de um pedido na própria língua, todos os quatro pedidos de “hábito” usavam a palavra para “geralmente”, e todos os quatro de “agora mesmo” usavam a palavra para “agora”. A regra “usually → does, now → is” acertava toda rodada sem distinguir um hábito de uma ação que acontece agora. Um revisor percebeu; o teste de palpite aleatório não, porque mediu a ordem das peças, e não essa estratégia.
 
-**Pergunta detectora.** Que resultado obtém quem pula exatamente o que eu ensino, ou quem entrega o exercício sem mexer? Ele é diferente do certo? Escolhi um caso em que os dois cálculos por acaso coincidem (o primeiro grupo, o primeiro passo, o total)? Alguma palavra do enunciado entrega a resposta?
+**Um quinto exemplo.** Em uma demonstração de um exercício de “sobe, desce ou fica igual?”, cada seta errada ficava cinza e as demais continuavam ativas. O dono apertou uma, depois outra, e disse que qualquer um encontraria a certa apertando tudo. Quatro exercícios já publicados (um chat de múltipla escolha, um quebra-cabeça de eliminação, ordenação em pilhas, arrastar para caixas) funcionavam do mesmo jeito, e um revisor da demonstração não tinha apontado isso.
 
-**Sinal de alerta.** “Com a resposta certa ele dá o número, então funciona.” · “Eles vão fazer a configuração de qualquer forma.” · “A pista do enunciado deixa claro.”
+**Pergunta detectora.** Que resultado obtém quem pula o que eu ensino, quem entrega o exercício sem mexer ou quem aperta todas as opções uma depois da outra? Ele é diferente do certo? Escolhi um caso em que os dois cálculos por acaso coincidem (o primeiro grupo, o primeiro passo, o total)? Alguma palavra do enunciado entrega a resposta?
 
-**O que fazer.** Resolva cada exercício três vezes: sem mexer, com o erro mais provável, e corretamente. Só a terceira pode passar. Depois, rode a mesma lista de atalhos em todos os exercícios: o número digitado à mão, o código inicial com a resposta acrescentada no fim, o sintoma corrigido à mão em vez da causa, a palavra exigida usada vazia, e uma execução com estado deixado por uma tentativa anterior. Mantenha qualquer margem de tolerância menor que a distância entre a resposta e o erro mais provável, e escreva três formas corretas que um estudante usaria, para que a verificação não rejeite o que está certo. Quando o exercício acontece em outra ferramenta e só volta um número digitado, peça um número que só apareça depois do passo ensinado (um cálculo que a configuração afeta), e não um valor guardado no arquivo, e acrescente “a configuração pulada” à lista de atalhos. Em um exercício de ordenação, mantenha tudo igual, exceto o recurso que está sendo ensinado. Em interface desenhada, confira o caminho, e não só o estado final: a ação ensinada precisa acontecer, então fechar a aba da lição não pode contar como trocar de aba. E conte cada item uma vez, aconteça o que acontecer com ele depois. Acrescente à lista de atalhos “uma regra que lê só a palavra-pista”: cada tipo de resposta recebe pelo menos um enunciado sem a pista habitual, com o sentido dito de outro jeito, e um teste falha se todos os enunciados de um tipo voltarem a compartilhar a mesma pista (contar um padrão em todo o conjunto é a lição EDU-4).
+**Sinal de alerta.** “Com a resposta certa ele dá o número, então funciona.” · “Eles vão fazer a configuração de qualquer forma.” · “A pista do enunciado deixa claro.” · Uma opção errada que fica cinza e deixa as outras ativas · uma contagem de erros que só o sistema guarda.
+
+**O que fazer.** Resolva cada exercício três vezes: sem mexer, com o erro mais provável, e corretamente. Só a terceira pode passar. Depois, rode a mesma lista de atalhos em todos os exercícios: o número digitado à mão, o código inicial com a resposta acrescentada no fim, o sintoma corrigido à mão em vez da causa, a palavra exigida usada vazia, e uma execução com estado deixado por uma tentativa anterior. Mantenha qualquer margem de tolerância menor que a distância entre a resposta e o erro mais provável, e escreva três formas corretas que um estudante usaria, para que a verificação não rejeite o que está certo. Quando o exercício acontece em outra ferramenta e só volta um número digitado, peça um número que só apareça depois do passo ensinado (um cálculo que a configuração afeta), e não um valor guardado no arquivo, e acrescente “a configuração pulada” à lista de atalhos. Em um exercício de ordenação, mantenha tudo igual, exceto o recurso que está sendo ensinado. Em interface desenhada, confira o caminho, e não só o estado final: a ação ensinada precisa acontecer, então fechar a aba da lição não pode contar como trocar de aba. E conte cada item uma vez, aconteça o que acontecer com ele depois. Acrescente à lista de atalhos “uma regra que lê só a palavra-pista”: cada tipo de resposta recebe pelo menos um enunciado sem a pista habitual, com o sentido dito de outro jeito, e um teste falha se todos os enunciados de um tipo voltarem a compartilhar a mesma pista (contar um padrão em todo o conjunto é a lição EDU-4). Acrescente também à lista de atalhos “cada opção apertada em sequência”: onde o exercício mede, quem aprende escolhe, confirma e tem uma tentativa para cada pergunta; ao errar, mostre o que aconteceu ao lado do que foi escolhido, com o porquê, e siga em frente, terminando com “N de M certas” (o que esse feedback diz é a lição EDU-5). Um teste confere que, depois de confirmar, as outras opções já não podem ser apertadas, visto falhar no componente antigo.
 
 ### EDU-4. Se dá para adivinhar a opção certa pela posição, pelo tamanho ou pela aparência, o quiz mede adivinhação
 

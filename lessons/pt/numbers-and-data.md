@@ -24,7 +24,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 ### 2. Duas coisas com o mesmo nome não são a mesma coisa
 
-`from: 5e58faa1` · `by: ai`
+`from: 4113e719` · `by: ai`
 
 **A ideia.** “Cliente ativo”, “data”, “o chefe”, “o limite”: a mesma palavra muitas vezes esconde duas definições. Quando dois relatórios não batem, quase sempre é isso.
 
@@ -44,7 +44,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 **Sinal de alerta.** “É a mesma data” · “a visão já filtra isso” · “as duas estão em reais.” · “O portal embaralha.” · “A data de início já está na página.”
 
-**O que fazer.** Dê um nome diferente para cada variante no código e na tela, mesmo que fique feio. E antes de dividir ou subtrair dois números de fontes diferentes, anote de onde vem cada um: se um resultado sai igual em todos os casos (todos perdem, todos ganham), suspeite da escala antes do negócio. Quando um número vem de um campo ou de uma contagem, leia como ele é calculado (a documentação ou o código dele) e escreva a unidade ao lado do número: “19 blocos”, não “23 linhas”. Quando é um nome que casa com dois registros (um título, um rótulo), acrescente uma chave que só o registro certo pode ter, como o autor ou o id, antes de agir sobre a correspondência. Para obter o número de outra forma, ver a lição 12. Uma frase sobre o que “o sistema” faz nomeia o componente, conferido no código (“o quiz embaralha; a ordenação não”; ver a lição 38). Onde a pessoa escolhe entre opções, cada opção mostra a data em que a pessoa se planeja (a primeira sessão, não o início do curso), tirada do cronograma que o sistema usa, em todo lugar que a oferece (ver a lição 8).
+**O que fazer.** Dê um nome diferente para cada variante no código e na tela, mesmo que fique feio. E antes de dividir ou subtrair dois números de fontes diferentes, anote de onde vem cada um: se um resultado sai igual em todos os casos (todos perdem, todos ganham), suspeite da escala antes do negócio. Quando um número vem de um campo ou de uma contagem, leia como ele é calculado (a documentação ou o código dele) e escreva a unidade ao lado do número: “19 blocos”, não “23 linhas”. Quando é um nome que casa com dois registros (um título, um rótulo), acrescente uma chave que só o registro certo pode ter, como o autor ou o id, antes de agir sobre a correspondência. Para obter o número de outra forma, ver a lição 12. Uma frase sobre o que “o sistema” faz nomeia o componente, conferido no código (“o quiz embaralha; a ordenação não”; ver a lição 38). Onde a pessoa escolhe entre opções, cada opção mostra a data em que a pessoa se planeja (a primeira sessão, não o início do curso), tirada do cronograma que o sistema usa, em todo lugar que a oferece (ver a lição 8). Quando alguém pergunta por que vê uma data, leia o registro dela antes de mudá-la (ver a lição 38).
 
 ### 3. O período atual está sempre incompleto
 

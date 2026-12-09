@@ -23,7 +23,7 @@ $ git push --force origin main
 Ritual guard (force-push-to-main): A forced push to main rewrites shared history. Push to a branch and open a pull request.
 ```
 
-- **93개의 현장 교훈**: 실제 실수에서 나온 교훈이며, 첫 세션부터 바로 쓸 수 있습니다. 프로젝트 종류별 패키지(web, apps, AI, education, video…)도 있습니다. 각 교훈은 그 실수가 일어나는 단계 바로 직전에 Claude가 스스로에게 던지는 질문입니다.
+- **95개의 현장 교훈**: 실제 실수에서 나온 교훈이며, 첫 세션부터 바로 쓸 수 있습니다. 프로젝트 종류별 패키지(web, apps, AI, education, video…)도 있습니다. 각 교훈은 그 실수가 일어나는 단계 바로 직전에 Claude가 스스로에게 던지는 질문입니다.
 - **가드**: 프로젝트에서 이미 실패한 것으로 확인된 명령을 막고, 대신 무엇을 써야 하는지 알려 줍니다.
 - **`/ritual`**: 세션의 실수를 여러분만의 교훈으로, 교훈을 테스트와 가드로 바꿔 줍니다.
 

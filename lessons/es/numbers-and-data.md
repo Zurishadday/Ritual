@@ -24,7 +24,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 ### 2. Dos cosas con el mismo nombre no son la misma cosa
 
-`from: 5e58faa1` · `by: ai`
+`from: 4113e719` · `by: ai`
 
 **La idea.** «Cliente activo», «fecha», «el jefe», «el umbral»: la misma palabra suele esconder dos definiciones. Cuando dos reportes no cuadran, casi siempre es esto.
 
@@ -44,7 +44,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 **Señal de alarma.** «Es la misma fecha» · «la vista ya lo filtra» · «las dos están en pesos» · «El portal lo mezcla» · «La fecha de inicio ya está en la página».
 
-**Qué hacer.** Dale a cada variante un nombre distinto en el código y en la pantalla, aunque quede feo. Y antes de dividir o restar dos cifras de fuentes distintas, anota de dónde sale cada una: si un resultado sale igual en todos los casos (todas pierden, todas ganan), sospecha de la escala antes que del negocio. Cuando una cifra sale de un campo o de un conteo, lee cómo se calcula (su documentación o su código) y escribe la unidad junto al número: «19 bloques», no «23 líneas». Cuando un nombre es lo que hace coincidir dos registros (un título, una etiqueta), agrega una clave que solo pueda tener el correcto, como su autor o su id, antes de actuar sobre la coincidencia. Para obtener la cifra por otro camino, ver la lección 12. Una frase sobre lo que hace «el sistema» nombra el componente, comprobado en su código («el cuestionario mezcla; el ordenar no»; ver la lección 38). Donde una persona elige entre opciones, cada opción muestra la fecha con la que la persona planea (su primera sesión, no el inicio del curso), tomada del calendario en que corre el sistema, en cada lugar que la ofrece (ver la lección 8).
+**Qué hacer.** Dale a cada variante un nombre distinto en el código y en la pantalla, aunque quede feo. Y antes de dividir o restar dos cifras de fuentes distintas, anota de dónde sale cada una: si un resultado sale igual en todos los casos (todas pierden, todas ganan), sospecha de la escala antes que del negocio. Cuando una cifra sale de un campo o de un conteo, lee cómo se calcula (su documentación o su código) y escribe la unidad junto al número: «19 bloques», no «23 líneas». Cuando un nombre es lo que hace coincidir dos registros (un título, una etiqueta), agrega una clave que solo pueda tener el correcto, como su autor o su id, antes de actuar sobre la coincidencia. Para obtener la cifra por otro camino, ver la lección 12. Una frase sobre lo que hace «el sistema» nombra el componente, comprobado en su código («el cuestionario mezcla; el ordenar no»; ver la lección 38). Donde una persona elige entre opciones, cada opción muestra la fecha con la que la persona planea (su primera sesión, no el inicio del curso), tomada del calendario en que corre el sistema, en cada lugar que la ofrece (ver la lección 8). Cuando alguien pregunta por qué ve una fecha, lee su registro antes de cambiarla (ver la lección 38).
 
 ### 3. El periodo en curso siempre está incompleto
 

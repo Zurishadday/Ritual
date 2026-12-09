@@ -10,7 +10,7 @@ Saw a lesson's mistake happen with your model? Type `/ritual share <number>` in 
 
 | Model | Born with it | Seen again | Lessons |
 |---|---:|---:|---|
-| `claude-opus-5-5` | 50 | 28 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
+| `claude-opus-5-5` | 52 | 29 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
 | `~opus` | 46 | 5 | 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 19, 20, 21, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 50, 51, EDU-1, EDU-2, EDU-3, EDU-4 |
 | `claude-sonnet-5-5` | 5 | 6 | 19, 29, 41, 45, 46, 49, WEB-1, WEB-2, WEB-3, WEB-4, WEB-5 |
 | `~sonnet` | 9 | 0 | 41, 42, 43, 44, 45, 46, 47, 48, 49 |
@@ -42,7 +42,7 @@ The most general mistakes: different models made them.
 - [49. A general rule must not silently beat the specific ones](en/interface-and-design.md#49-a-general-rule-must-not-silently-beat-the-specific-ones) · `~sonnet` 2026-09 · `claude-sonnet-5-5` 2026-10 (again) · `claude-opus-5-5` 2026-11 (again)
 - [50. If two explanations predict the same thing, your example doesn't choose between them](en/numbers-and-data.md#50-if-two-explanations-predict-the-same-thing-your-example-doesnt-choose-between-them) · `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again)
 - [51. What looks obvious to you is the first thing to teach](en/writing-and-docs.md#51-what-looks-obvious-to-you-is-the-first-thing-to-teach) · `~opus` 2026-10 · `claude-opus-5-5` 2026-11 (again)
-- [EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it](en/tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it) · `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again)
+- [EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it](en/tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it) · `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again) · `claude-opus-5-5` 2026-12 (again)
 - [EDU-2. What learners see before answering can't contain the answer](en/writing-and-docs.md#edu-2-what-learners-see-before-answering-cant-contain-the-answer) · `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again)
 - [EDU-4. If you can guess the right option by its place, its length or its look, the quiz measures guessing](en/tests-and-checks.md#edu-4-if-you-can-guess-the-right-option-by-its-place-its-length-or-its-look-the-quiz-measures-guessing) · `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again)
 
@@ -143,11 +143,13 @@ The most general mistakes: different models made them.
 | [91. Run the reviewer's checklist before you call the reviewer](en/tests-and-checks.md#91-run-the-reviewers-checklist-before-you-call-the-reviewer) | `claude-opus-5-5` 2026-12 |
 | [92. What the owner approves in the conversation is written down as a task the same day](en/git-and-process.md#92-what-the-owner-approves-in-the-conversation-is-written-down-as-a-task-the-same-day) | `claude-opus-5-5` 2026-12 |
 | [93. A new piece is seen working at its first use, before it is copied to a second place](en/tests-and-checks.md#93-a-new-piece-is-seen-working-at-its-first-use-before-it-is-copied-to-a-second-place) | `claude-opus-5-5` 2026-12 |
+| [94. Requested help opens beside what it explains, never over it](en/interface-and-design.md#94-requested-help-opens-beside-what-it-explains-never-over-it) | `claude-opus-5-5` 2026-12 |
+| [95. A piece that works is not yet a piece its user understands: use it as they do](en/tests-and-checks.md#95-a-piece-that-works-is-not-yet-a-piece-its-user-understands-use-it-as-they-do) | `claude-opus-5-5` 2026-12 |
 | [AI-1. If you restrict where the model may write, it writes wherever you let it](en/writing-and-docs.md#ai-1-if-you-restrict-where-the-model-may-write-it-writes-wherever-you-let-it) | `claude-opus-5-5` 2026-10 |
 | [AI-2. A rule written as a checklist gets executed as a checklist, even after the other person answered](en/writing-and-docs.md#ai-2-a-rule-written-as-a-checklist-gets-executed-as-a-checklist-even-after-the-other-person-answered) | `claude-opus-5-5` 2026-10 |
 | [AI-3. A fine-tuned model also learns the edges and the background of its examples](en/numbers-and-data.md#ai-3-a-fine-tuned-model-also-learns-the-edges-and-the-background-of-its-examples) | `claude-opus-5-5` 2026-10 |
 | [AI-4. A model's instructions don't carry their own changelog](en/writing-and-docs.md#ai-4-a-models-instructions-dont-carry-their-own-changelog) | `claude-opus-5-5` 2026-10 |
-| [EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it](en/tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it) | `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again) |
+| [EDU-1. If the answer comes out the same without the skill, the exercise doesn't measure it](en/tests-and-checks.md#edu-1-if-the-answer-comes-out-the-same-without-the-skill-the-exercise-doesnt-measure-it) | `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again) · `claude-opus-5-5` 2026-12 (again) |
 | [EDU-2. What learners see before answering can't contain the answer](en/writing-and-docs.md#edu-2-what-learners-see-before-answering-cant-contain-the-answer) | `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again) |
 | [EDU-3. A question with two defensible answers measures nothing](en/writing-and-docs.md#edu-3-a-question-with-two-defensible-answers-measures-nothing) | `~opus` 2026-10 |
 | [EDU-4. If you can guess the right option by its place, its length or its look, the quiz measures guessing](en/tests-and-checks.md#edu-4-if-you-can-guess-the-right-option-by-its-place-its-length-or-its-look-the-quiz-measures-guessing) | `~opus` 2026-10 · `claude-opus-5-5` 2026-10 (again) |

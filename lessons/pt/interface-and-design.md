@@ -20,7 +20,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 ### 19. Revisar uma dimensão não é revisar
 
-`from: e2d5ae25` · `by: ai`
+`from: 6343f717` · `by: ai`
 
 **A ideia.** “Já estão iguais” exige ter comparado todas as propriedades que dá para ver, e não apenas uma.
 
@@ -32,7 +32,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 **Sinal de alerta.** “O tamanho bate agora, então o design é o mesmo.”
 
-**O que fazer.** Liste todas as diferenças antes de corrigir a primeira. E nas suas anotações, o verbo denuncia: “está corrigido” e “vai ficar” são intenções; “diz” e “mostra” são medições.
+**O que fazer.** Liste todas as diferenças antes de corrigir a primeira. E nas suas anotações, o verbo denuncia: “está corrigido” e “vai ficar” são intenções; “diz” e “mostra” são medições. Testes e capturas de tela de defeitos também são uma propriedade só: usar a peça como o seu usuário usa é a lição 95.
 
 ### 31. Nada técnico na tela, a menos que mude uma decisão
 
@@ -259,6 +259,20 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 **Sinal de alerta.** Um horário calculado como “quando a anterior terminar” · uma cena ou uma execução encurtada depois de os horários terem sido definidos · um estado final com menos marcas do que o plano conta.
 
 **O que fazer.** Limite cada horário calculado ao fim do seu contêiner (o que vier primeiro: o horário, ou o fim menos uma margem), ou faça o contêiner esperar pelo trabalho pendente. Depois confira o estado final contra o que o plano diz que já deveria ter acontecido: num vídeo, o último quadro de cada cena contra a narração. Pôr cada ação na palavra que a nomeia é a lição VIDEO-1; um teste que se desliga sem avisar é a lição 15.
+
+### 94. Ajuda pedida abre ao lado do que explica, nunca por cima
+
+`from: 62e56760` · `by: ai`
+
+**A ideia.** Ajuda que o usuário pede (uma tradução, uma explicação, uma dica) vai para um lugar que não cubra o que ele está vendo nem o que a ajuda explica. Quando a regra “nada por cima da visão principal” existe só num comentário de código ou na memória de alguém, o próximo painel reaproveita o espaço que já fica por cima, porque é a mudança mais curta. Uma regra de posicionamento que importa vira um teste que mede as caixas.
+
+**Exemplo.** Um jogo de aprender idiomas ganhou um botão “mostrar tradução”. O novo painel foi desenhado no mesmo lugar da sobreposição de dicas, por cima do mapa. A captura de tela foi conferida só para “o botão funciona”, não para o que ela cobria, e o dono percebeu que ela escondia o mapa, depois de o mesmo problema já ter sido corrigido uma vez.
+
+**Pergunta detectora.** Quando este novo painel aparece, o que ele cobre, em cada tamanho de tela? A regra de posicionamento está num teste que mede a caixa, ou só num comentário? Ao olhar a captura de tela, conferi o que ela cobre ou só que funciona?
+
+**Sinal de alerta.** “Vou colocar onde a dica já aparece” · uma camada flutuante nova (uma sobreposição, uma janela modal; em CSS `absolute` ou `fixed`) por cima da área principal · uma captura de tela aprovada porque “aparece”.
+
+**O que fazer.** Coloque a ajuda pedida ao lado ou abaixo da área principal, ou numa barra de ferramentas em telas pequenas. No teste de ponta a ponta, abra o painel e compare a caixa dele com a da visão principal: as duas não podem se sobrepor. Veja o teste falhar com a posição antiga antes de confiar nele (ver a lição 13). Uma mudança que o usuário não vê é o caso gêmeo, a lição 32; uma captura de tela julgada por uma só propriedade é a lição 19.
 
 ### VIDEO-1. Em um vídeo, cada ação cai quando a narração a nomeia
 

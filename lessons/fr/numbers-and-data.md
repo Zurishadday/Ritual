@@ -24,7 +24,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 ### 2. Deux choses qui portent le même nom ne sont pas la même chose
 
-`from: 5e58faa1` · `by: ai`
+`from: 4113e719` · `by: ai`
 
 **L'idée.** « Client actif », « date », « le chef », « le seuil » : le même mot cache souvent deux définitions. Quand deux rapports ne concordent pas, c'est presque toujours cela.
 
@@ -44,7 +44,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 **Signal d'alarme.** « C'est la même date » · « la vue filtre déjà » · « ce sont tous les deux en pesos » · « La date de début est déjà sur la page. »
 
-**Que faire.** Donnez à chaque variante un nom différent dans le code et à l'écran, même si c'est laid. Et avant de diviser ou de soustraire deux chiffres provenant de sources différentes, notez d'où vient chacun : si un résultat sort identique dans tous les cas (ils perdent tous, ils gagnent tous), soupçonnez l'échelle avant le métier. Quand un chiffre vient d'un champ ou d'un comptage, lisez comment il est calculé (sa documentation ou son code) et écrivez l'unité à côté du nombre : « 19 blocs », et non « 23 lignes ». Quand c'est un nom qui correspond à deux fiches (un titre, une étiquette), ajoutez une clé que seule la bonne peut avoir, comme son auteur ou son identifiant, avant d'agir sur la correspondance. Pour obtenir le chiffre d'une deuxième façon, voir la leçon 12. Une phrase sur ce que fait « le système » nomme le composant, vérifié dans son code (« le quiz mélange ; le tri non » ; voir la leçon 38). Là où une personne choisit parmi des options, chaque option affiche la date sur laquelle la personne organise ses projets (sa première session, et non le début du cours), tirée du planning sur lequel tourne le système, dans chaque endroit qui la propose (voir la leçon 8).
+**Que faire.** Donnez à chaque variante un nom différent dans le code et à l'écran, même si c'est laid. Et avant de diviser ou de soustraire deux chiffres provenant de sources différentes, notez d'où vient chacun : si un résultat sort identique dans tous les cas (ils perdent tous, ils gagnent tous), soupçonnez l'échelle avant le métier. Quand un chiffre vient d'un champ ou d'un comptage, lisez comment il est calculé (sa documentation ou son code) et écrivez l'unité à côté du nombre : « 19 blocs », et non « 23 lignes ». Quand c'est un nom qui correspond à deux fiches (un titre, une étiquette), ajoutez une clé que seule la bonne peut avoir, comme son auteur ou son identifiant, avant d'agir sur la correspondance. Pour obtenir le chiffre d'une deuxième façon, voir la leçon 12. Une phrase sur ce que fait « le système » nomme le composant, vérifié dans son code (« le quiz mélange ; le tri non » ; voir la leçon 38). Là où une personne choisit parmi des options, chaque option affiche la date sur laquelle la personne organise ses projets (sa première session, et non le début du cours), tirée du planning sur lequel tourne le système, dans chaque endroit qui la propose (voir la leçon 8). Quand quelqu'un demande pourquoi il voit une date, lisez sa fiche avant de la modifier (voir la leçon 38).
 
 ### 3. La période en cours est toujours incomplète
 

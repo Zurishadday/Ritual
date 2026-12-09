@@ -138,7 +138,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 34. A un hallazgo de QA créele el síntoma y mide la causa
 
-`from: b3b868fb` · `by: author`
+`from: e54fde62` · `by: ai`
 
 **La idea.** Un reporte de calidad suele acertar en el síntoma y proponer una causa que es solo una hipótesis.
 
@@ -148,7 +148,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Señal de alarma.** «El reporte ya dice cuál es la causa».
 
-**Qué hacer.** Mide antes y después del arreglo. Un arreglo que mejora el síntoma a medias todavía no está cerrado.
+**Qué hacer.** Mide antes y después del arreglo. Un arreglo que mejora el síntoma a medias todavía no está cerrado. La queja de una persona que trae su causa («¿por qué veo X? cambió») es lo mismo: lee el registro antes de actuar sobre la causa (ver la lección 38).
 
 ### 55. El verde en tu máquina es el veredicto de una sola máquina
 
@@ -240,7 +240,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 93. Una pieza nueva se mira funcionando en su primer uso, antes de copiarla a un segundo lugar
 
-`from: ba541e56` · `by: ai`
+`from: 6c13cec7` · `by: ai`
 
 **La idea.** Una pieza nueva (un control, un widget, una plantilla) que se copia a muchos lugares antes de que alguien la haya visto funcionar convierte cada arreglo en trabajo en cada lugar: cada corrección toca todas las copias y obliga a probarlas otra vez. Verla una vez, en su primer uso, como la recibe su lector y en sus estados de éxito y de fallo, cuesta una revisión; verla al final cuesta una ronda completa.
 
@@ -250,11 +250,25 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Señal de alarma.** Varias piezas nuevas que «pasan las pruebas» y nadie ha visto · la revisión visual planeada «al final, todas juntas» · una captura que solo muestra el estado de éxito.
 
-**Qué hacer.** En el primer lugar donde se usa una pieza nueva, captúrala en cada vista que tiene su lector (tamaños de pantalla, clientes, temas) y en su estado de fallo (ver la lección 45), y haz que la revise alguien distinto a quien la escribió (ver la lección 28). Solo entonces cópiala a un segundo lugar. Lo que se repita en esa revisión se vuelve regla de la pieza o una comprobación calibrada con ella (ver la lección 13). Revisar en el punto donde llega a la persona es la lección 18; revisar en el formato que lee el lector, la lección 41.
+**Qué hacer.** En el primer lugar donde se usa una pieza nueva, captúrala en cada vista que tiene su lector (tamaños de pantalla, clientes, temas) y en su estado de fallo (ver la lección 45), y haz que la revise alguien distinto a quien la escribió (ver la lección 28). Solo entonces cópiala a un segundo lugar. Lo que se repita en esa revisión se vuelve regla de la pieza o una comprobación calibrada con ella (ver la lección 13). Revisar en el punto donde llega a la persona es la lección 18; revisar en el formato que lee el lector, la lección 41; usarla como la usa su usuario, contra lo que sirve, la lección 95.
+
+### 95. Una pieza que funciona aún no es una que su usuario entienda: úsala como quien la usa
+
+`from: 1303fc5e` · `by: ai`
+
+**La idea.** Ver una pieza nueva funcionar (pruebas en verde, capturas sin desbordes, sin hallazgos de accesibilidad) no dice si su usuario sabe qué hacer, si la elección que pide tiene sentido o si se puede ganar sin la habilidad. Solo usarla como la usa su usuario, contra criterios escritos antes, lo dice; y lo que encuentres se le lleva al dueño antes de que lo descubra solo.
+
+**Ejemplo.** Unos cuarenta ejercicios interactivos de un curso pasaron sus pruebas, y sus capturas se revisaron por defectos. El dueño los jugó todos: casi todos eran texto sobre texto; uno pedía elegir etiquetas abstractas y el resultado no explicaba nada; y diez se podían ganar sin la habilidad (cualquier texto se aceptaba, la pareja correcta siempre quedaba enfrente, un control deslizante llegaba al límite que nombraban las instrucciones). El dueño preguntó por qué nadie lo había dicho.
+
+**Pregunta detectora.** ¿Usé esta pieza como la usa su usuario, equivocándome a propósito y acertando, contra una lista escrita de para qué sirve, y le dije al dueño lo que encontré? ¿O solo corrieron las pruebas y las capturas?
+
+**Señal de alarma.** «Las pruebas pasan y las capturas se ven bien» como único reporte sobre piezas que el dueño todavía no ha usado.
+
+**Qué hacer.** Antes de entregar una pieza que el usuario opera, escribe con el dueño para qué sirve (qué hacer se entiende de inmediato, muestra dónde mirar, cada acción tiene respuesta, la elección importa, no se puede ganar sin la habilidad) y úsala contra esa lista, como lo haría su usuario. Entrégale al dueño un diagnóstico pieza por pieza, con veredicto y la captura. Lo que en la lista se pueda contar se vuelve una comprobación automática. Cuándo mirar es la lección 93; revisar una sola propiedad, la lección 19; mirarla como la lee el lector, la lección 41; ganarse sin la habilidad, las lecciones EDU-1, EDU-2 y EDU-4.
 
 ### EDU-1. Si la respuesta sale igual sin la habilidad, el ejercicio no la mide
 
-`from: df65d22e` · `by: ai`
+`from: 77f9a23e` · `by: ai`
 
 **La idea.** Un ejercicio comprueba una habilidad solo si quien se la salta obtiene otro resultado. Si el punto de partida, un ejemplo o un atajo ya dan la respuesta correcta, el ejercicio aprueba a todos. Es la lección 13 aplicada a ejercicios: una revisión vale algo solo después de verla rechazar el error.
 
@@ -266,11 +280,13 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Un cuarto ejemplo.** En un minijuego donde quien aprende arma preguntas en inglés a partir de una petición en su propio idioma, las cuatro peticiones de «hábito» usaban la palabra «usually» y las cuatro de «ahora mismo» usaban la palabra «now». La regla «usually → does, now → is» ganaba cada ronda sin distinguir un hábito de una acción que pasa ahora. Lo atrapó un revisor; la prueba de respuestas al azar no, porque medía el orden de las fichas, no esta estrategia.
 
-**Pregunta detectora.** ¿Qué resultado obtiene quien omite justo lo que enseño, o quien entrega el ejercicio sin tocarlo? ¿Es distinto del correcto? ¿Elegí un caso donde los dos cálculos coinciden por casualidad (el primer grupo, el primer paso, el total)? ¿Una sola palabra de la consigna lo delata?
+**Un quinto ejemplo.** En una demostración de un ejercicio de «¿sube, baja o igual?», cada flecha incorrecta se volvía gris y las demás seguían activas. El dueño presionó una, luego otra, y dijo que cualquiera encontraría la correcta presionando todas. Otros cuatro ejercicios ya publicados (un chat de opción múltiple, un rompecabezas de eliminación, clasificar en montones, soltar en cajas) funcionaban igual, y un revisor de la demostración no lo había marcado.
 
-**Señal de alarma.** «Con la respuesta correcta da el número, ya funciona» · «De todos modos van a hacer la configuración» · «La pista de la consigna lo deja claro».
+**Pregunta detectora.** ¿Qué resultado obtiene quien omite lo que enseño, quien entrega el ejercicio sin tocarlo, o quien toca cada opción una por una? ¿Es distinto del correcto? ¿Elegí un caso donde los dos cálculos coinciden por casualidad (el primer grupo, el primer paso, el total)? ¿Una sola palabra de la consigna lo delata?
 
-**Qué hacer.** Resuelve cada ejercicio tres veces: sin tocarlo, con el error más probable y bien. Solo la tercera debe pasar. Prueba en todos la misma lista de atajos: el número tecleado, el código de partida con la respuesta agregada al final, el síntoma corregido a mano en lugar de la causa, la palabra exigida usada vacía, y una corrida con la memoria de un intento anterior. Deja la tolerancia más chica que la distancia entre la respuesta y el error probable, y escribe tres formas correctas que usaría un estudiante, para no rechazar lo que está bien. Cuando la práctica ocurre en otra herramienta y solo vuelve un número tecleado, pide uno que aparezca solo después del paso enseñado (un cálculo al que afecta la configuración), no un valor guardado en el archivo, y agrega «la configuración omitida» a los atajos. En un ejercicio de ordenar, mantén igual todo excepto la función que se enseña. En una interfaz dibujada, revisa el camino, no solo el estado final: la acción enseñada tiene que ocurrir, así que cerrar la pestaña de la lección no debe contar como cambiar de pestaña. Y cuenta cada elemento una sola vez, pase lo que pase después. Agrega a los atajos «una regla que lee solo la palabra clave»: cada tipo de respuesta tiene al menos una consigna sin su palabra clave habitual, con el significado dicho de otra forma, y una prueba falla si todas las consignas de un tipo comparten otra vez una palabra clave (contar un patrón en todo el conjunto es la lección EDU-4).
+**Señal de alarma.** «Con la respuesta correcta da el número, ya funciona» · «De todos modos van a hacer la configuración» · «La pista de la consigna lo deja claro» · Una opción incorrecta que se vuelve gris y deja las demás activas · un conteo de errores que solo guarda el sistema.
+
+**Qué hacer.** Resuelve cada ejercicio tres veces: sin tocarlo, con el error más probable y bien. Solo la tercera debe pasar. Prueba en todos la misma lista de atajos: el número tecleado, el código de partida con la respuesta agregada al final, el síntoma corregido a mano en lugar de la causa, la palabra exigida usada vacía, y una corrida con la memoria de un intento anterior. Deja la tolerancia más chica que la distancia entre la respuesta y el error probable, y escribe tres formas correctas que usaría un estudiante, para no rechazar lo que está bien. Cuando la práctica ocurre en otra herramienta y solo vuelve un número tecleado, pide uno que aparezca solo después del paso enseñado (un cálculo al que afecta la configuración), no un valor guardado en el archivo, y agrega «la configuración omitida» a los atajos. En un ejercicio de ordenar, mantén igual todo excepto la función que se enseña. En una interfaz dibujada, revisa el camino, no solo el estado final: la acción enseñada tiene que ocurrir, así que cerrar la pestaña de la lección no debe contar como cambiar de pestaña. Y cuenta cada elemento una sola vez, pase lo que pase después. Agrega a los atajos «una regla que lee solo la palabra clave»: cada tipo de respuesta tiene al menos una consigna sin su palabra clave habitual, con el significado dicho de otra forma, y una prueba falla si todas las consignas de un tipo comparten otra vez una palabra clave (contar un patrón en todo el conjunto es la lección EDU-4). Agrega también «cada opción presionada una por una»: donde el ejercicio mide, quien aprende elige, confirma y tiene un intento por cada pregunta; si falla, se muestra qué pasó junto a lo que eligió, con el porqué, y se pasa a la siguiente, terminando con «N de M correctas» (lo que dice esa retroalimentación es la lección EDU-5). Una prueba comprueba que, después de confirmar, las otras opciones ya no se pueden presionar, y se vio fallar con el componente anterior.
 
 ### EDU-4. Si adivinas la correcta por su lugar, su largo o su aspecto, el quiz mide la suerte
 

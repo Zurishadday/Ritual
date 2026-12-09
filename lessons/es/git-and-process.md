@@ -4,7 +4,7 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 ### 8. Enumera a los consumidores, no los recuerdes
 
-`from: 74a3645f` · `by: ai`
+`from: 9aa0b62b` · `by: ai`
 
 **La idea.** Cuando cambias un dato que otros leen por su nombre, la lista de quién lo lee tiene que estar escrita. La memoria siempre deja uno fuera.
 
@@ -14,11 +14,13 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 **Un ejemplo más.** Un cambio se guardó con la lista de archivos escrita de memoria, y quedó fuera uno: el que hacía funcionar lo nuevo. Lo mostró la lista de cambios pendientes, revisada después. Otra vez, un commit decía que una copia de algunos archivos estaba «al día» mientras faltaban tres de ellos; lo encontró otra persona revisora.
 
-**Pregunta detectora.** ¿De dónde saqué la lista de quién usa esto: de una búsqueda o de acordarme?
+**Un cuarto ejemplo.** Una conversación entera trataba de la página de inicio de un sitio. Llegó una captura de una lista de bloques del programa con «mejora esto». Buscar el texto de la lista solo encontró el archivo de la página de un evento pasado: la página de inicio no contenía el texto, lo importaba desde ese archivo. La página del evento se cambió y publicó, y la de inicio quedó como estaba. La persona: «esto era para la página de inicio; ese evento ya pasó hace mucho». Buscar quién importaba la lista habría mostrado la página de inicio de inmediato.
 
-**Señal de alarma.** «Ya cubrí los tres lugares donde se usa» · «eso ya lo vieron» · «ya agregué todo».
+**Pregunta detectora.** ¿De dónde saqué la lista de quién usa esto: de una búsqueda o de acordarme? Un texto que la persona señala: ¿qué pantallas lo muestran, y de cuál estamos hablando?
 
-**Qué hacer.** Mantén un mapa escrito de impactos por tipo de cambio. Recórrelo completo diciendo «cambia» o «no aplica porque…», y si el cambio crea un consumidor nuevo, agrégalo en el mismo cambio. Antes de citar, copia de la fuente citada la frase que afirmas: lo que se dice que otro hizo o vio también se comprueba. Antes de escribir que una copia está «completa» o «al día», compara la lista de lo que debería tener con la lista de lo que tiene.
+**Señal de alarma.** «Ya cubrí los tres lugares donde se usa» · «eso ya lo vieron» · «ya agregué todo» · Una búsqueda que encuentra el texto en un archivo, y no es la pantalla de la conversación.
+
+**Qué hacer.** Mantén un mapa escrito de impactos por tipo de cambio. Recórrelo completo diciendo «cambia» o «no aplica porque…», y si el cambio crea un consumidor nuevo, agrégalo en el mismo cambio. Antes de citar, copia de la fuente citada la frase que afirmas: lo que se dice que otro hizo o vio también se comprueba. Antes de escribir que una copia está «completa» o «al día», compara la lista de lo que debería tener con la lista de lo que tiene. Cuando la persona señala algo («esto», una captura), las pantallas que importan su texto son sus lectores: busca quién usa el texto, no solo dónde está escrito; abre la pantalla de la que trata la conversación y mira ahí el elemento antes de cambiarlo, y pregunta si encajan dos (ver las lecciones 41 y 38).
 
 ### 9. Un estado vive en varios registros: muévelos juntos
 

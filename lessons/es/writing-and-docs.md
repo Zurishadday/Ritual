@@ -40,7 +40,7 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 38. Lo que no sabes se marca, no se inventa
 
-`from: dc2fde6c` · `by: ai`
+`from: 30af6d48` · `by: ai`
 
 **La idea.** Un documento oficial afirma todo con la misma autoridad. Un dato inventado, como un responsable, un horario o un tiempo de respuesta, se lee igual que uno real.
 
@@ -52,11 +52,13 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 **Variante.** El dato puede ser el estado actual de una herramienta, o lo que pasó antes. En dos días, dos afirmaciones sobre herramientas salieron de la memoria y resultaron falsas: que un comando de actualización reconstruía un índice completo (solo lee lo que cambió), y que las actualizaciones automáticas de un plugin estaban «probablemente» apagadas (el comando `doctor` del propio plugin decía que encendidas). Una mirada a cada herramienta lo habría respondido. Y cuando las reglas de un proyecto se pasaron a un formato nuevo, varios de sus ejemplos se reconstruyeron de memoria y no coincidían con lo que había pasado; uno contaba un error que nunca ocurrió. Se corrigieron abriendo el registro viejo.
 
-**Pregunta detectora.** ¿Este dato lo sé, o lo supongo porque suena razonable? Una causa, un nombre, una cifra, lo que hace una herramienta, cómo está configurada: ¿lo vi, o es mi mejor suposición? ¿De qué registro copié este ejemplo?
+**Un cuarto ejemplo.** Una página de un curso decía «Empieza: lunes 14», el día en que se abre la primera semana, mientras las clases eran los miércoles y los sábados. El dueño preguntó por qué decía lunes 14 si la fecha había cambiado. Todos los registros decían el 14, con las primeras clases el miércoles 16 y el sábado 19, como se había decidido. Aun así, el agente ofreció «la fecha cambió» como causa, y después una opción inventada, «lunes 21», que el dueño eligió; el calendario de producción se movió una semana. El dueño: «acordamos el 16; ¿por qué lo cambiaste?». Se revirtió.
 
-**Señal de alarma.** «Seguro es así» · «ha de ser por eso» · «han de referirse a…» · «así pasó, más o menos».
+**Pregunta detectora.** ¿Este dato lo sé, o lo supongo porque suena razonable? Una causa, un nombre, una cifra, lo que hace una herramienta, cómo está configurada: ¿lo vi, o es mi mejor suposición? ¿De qué registro copié este ejemplo? Una opción que ofrezco: ¿de qué registro sale su valor?
 
-**Qué hacer.** Marca lo que falta de forma visible, como «Pendiente» en rojo, y pregunta a quien sí lo sabe. Una redacción neutra es mejor que una falsa. En un mensaje de commit, una causa que nadie vio en una salida se escribe como suposición («likely»). Un nombre que no reconoces se busca exactamente como está escrito; si no aparece nada, pregunta a cuál se refieren. Antes de decir qué hace una herramienta o cómo está configurada, haz la mirada más barata (su `doctor`, su `--help`, su configuración, una búsqueda) y di lo que mostró, o marca la afirmación como no revisada (ver la 29 y la 52). Un «correcto» de un revisor también es una suposición, salvo que lo haya mirado (ver la 28). Un ejemplo de lo que pasó se copia de su registro (el log, el commit), nunca se reconstruye.
+**Señal de alarma.** «Seguro es así» · «ha de ser por eso» · «han de referirse a…» · «así pasó, más o menos» · Una opción con una fecha o una cifra que no leí en ningún lado.
+
+**Qué hacer.** Marca lo que falta de forma visible, como «Pendiente» en rojo, y pregunta a quien sí lo sabe. Una redacción neutra es mejor que una falsa. En un mensaje de commit, una causa que nadie vio en una salida se escribe como suposición («likely»). Un nombre que no reconoces se busca exactamente como está escrito; si no aparece nada, pregunta a cuál se refieren. Antes de decir qué hace una herramienta o cómo está configurada, haz la mirada más barata (su `doctor`, su `--help`, su configuración, una búsqueda) y di lo que mostró, o marca la afirmación como no revisada (ver la 29 y la 52). Un «correcto» de un revisor también es una suposición, salvo que lo haya mirado (ver la 28). Un ejemplo de lo que pasó se copia de su registro (el log, el commit), nunca se reconstruye. Antes de cambiar un valor sobre el que alguien pregunta («¿por qué veo X?»), lee su registro y repítele el dato («guardado: primera clase miércoles 16»); si coincide con su última decisión, lo que confunde es cómo se muestra (ver la lección 2). No ofrezcas una opción cuyo valor no salga de ningún registro: pide el valor nuevo con sus palabras y lista lo que se mueve con él antes de aplicarlo (ver la lección 8).
 
 **No la confundas con.** La marca es para quien decide, no para el lector final: un «pendiente de confirmar» dentro de un texto publicado es otro dato que no debía estar ahí. Si el documento sale antes de confirmarlo, usa una redacción neutra que no afirme lo que falta, y deja el pendiente en el informe o el registro del proyecto.
 
