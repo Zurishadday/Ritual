@@ -16,6 +16,7 @@
 //        node scripts/lessons.mjs --stamp <language>     writes `from:` · `by: ai` on the lessons of a translation
 //                                                        that have no stamp yet (run it right after translating)
 //        node scripts/lessons.mjs --next-id [project]    the next free id for a project lesson, in every branch and worktree
+//        node scripts/lessons.mjs --next-candidate [project]    the next free number for a row of .ritual/candidates.md, the same way
 //        node scripts/lessons.mjs --selftest             calibrates the checker: cases that must fail and one that must pass
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -412,6 +413,26 @@ export function nextId(project) {
   return { id: `${prefix}-${(top?.n ?? 0) + 1}`, top, branches: branches.length, worktrees: others.length, git: refs.status === 0 };
 }
 
+/** The next free number for a row of .ritual/candidates.md, looked up like nextId: this folder, every branch and every other
+ * worktree. The main branch and a branch adding candidates at once would otherwise both take the next number of their own
+ * copy, and two different candidates would share a number when the branches join. */
+export function nextCandidate(project) {
+  const git = (...a) => spawnSync("git", ["-C", project, ...a], { encoding: "utf8" });
+  const FILE = path.join(".ritual", "candidates.md");
+  const found = [];
+  const collect = (text, where) => { for (const m of String(text).matchAll(/^\|\s*(\d+)\s*\|/gm)) found.push({ n: Number(m[1]), where }); };
+  const local = (dir) => (existsSync(path.join(dir, FILE)) ? readFileSync(path.join(dir, FILE), "utf8") : "");
+  collect(local(project), "this folder");
+  const refs = git("for-each-ref", "--format=%(refname:short)", "refs/heads", "refs/remotes");
+  const branches = refs.status === 0 ? refs.stdout.split("\n").filter((r) => r && !r.endsWith("/HEAD")) : [];
+  for (const ref of branches) collect(git("show", `${ref}:.ritual/candidates.md`).stdout ?? "", ref);
+  const list = git("worktree", "list", "--porcelain");
+  const others = list.status === 0 ? list.stdout.split("\n").filter((l) => l.startsWith("worktree ")).map((l) => l.slice(9)).filter((w) => path.resolve(w) !== path.resolve(project)) : [];
+  for (const w of others) collect(local(w), w);
+  const top = found.sort((a, b) => b.n - a.n)[0] ?? null;
+  return { n: (top?.n ?? 0) + 1, top, branches: branches.length, worktrees: others.length, git: refs.status === 0 };
+}
+
 /** The lessons of a project (.ritual/lessons/<group>.md): same format, prefixed ids, no index. */
 export function checkProject(project, language = ORIGINAL) {
   const findings = [];
@@ -652,6 +673,15 @@ export function selftest() {
       git("worktree", "add", "-q", other, "-b", "third");
       writeFileSync(path.join(other, ".ritual", "lessons", "git-and-process.md"), `# Git\n\n${["P-1", "P-2", "P-7"].map((id) => LESSON(id, `Lesson ${id}`)).join("\n")}`);
       if (nextId(repo).id !== "P-8") failures.push(`--next-id should see the P-7 not yet saved in another worktree and give P-8, and gave ${nextId(repo).id}`);
+      // --next-candidate: the same for the rows of candidates.md (two branches once both took «50» for different candidates).
+      const cand = (dir, ns) => writeFileSync(path.join(dir, ".ritual", "candidates.md"), `# Candidates\n\n| # | What it would check | Lesson | Status | Date |\n|---|---|---|---|---|\n${ns.map((n) => `| ${n} | check ${n} | 1 | open | 2026-12-10 |`).join("\n")}\n`);
+      cand(repo, [1, 2]);
+      if (nextCandidate(repo).n !== 3) failures.push(`--next-candidate with rows 1 and 2 should give 3 and gave ${nextCandidate(repo).n}`);
+      git("add", "."); git("commit", "-q", "-m", "candidates");
+      git("switch", "-q", "other-branch"); cand(repo, [1, 2, 3, 4]); git("add", "."); git("commit", "-q", "-m", "4 in a branch"); git("switch", "-q", "main");
+      if (nextCandidate(repo).n !== 5) failures.push(`--next-candidate should see row 4 of another branch and give 5, and gave ${nextCandidate(repo).n}`);
+      cand(other, [1, 9]);
+      if (nextCandidate(repo).n !== 10) failures.push(`--next-candidate should see row 9 not yet saved in another worktree and give 10, and gave ${nextCandidate(repo).n}`);
       git("worktree", "remove", "--force", other);
     }
   } finally { rmSync(repo, { recursive: true, force: true }); rmSync(other, { recursive: true, force: true }); }
@@ -688,6 +718,13 @@ if (isMain(import.meta.url)) {
     const project = path.resolve(args[n + 1] && !args[n + 1].startsWith("--") ? args[n + 1] : process.env.CLAUDE_PROJECT_DIR ?? process.cwd());
     const r = nextId(project);
     console.log(`✓ next free id: ${r.id}${r.top ? ` · highest in use: ${r.top.prefix}-${r.top.n} (${r.top.where})` : ""} · ${r.git ? `looked in ${r.branches} branch(es) and ${r.worktrees} other worktree(s)` : "no git here: looked only in this folder"}`);
+    process.exit(0);
+  }
+  const c = args.indexOf("--next-candidate");
+  if (c >= 0) {
+    const project = path.resolve(args[c + 1] && !args[c + 1].startsWith("--") ? args[c + 1] : process.env.CLAUDE_PROJECT_DIR ?? process.cwd());
+    const r = nextCandidate(project);
+    console.log(`✓ next free candidate: ${r.n}${r.top ? ` · highest in use: ${r.top.n} (${r.top.where})` : ""} · ${r.git ? `looked in ${r.branches} branch(es) and ${r.worktrees} other worktree(s)` : "no git here: looked only in this folder"}`);
     process.exit(0);
   }
   const i = args.indexOf("--project");
