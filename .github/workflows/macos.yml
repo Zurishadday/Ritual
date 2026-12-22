@@ -1,0 +1,22 @@
+name: macos
+
+# macOS apart from the tests on every push (test.yml): GitHub's macOS machines are scarce, and a job waiting for one was
+# cancelled and turned each push red with no test failing. Once a day it covers what differs on macOS (case-insensitive
+# file names, paths); run it by hand from the Actions tab, or with `gh workflow run macos`.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    name: macos-latest · Node 24
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm test
