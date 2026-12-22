@@ -150,14 +150,30 @@ O que vale quando você salva, fecha, passa adiante ou coordena: commits, estado
 
 ### 92. O que o dono aprova na conversa vira tarefa escrita no mesmo dia
 
-`from: 6bbf2b39` · `by: ai`
+`from: 2ed94491` · `by: ai`
 
-**A ideia.** Quando o dono diz sim a algo para construir (uma demonstração, uma maquete, “sim, assim”, com que frequência cada peça deve aparecer), isso é um acordo, não uma ideia de passagem. Se ele não é anotado como tarefa, com o que prova que ficou pronto, o trabalho escorrega para o que foi escrito, e o acordo se perde sem que ninguém decida largá-lo.
+**A ideia.** Quando o dono diz sim a algo para construir (uma demonstração, uma maquete, “sim, assim”, com que frequência cada peça deve aparecer), isso é um acordo, não uma ideia de passagem. Se ele não é anotado como tarefa, com o que prova que ficou pronto, o trabalho escorrega para o que foi escrito, e o acordo se perde sem que ninguém decida largá-lo. Um documento aprovado (um programa de curso, um plano, um padrão de produção) também é esse tipo de acordo, em qualquer dia em que tenha sido aprovado.
 
 **Exemplo.** Numa rodada, o dono aprovou, por meio de demonstrações clicáveis, cinco redesenhos de tipos de exercício existentes em um curso (uma pergunta de múltipla escolha feita por um personagem que reage, uma previsão mostrada em cartões grandes com uma ficha, um exercício de ordenação como um baralho de cartas, um arrastar-para-caixas mais visual, e um “?” com um exemplo de como se joga cada jogo), e combinou que o exercício de previsão apareceria em só uma aula do curso a cada três. O briefing escrito cobria apenas encurtar as aulas do curso e os jogos novos. 140 aulas foram encurtadas e publicadas, e o dono encontrou os exercícios antigos em produção: nenhum dos cinco redesenhos foi feito, e o exercício de previsão estava em 81 lugares.
 
-**Pergunta detectora.** O que o dono disse sim nesta conversa, e onde cada coisa está anotada como tarefa? Antes de fechar ou publicar: cada uma está feita, ou marcada como pendente?
+**Outro exemplo.** Perguntado sobre o que vinha depois num curso, a resposta saiu do registro de progresso: aprovar vídeos, tirar fotos, publicar. O programa aprovado onze dias antes terminava com um módulo de busca de emprego que nunca foi feito, e o padrão de produção exigia uma leitura guiada em cada aula, e só 2 de 88 aulas tinham. A pessoa dona precisou perguntar duas vezes para isso aparecer.
 
-**Sinal de alerta.** Um briefing ou registro de progresso que não cita algo que o dono aprovou · um “pronto” conferido só contra o briefing escrito, e não contra a conversa.
+**Pergunta detectora.** O que o dono disse sim nesta conversa, e onde cada coisa está anotada como tarefa? Antes de fechar ou publicar: cada uma está feita, ou marcada como pendente? Perguntado sobre o que vem depois: contei o que existe em cada documento aprovado, ou li só o registro?
 
-**O que fazer.** No dia em que o dono aprova algo para construir, escreva isso no registro de progresso como tarefa, com a propriedade que prova que ficou pronto (“checkout: uma página, cartão salvo primeiro; pronto quando parecer com a maquete aprovada no endereço real”, ver a lição 86). Um briefing para quem constrói carrega cada uma dessas tarefas (ver a lição 70). Antes de publicar, percorra os acordos da conversa um a um, a partir da conversa e não da memória (ver a lição 8), e marque cada um como feito, pendente ou abandonado pelo dono. Um item escrito que ficou desatualizado é a lição 35; o que uma aprovação cobre é a lição 76.
+**Sinal de alerta.** Um briefing ou registro de progresso que não cita algo que o dono aprovou · um “pronto” conferido só contra o briefing escrito, e não contra a conversa. · Um “o que vem depois” que cita só os itens pendentes da pessoa dona.
+
+**O que fazer.** No dia em que o dono aprova algo para construir, escreva isso no registro de progresso como tarefa, com a propriedade que prova que ficou pronto (“checkout: uma página, cartão salvo primeiro; pronto quando parecer com a maquete aprovada no endereço real”, ver a lição 86). Um briefing para quem constrói carrega cada uma dessas tarefas (ver a lição 70). Antes de publicar, percorra os acordos da conversa um a um, a partir da conversa e não da memória (ver a lição 8), e marque cada um como feito, pendente ou abandonado pelo dono. Um item escrito que ficou desatualizado é a lição 35; o que uma aprovação cobre é a lição 76. Perguntado sobre o que vem depois, liste as peças de cada documento aprovado e conte quantas existem hoje; o que faltar vai primeiro na resposta, com a data em que foi aprovado.
+
+### 100. O deploy envia só o que a pasta de build tem: arquivos fora do git precisam de envio e verificação próprios
+
+`from: 795610c8` · `by: ai`
+
+**A ideia.** Um deploy empacota o que houver na pasta de onde roda. Arquivos mantidos fora do git (vídeos, áudios, imagens geradas, dados) ficam numa máquina e têm um caminho de envio próprio. Se ninguém os envia e confere no site no ar, o site vai sem eles, e ninguém percebe até que um usuário perceba.
+
+**Exemplo.** Um curso foi publicado, e a pessoa dona confirmou “sim, estou vendo” abrindo as páginas. Os 64 vídeos existiam só na pasta de um branch: nunca foram enviados para o armazenamento de vídeo, e o deploy foi empacotado em outra pasta que não os tinha. Todo vídeo mostrava um aviso de “em breve”, e alguém de fora criticou o curso sem ter visto nenhum deles.
+
+**Pergunta detectora.** O que o usuário vê que não está no git (vídeos, áudios, imagens geradas, dados)? A pasta que empacota o deploy tem cada um desses arquivos, e abri um de cada tipo no site no ar, ou só vi as páginas carregarem?
+
+**Sinal de alerta.** “Está no ar” dito porque as rotas respondem 200, sem ter tocado um vídeo nem aberto um arquivo dos tipos que não estão no git.
+
+**O que fazer.** Antes de publicar, liste o que não está no git, qual pasta o guarda e o comando que o envia, e confirme que a pasta que empacota tem esses arquivos (ver as lições 47 e 79). Depois de publicar, abra uma página de cada tipo novo no site no ar e confirme que o recurso carrega, e não o aviso (ver as lições 18 e 86). Se algo não foi enviado, diga isso na mesma mensagem que diz que está no ar. Um aviso na etapa de empacotamento que lista páginas publicadas cujo recurso está faltando pega isso antes de alguém ver.

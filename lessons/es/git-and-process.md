@@ -150,14 +150,30 @@ Lo que aplica cuando guardas, cierras, entregas o coordinas: commits, estados, p
 
 ### 92. Lo que el dueño aprueba en la conversación se anota como tarea el mismo día
 
-`from: 6bbf2b39` · `by: ai`
+`from: 2ed94491` · `by: ai`
 
-**La idea.** Cuando el dueño dice que sí a algo para construir (una demo, un boceto, «sí, así», con qué frecuencia debe aparecer cada pieza), eso es un acuerdo, no una idea de paso. Si no se anota como tarea, con lo que demuestra que está terminada, el trabajo se desvía hacia lo que quedó escrito y el acuerdo se pierde sin que nadie decida soltarlo.
+**La idea.** Cuando el dueño dice que sí a algo para construir (una demo, un boceto, «sí, así», con qué frecuencia debe aparecer cada pieza), eso es un acuerdo, no una idea de paso. Si no se anota como tarea, con lo que demuestra que está terminada, el trabajo se desvía hacia lo que quedó escrito y el acuerdo se pierde sin que nadie decida soltarlo. Un documento aprobado (un temario, un plan, un estándar de producción) también es un acuerdo, sin importar el día en que se aprobó.
 
 **Ejemplo.** En una ronda, el dueño aprobó con demos clicables cinco rediseños de ejercicios que ya existían en un curso (una pregunta de opción múltiple que hace un personaje que reacciona, una predicción mostrada como tarjetas grandes con una ficha, un ejercicio de ordenar como mazo de cartas, un arrastrar a cajas más visual, y un «?» con un ejemplo de cómo se juega cada juego), y acordó que el ejercicio de predicción apareciera en solo una lección de cada tres del curso. El brief escrito solo cubría acortar las lecciones del curso y los juegos nuevos. Se acortaron y publicaron 140 lecciones del curso, y el dueño encontró los ejercicios viejos en producción: ninguno de los cinco rediseños se construyó, y el ejercicio de predicción estaba en 81 lugares.
 
-**Pregunta detectora.** ¿A qué le dijo que sí el dueño en esta conversación, y dónde está anotado cada uno como tarea? Antes de cerrar o publicar: ¿está hecho cada uno, o dicho como pendiente?
+**Otro ejemplo.** Al preguntar qué seguía en un curso, la respuesta salió del registro de avance: aprobar videos, tomar fotos, publicar. El temario aprobado once días antes terminaba con un módulo de búsqueda de empleo que nunca se construyó, y el estándar de producción exigía una lectura guiada en cada lección, que solo 2 de 88 tenían. Quien aprobó tuvo que preguntar dos veces para que salieran.
 
-**Señal de alarma.** Un brief o un registro de avance que no nombra algo que el dueño aprobó · un «hecho» verificado solo contra el brief escrito, no contra la conversación.
+**Pregunta detectora.** ¿A qué le dijo que sí el dueño en esta conversación, y dónde está anotado cada uno como tarea? Antes de cerrar o publicar: ¿está hecho cada uno, o dicho como pendiente? Si preguntan qué sigue: ¿conté lo que existe contra cada documento aprobado, o solo leí el registro?
 
-**Qué hacer.** El día que el dueño aprueba algo para construir, anótalo en el registro de avance como tarea, con la propiedad que lo demuestra terminado («página de pago: un solo paso, primero la tarjeta guardada; listo cuando se vea como el boceto aprobado en la dirección real», ver la lección 86). Un brief para quien construye lleva cada una de esas tareas (ver la lección 70). Antes de publicar, repasa uno por uno los acuerdos de la conversación, desde la conversación y no de memoria (ver la lección 8), y marca cada uno como hecho, pendiente o descartado por el dueño. Un ítem escrito que quedó viejo es la lección 35; lo que cubre una aprobación es la lección 76.
+**Señal de alarma.** Un brief o un registro de avance que no nombra algo que el dueño aprobó · un «hecho» verificado solo contra el brief escrito, no contra la conversación · un «qué sigue» que solo nombra los pendientes de quien aprueba.
+
+**Qué hacer.** El día que el dueño aprueba algo para construir, anótalo en el registro de avance como tarea, con la propiedad que lo demuestra terminado («página de pago: un solo paso, primero la tarjeta guardada; listo cuando se vea como el boceto aprobado en la dirección real», ver la lección 86). Un brief para quien construye lleva cada una de esas tareas (ver la lección 70). Antes de publicar, repasa uno por uno los acuerdos de la conversación, desde la conversación y no de memoria (ver la lección 8), y marca cada uno como hecho, pendiente o descartado por el dueño. Un ítem escrito que quedó viejo es la lección 35; lo que cubre una aprobación es la lección 76. Si preguntan qué sigue, enumera las piezas de cada documento aprobado y cuenta cuántas existen hoy; lo que falte va primero en la respuesta, con la fecha en que se aprobó.
+
+### 100. Desplegar sube solo lo que hay en la carpeta de compilación: los archivos fuera de git necesitan su propia subida y comprobación
+
+`from: 795610c8` · `by: ai`
+
+**La idea.** Un despliegue empaqueta lo que haya en la carpeta desde la que corre. Los archivos que se guardan fuera de git (videos, audios, imágenes generadas, datos) viven en una sola máquina y tienen su propia ruta de subida. Si nadie los sube ni los comprueba en el sitio en vivo, el sitio sale sin ellos y nadie lo nota hasta que lo nota un usuario.
+
+**Ejemplo.** Se desplegó un curso y la persona que lo encargó confirmó «sí, lo veo» al abrir sus páginas. Sus 64 videos vivían solo en la carpeta de una rama: nunca se subieron al almacenamiento de videos, y el despliegue se empaquetó desde otra carpeta que no los tenía. Cada video mostraba un marcador de «próximamente», y una persona revisora externa criticó el curso sin haber visto ninguno.
+
+**Pregunta detectora.** ¿Qué ve el usuario que no está en git (videos, audios, imágenes generadas, datos)? ¿La carpeta que empaqueta el despliegue tiene cada uno de esos archivos, y abrí uno de cada tipo en el sitio en vivo, o solo vi cargar las páginas?
+
+**Señal de alarma.** «Ya está en vivo» dicho porque las rutas responden 200, sin haber reproducido un video ni abierto un archivo de los tipos que no están en git.
+
+**Qué hacer.** Antes de desplegar, enlista lo que no está en git, qué carpeta lo guarda y el comando que lo sube, y asegúrate de que la carpeta que empaqueta tenga esos archivos (ver las lecciones 47 y 79). Después de desplegar, abre una página de cada tipo nuevo en el sitio en vivo y confirma que el recurso carga, no el marcador (ver las lecciones 18 y 86). Si algo no se subió, dilo en el mismo mensaje que dice que ya está en vivo. Una advertencia en el paso de empaquetado que liste las páginas publicadas cuyo recurso falta lo atrapa antes de que alguien lo vea.

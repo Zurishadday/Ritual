@@ -4,7 +4,7 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 ### 27. Desconfie do instrumento antes de desconfiar do sistema
 
-`from: 9369276d` · `by: ai`
+`from: 2de081bf` · `by: ai`
 
 **A ideia.** Se um número não mudou quando devia, ou mudou justo enquanto você olhava, desconfie nesta ordem: o cache, outro processo escrevendo na mesma tabela, a ferramenta pela qual você está olhando, e só no fim o próprio sistema.
 
@@ -18,11 +18,13 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 
 **Um quinto exemplo.** Na manhã seguinte a uma cadeia de build interrompida no meio, todo build falhava com “module not found” sobre fontes baixadas, o que parecia problema de rede. 3 execuções foram perdidas até que a pasta de cache do build fosse renomeada e tudo compilasse de novo: a interrupção a tinha deixado pela metade.
 
-**Pergunta detectora.** Estou olhando o sistema, ou um cache, uma cópia, ou uma ferramenta que guardou um retrato antigo dele ou o alterou pelo caminho? O que eu interrompi no meio, logo antes de isso começar a falhar?
+**Um sexto exemplo.** Uma pessoa enviou uma captura de tela com “Passo 3 de 7” e o botão Próximo desabilitado. No servidor local, essa lição tinha 8 passos e o Próximo estava habilitado, e a resposta foi “recarregue, sua aba está desatualizada”. A pessoa acabara de abrir a página. A captura não tinha o banner de “modo de revisão” que o servidor local sempre mostra: era o site publicado, dois dias atrasado. O instrumento com defeito era a cópia contra a qual o resultado foi conferido.
 
-**Sinal de alerta.** “Já corrigi e continua igual” · “desta vez eu digitei certo, de verdade.” · “Acabei de publicar, posso verificar agora.”
+**Pergunta detectora.** Estou olhando o sistema, ou um cache, uma cópia, ou uma ferramenta que guardou um retrato antigo dele ou o alterou pelo caminho? O que eu interrompi no meio, logo antes de isso começar a falhar? A captura de alguém: qual marca nela indica de qual cópia ela é, e a minha é essa mesma cópia?
 
-**O que fazer.** Tire uma segunda foto alguns minutos depois, antes de declarar um desastre. Se um instrumento já te enganou do mesmo jeito, troque-o em vez de continuar olhando por ele: um erro repetido não é azar, é a ferramenta errada. Um console que transforma `\n` ou `\\` pelo caminho não serve para passar código a ele: o código vai num arquivo, escrito com uma ferramenta que não o toca, e roda a partir dali. E qualquer coisa mecânica (um comando que já falhou três vezes) é bloqueada por uma proteção, e não lembrada. Antes de medir um servidor, confira qual processo ocupa a porta dele. Antes de ler o histórico de uma cópia, confira se ela é rasa (`git rev-parse --is-shallow-repository`), e se for, pergunte ao remoto. Depois de um deploy, espere até o site servir uma marca que só esta versão tem (uma classe, um texto, um parâmetro `?v=`), em um laço com limite de tentativas, antes de medir. Depois de interromper um build, afaste o cache dele para o lado antes da próxima execução (ele pode ser refeito); diante de um erro estranho de build, compare a hora do cache com a última vez em que algo foi interrompido.
+**Sinal de alerta.** “Já corrigi e continua igual” · “desta vez eu digitei certo, de verdade.” · “Acabei de publicar, posso verificar agora.” · “Sua aba está desatualizada” ou “na minha máquina funciona”, ditos sem comparar uma marca da captura com a minha cópia.
+
+**O que fazer.** Tire uma segunda foto alguns minutos depois, antes de declarar um desastre. Se um instrumento já te enganou do mesmo jeito, troque-o em vez de continuar olhando por ele: um erro repetido não é azar, é a ferramenta errada. Um console que transforma `\n` ou `\\` pelo caminho não serve para passar código a ele: o código vai num arquivo, escrito com uma ferramenta que não o toca, e roda a partir dali. E qualquer coisa mecânica (um comando que já falhou três vezes) é bloqueada por uma proteção, e não lembrada. Antes de medir um servidor, confira qual processo ocupa a porta dele. Antes de ler o histórico de uma cópia, confira se ela é rasa (`git rev-parse --is-shallow-repository`), e se for, pergunte ao remoto. Depois de um deploy, espere até o site servir uma marca que só esta versão tem (uma classe, um texto, um parâmetro `?v=`), em um laço com limite de tentativas, antes de medir. Depois de interromper um build, afaste o cache dele para o lado antes da próxima execução (ele pode ser refeito); diante de um erro estranho de build, compare a hora do cache com a última vez em que algo foi interrompido. Quando alguém manda a captura de uma falha, procure nela o que distingue as cópias (o endereço, um aviso de ambiente, a versão, uma contagem que mudou recentemente); se nada distinguir, peça o endereço antes de diagnosticar, e diga qual cópia a pessoa vê e o que cada cópia tem (ver as lições 8 e 86). O relato de uma ferramenta de que uma ação deu certo é a lição 97.
 
 ### 29. Confira o comando antes de entregá-lo a alguém
 
@@ -187,3 +189,31 @@ O que vale quando você roda comandos, servidores, testes ou capturas, e quando 
 **Sinal de alerta.** Um arquivo que você “acabou de criar” some depois de um `rm` ou `mv` com um nome parecido.
 
 **O que fazer.** Use nomes que diferem por mais que maiúsculas e minúsculas, ou imprima a saída direto em vez de salvá-la. Se um arquivo sumiu depois de um apagamento, verifique primeiro se o nome dele diferia só em maiúsculas e minúsculas. Uma diferença entre máquinas, maiúsculas incluídas, é a lição 55; duas coisas sob um mesmo nome, o erro inverso, é a lição 2.
+
+### 96. Uma execução que passa do turno precisa de máquina acordada e de um sinal de que avança
+
+`from: 1b96031b` · `by: ai`
+
+**A ideia.** Uma tarefa que passa do turno (uma hora de testes, uma renderização, um download grande) depende de a máquina continuar acordada e de o processo que a lançou continuar vivo. Se a máquina suspende, a tarefa não falha nem avisa: simplesmente fica parada, e a notificação de “terminou” nunca chega. Ficar esperando ser avisado não é acompanhar.
+
+**Exemplo.** Uma suíte de testes de navegador, com duração de uma hora, foi iniciada em segundo plano num notebook à noite, sem nada que mantivesse a máquina acordada. Na manhã seguinte, o arquivo de saída ainda tinha a hora de início, 18 horas antes, e nada tinha sido escrito desde então; ninguém percebeu até a pessoa perguntar “já terminou?”. Não se verificou se o notebook dormiu ou se a execução morreu junto com o processo pai (lição 69): de qualquer jeito, nada mostrava que ela estava avançando.
+
+**Pergunta detectora.** Esta execução vai passar do meu turno? O que a mantém acordada enquanto isso, e como vou vê-la avançando (um arquivo crescendo, uma hora de modificação), em vez de esperar ser avisado?
+
+**Sinal de alerta.** “Ainda está rodando” sem ter olhado quando foi a última escrita · uma tarefa de uma hora sem notícia no dia seguinte.
+
+**O que fazer.** Antes de iniciá-la, peça para a máquina ficar acordada (a opção de manter ativo do host, ou a configuração do sistema operacional). Se a execução só escreve o resultado no fim, faça-a deixar também um sinal de progresso. Antes de dizer que ainda está rodando, confira a hora da última escrita e se o processo está vivo (ver as lições 38 e 62); uma notificação que deveria disparar sozinha é a lição 25.
+
+### 97. O “clicado” de uma ferramenta não é o estado da página: leia a escolha de volta antes do passo que não se desfaz
+
+`from: 1e2408ac` · `by: ai`
+
+**A ideia.** Quando a automação escolhe uma opção num menu, o clique pode não ser aplicado (o menu fechou, o elemento mudou) enquanto a ferramenta ainda informa sucesso. Se o passo seguinte é difícil de desfazer, leia na página o que de fato está selecionado antes de dar esse passo.
+
+**Exemplo.** Ao criar um repositório de testes, a automação escolheu “Privado” no menu de visibilidade, e a ferramenta informou o clique como feito; a página ainda dizia “Público”. Foi percebido só porque uma captura de tela foi conferida antes de apertar o botão de criar; mais um clique e o repositório ficaria público.
+
+**Pergunta detectora.** Antes deste clique que cria, publica, apaga ou envia algo, eu li na própria página (e não no relatório do clique) que a opção que escolhi é a que está selecionada agora?
+
+**Sinal de alerta.** “Clicou no elemento” tomado como prova de que a opção mudou · escolher e confirmar no mesmo lote de ações.
+
+**O que fazer.** Separe a escolha da confirmação: escolha, leia de volta o valor selecionado na página (texto ou captura de tela), e só então confirme. Se não mudou, abra o menu de novo e escolha outra vez. Fora do navegador vale o mesmo: uma API que responde 200 a uma configuração pode tê-la ignorado, então leia a configuração de volta antes do passo que depende dela. Pedir a aprovação da pessoa antes de um passo difícil de desfazer é a lição 30; desconfiar da ferramenta pela qual você olha é a lição 27.

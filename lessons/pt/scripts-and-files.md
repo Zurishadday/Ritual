@@ -130,17 +130,19 @@ O que vale quando um programa escreve, gera, transforma ou move arquivos e dados
 
 ### 48. Se um arquivo vem de um gerador, a correção vai no gerador
 
-`from: 17fcef8c` · `by: ai`
+`from: 3a8eb6fe` · `by: ai`
 
 **A ideia.** Quando um arquivo é montado por um script ou a partir de outras peças, o arquivo é uma saída, não o original. Qualquer coisa corrigida diretamente nele se perde na próxima geração, sem aviso.
 
 **Exemplo.** Uma nota foi montada a partir das seções que cada pessoa entregou. Três linhas foram corrigidas direto na nota, e quando ela foi reconstruída a partir das entregas, as três linhas antigas voltaram. Em outra peça, um revisor corrigiu à mão o texto alternativo de uma página que vinha de um template; o autor regenerou a página, e a correção desapareceu.
 
-**Pergunta detectora.** Este arquivo é escrito por outra coisa (um script, um template, uma montagem de partes)? Se eu regenerar, minha mudança continua lá?
+**Outro exemplo.** Agentes que aplicavam uma revisão visual editaram à mão nove imagens desenhadas por scripts. Três dias depois, outros agentes rodaram esses scripts para aplicar novas sugestões, e as nove imagens voltaram ao estado anterior à correção; os agentes relataram “o script já tinha a correção”, o que era falso.
 
-**Sinal de alerta.** “Corrigi direto no arquivo” · “acabei de regenerar”.
+**Pergunta detectora.** Este arquivo é escrito por outra coisa (um script, um template, uma montagem de partes)? Se eu regenerar, minha mudança continua lá? Quando eu passo isso a um agente, o briefing diz que a correção vai no gerador? Quando o trabalho volta, algum arquivo regenerado voltou a uma versão commitada anterior?
 
-**O que fazer.** Antes de corrigir um arquivo, descubra de onde ele vem. Corrija a fonte (o template, o script, a entrega) e regenere; se for preciso corrigir a saída, corrija a fonte também no mesmo passo. Quem revisa uma saída gerada diz o que mudou para que a mudança seja levada para a fonte. E antes de reconstruir um arquivo a partir das suas fontes, compare-o com o que vai sair: tudo o que for diferente é uma correção que se perderia.
+**Sinal de alerta.** “Corrigi direto no arquivo” · “acabei de regenerar”. · “O gerador já tinha a correção” · Regenerar arquivos alterados que não estavam na lista.
+
+**O que fazer.** Antes de corrigir um arquivo, descubra de onde ele vem. Corrija a fonte (o template, o script, a entrega) e regenere; se for preciso corrigir a saída, corrija a fonte também no mesmo passo. Quem revisa uma saída gerada diz o que mudou para que a mudança seja levada para a fonte. E antes de reconstruir um arquivo a partir das suas fontes, compare-o com o que vai sair: tudo o que for diferente é uma correção que se perderia. Um briefing que entrega a um agente a correção de um arquivo gerado diz para corrigir o gerador, rodá-lo de novo e mostrar que a saída só difere no que o gerador carimba (uma data). Quando o trabalho volta, compare cada arquivo regenerado com o último commit: um que bate com a versão de antes da correção é uma correção perdida (ver as lições 22 e 70).
 
 ### 56. Uma atualização incremental não é uma reconstrução: leia o que ela descarta
 

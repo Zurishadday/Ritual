@@ -19,6 +19,8 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **64.** [Ancrer un concept dans ce que le lecteur a déjà vécu, pas dans la façon dont il se calcule](writing-and-docs.md#64-ancrer-un-concept-dans-ce-que-le-lecteur-a-déjà-vécu-pas-dans-la-façon-dont-il-se-calcule)
 - **81.** [Chaque pièce se lit seule : relire dans l'unité que vit l'utilisateur](writing-and-docs.md#81-chaque-pièce-se-lit-seule--relire-dans-lunité-que-vit-lutilisateur)
 - **86.** [En montrant l'avancement, séparez ce qui peut être utilisé de ce qui n'est qu'écrit](writing-and-docs.md#86-en-montrant-lavancement-séparez-ce-qui-peut-être-utilisé-de-ce-qui-nest-quécrit)
+- **98.** [Montrer un concept n'est pas l'expliquer : chaque concept central reçoit son vrai nom, sa définition et son moment d'emploi](writing-and-docs.md#98-montrer-un-concept-nest-pas-lexpliquer--chaque-concept-central-reçoit-son-vrai-nom-sa-définition-et-son-moment-demploi)
+- **99.** [Ce que montre l'écran, la voix ne le lit pas à voix haute : elle dit ce que cela signifie](writing-and-docs.md#99-ce-que-montre-lécran-la-voix-ne-le-lit-pas-à-voix-haute--elle-dit-ce-que-cela-signifie)
 - **AI-1.** [Si vous restreignez l'endroit où le modèle peut écrire, il écrit là où vous le laissez](writing-and-docs.md#ai-1-si-vous-restreignez-lendroit-où-le-modèle-peut-écrire-il-écrit-là-où-vous-le-laissez)
 - **AI-2.** [Une règle écrite en liste de contrôle s'exécute comme une liste, même après que l'autre personne a répondu](writing-and-docs.md#ai-2-une-règle-écrite-en-liste-de-contrôle-sexécute-comme-une-liste-même-après-que-lautre-personne-a-répondu)
 - **AI-4.** [Les consignes d'un modèle ne portent pas leur propre journal des modifications](writing-and-docs.md#ai-4-les-consignes-dun-modèle-ne-portent-pas-leur-propre-journal-des-modifications)
@@ -123,6 +125,8 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **82.** [Un outil qui vide son dossier au démarrage emporte ce que d'autres y ont enregistré](console-and-tools.md#82-un-outil-qui-vide-son-dossier-au-démarrage-emporte-ce-que-dautres-y-ont-enregistré)
 - **83.** [Un programme lancé depuis du code avec son entrée restée ouverte peut attendre une entrée qui n'arrive jamais](console-and-tools.md#83-un-programme-lancé-depuis-du-code-avec-son-entrée-restée-ouverte-peut-attendre-une-entrée-qui-narrive-jamais)
 - **88.** [Sous Windows et macOS, « AR.txt » et « ar.txt » sont le même fichier](console-and-tools.md#88-sous-windows-et-macos--artxt--et--artxt--sont-le-même-fichier)
+- **96.** [Une exécution qui dépasse le tour a besoin d'une machine éveillée et d'un signe qu'elle avance](console-and-tools.md#96-une-exécution-qui-dépasse-le-tour-a-besoin-dune-machine-éveillée-et-dun-signe-quelle-avance)
+- **97.** [Le « cliqué » d'un outil n'est pas l'état de la page : relisez le choix avant l'étape qui ne peut pas se défaire](console-and-tools.md#97-le--cliqué--dun-outil-nest-pas-létat-de-la-page--relisez-le-choix-avant-létape-qui-ne-peut-pas-se-défaire)
 
 ## Git et processus
 
@@ -136,3 +140,4 @@ Traduites de l'anglais. Celles marquées `by: ai` ont été traduites par une IA
 - **70.** [Une demande ouverte dérive vers ce qui est le plus facile à critiquer : le but et le périmètre vont dans la consigne](git-and-process.md#70-une-demande-ouverte-dérive-vers-ce-qui-est-le-plus-facile-à-critiquer--le-but-et-le-périmètre-vont-dans-la-consigne)
 - **76.** [Une approbation vaut pour la pièce pour laquelle elle a été donnée](git-and-process.md#76-une-approbation-vaut-pour-la-pièce-pour-laquelle-elle-a-été-donnée)
 - **92.** [Ce que le responsable approuve dans la conversation est noté comme tâche le jour même](git-and-process.md#92-ce-que-le-responsable-approuve-dans-la-conversation-est-noté-comme-tâche-le-jour-même)
+- **100.** [Un déploiement n'embarque que ce que contient le dossier de build : les fichiers hors git ont leur propre envoi et leur propre contrôle](git-and-process.md#100-un-déploiement-nembarque-que-ce-que-contient-le-dossier-de-build--les-fichiers-hors-git-ont-leur-propre-envoi-et-leur-propre-contrôle)

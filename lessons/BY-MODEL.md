@@ -10,7 +10,7 @@ Saw a lesson's mistake happen with your model? Type `/ritual share <number>` in 
 
 | Model | Born with it | Seen again | Lessons |
 |---|---:|---:|---|
-| `claude-opus-5-5` | 52 | 29 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
+| `claude-opus-5-5` | 57 | 29 | 1, 2, 2, 6, 9, 11, 12, 13, 13, 27, 27, 29, 30, 32, 36, 38, 41, 44, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, AI-1, AI-2, AI-3, AI-4, EDU-1, EDU-1, EDU-2, EDU-4, EDU-5, EDU-5, VIDEO-1, VIDEO-2, VIDEO-3 |
 | `~opus` | 46 | 5 | 1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 13, 14, 15, 16, 16, 17, 18, 19, 20, 21, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 50, 51, EDU-1, EDU-2, EDU-3, EDU-4 |
 | `claude-sonnet-5-5` | 5 | 6 | 19, 29, 41, 45, 46, 49, WEB-1, WEB-2, WEB-3, WEB-4, WEB-5 |
 | `~sonnet` | 9 | 0 | 41, 42, 43, 44, 45, 46, 47, 48, 49 |
@@ -145,6 +145,11 @@ The most general mistakes: different models made them.
 | [93. A new piece is seen working at its first use, before it is copied to a second place](en/tests-and-checks.md#93-a-new-piece-is-seen-working-at-its-first-use-before-it-is-copied-to-a-second-place) | `claude-opus-5-5` 2026-12 |
 | [94. Requested help opens beside what it explains, never over it](en/interface-and-design.md#94-requested-help-opens-beside-what-it-explains-never-over-it) | `claude-opus-5-5` 2026-12 |
 | [95. A piece that works is not yet a piece its user understands: use it as they do](en/tests-and-checks.md#95-a-piece-that-works-is-not-yet-a-piece-its-user-understands-use-it-as-they-do) | `claude-opus-5-5` 2026-12 |
+| [96. A run that outlasts the turn needs the machine awake and a sign that it advances](en/console-and-tools.md#96-a-run-that-outlasts-the-turn-needs-the-machine-awake-and-a-sign-that-it-advances) | `claude-opus-5-5` 2026-12 |
+| [97. A tool's "clicked" is not the page's state: read the choice back before the step that can't be undone](en/console-and-tools.md#97-a-tools-clicked-is-not-the-pages-state-read-the-choice-back-before-the-step-that-cant-be-undone) | `claude-opus-5-5` 2026-12 |
+| [98. Showing a concept is not explaining it: each central one gets its real name, its definition and when to use it](en/writing-and-docs.md#98-showing-a-concept-is-not-explaining-it-each-central-one-gets-its-real-name-its-definition-and-when-to-use-it) | `claude-opus-5-5` 2026-12 |
+| [99. What the screen shows, the voice does not read aloud: it says what it means](en/writing-and-docs.md#99-what-the-screen-shows-the-voice-does-not-read-aloud-it-says-what-it-means) | `claude-opus-5-5` 2026-12 |
+| [100. Deploying ships only what the build folder has: files outside git need their own upload and check](en/git-and-process.md#100-deploying-ships-only-what-the-build-folder-has-files-outside-git-need-their-own-upload-and-check) | `claude-opus-5-5` 2026-12 |
 | [AI-1. If you restrict where the model may write, it writes wherever you let it](en/writing-and-docs.md#ai-1-if-you-restrict-where-the-model-may-write-it-writes-wherever-you-let-it) | `claude-opus-5-5` 2026-10 |
 | [AI-2. A rule written as a checklist gets executed as a checklist, even after the other person answered](en/writing-and-docs.md#ai-2-a-rule-written-as-a-checklist-gets-executed-as-a-checklist-even-after-the-other-person-answered) | `claude-opus-5-5` 2026-10 |
 | [AI-3. A fine-tuned model also learns the edges and the background of its examples](en/numbers-and-data.md#ai-3-a-fine-tuned-model-also-learns-the-edges-and-the-background-of-its-examples) | `claude-opus-5-5` 2026-10 |

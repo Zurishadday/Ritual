@@ -4,7 +4,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 11. Retirer un graphique ne retire pas l'affirmation qu'il faisait
 
-`from: 979d410a` · `by: ai`
+`from: cafdc80a` · `by: ai`
 
 **L'idée.** Si vous retirez quelque chose parce que la donnée n'était pas fiable, la même affirmation vit probablement encore dans d'autres textes, écrite avec d'autres mots.
 
@@ -22,7 +22,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Signal d'alarme.** « J'ai déjà retiré le graphique. » · « Les numéros sont les mêmes. » · « Cette option était déjà bien pensée, je ne fais que l'adapter. » · « Je la copie telle quelle, elle a déjà été relue. »
 
-**Que faire.** Cherchez par sujet, pas par identifiant. Les échos n'ont pas de nom de variable. Quand deux numérotations coexistent, citez avec un préfixe qui nomme la liste (« v2 #46 », « bibliothèque #46 »), et cherchez chaque citation de la plage modifiée dans chaque fichier, pas seulement dans celui que vous avez renuméroté (voir la leçon 8). Quand la base d'une proposition change, écrivez le nouveau prémisse en une ligne et, en dessous, chaque élément construit sur l'ancien avec « convient » ou « ne convient pas » ; ne recommandez que ceux qui conviennent, et reconstruisez les autres à partir du nouveau prémisse. Quand un contenu passe dans un autre support ou dans un ensemble nouveau, listez ce que l'ancien avait et que le nouveau n'a pas (l'audio, les étapes numérotées, les boutons, les modules laissés de côté), transformez cette liste en recherche sur chaque texte, et lancez-la sur ce qui a déjà été déplacé (voir la leçon 76).
+**Que faire.** Cherchez par sujet, pas par identifiant. Les échos n'ont pas de nom de variable. Quand deux numérotations coexistent, citez avec un préfixe qui nomme la liste (« v2 #46 », « bibliothèque #46 »), et cherchez chaque citation de la plage modifiée dans chaque fichier, pas seulement dans celui que vous avez renuméroté (voir la leçon 8). Quand la base d'une proposition change, écrivez le nouveau prémisse en une ligne et, en dessous, chaque élément construit sur l'ancien avec « convient » ou « ne convient pas » ; ne recommandez que ceux qui conviennent, et reconstruisez les autres à partir du nouveau prémisse. Quand un contenu passe dans un autre support ou dans un ensemble nouveau, listez ce que l'ancien avait et que le nouveau n'a pas (l'audio, les étapes numérotées, les boutons, les modules laissés de côté), transformez cette liste en recherche sur chaque texte, et lancez-la sur ce qui a déjà été déplacé (voir la leçon 76). Qui cite plus tard une décision depuis un texte que le changement a manqué relève de la leçon 42.
 
 ### 37. Documenter ce qui existe, pas ce que vous aimeriez qu'il existe
 
@@ -78,17 +78,19 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 42. Travailler sur la version actuelle
 
-`from: 2618ac78` · `by: ai`
+`from: 87c21750` · `by: ai`
 
-**L'idée.** Une relecture faite sur une ancienne copie fait réapparaître des erreurs déjà corrigées.
+**L'idée.** Une relecture faite sur une ancienne copie fait réapparaître des erreurs déjà corrigées. Il en va de même pour une décision : un texte qui énonce encore la précédente est, lui aussi, une copie périmée, et celui qui le cite affirme une chose fausse avec pleine assurance.
 
 **Exemple.** Une réorganisation du manuel a été faite sur une version datant de plusieurs semaines. Elle redisait que l'outil « s'ouvre par un double-clic », ce qui n'était plus vrai.
 
-**Question détectrice.** La version que je modifie, est-ce la plus récente ou celle que j'avais ouverte ?
+**Autre exemple.** En expliquant pourquoi des vidéos manquaient sur le site en ligne, l'agent a dit « elles vont chez le fournisseur de streaming, en phase 2 », d'après les instructions du projet et un commentaire de composant. Le plan technique disait depuis des semaines « stockage objet, pas le fournisseur de streaming », et le script d'envoi existait déjà. L'explication était fausse et a retardé la correction.
 
-**Signal d'alarme.** « J'ai cette version ouverte depuis hier. »
+**Question détectrice.** La version que je modifie, est-ce la plus récente ou celle que j'avais ouverte ? Une décision que je cite : le texte que j'ai lu en est-il le dernier énoncé, et le système lui correspond-il ?
 
-**Que faire.** Prenez la structure proposée par la relecture et versez-y le contenu le plus récent, et non l'inverse.
+**Signal d'alarme.** « J'ai cette version ouverte depuis hier. » · Une décision citée depuis un seul fichier, sans date.
+
+**Que faire.** Prenez la structure proposée par la relecture et versez-y le contenu le plus récent, et non l'inverse. Avant de citer une décision, cherchez chaque texte qui l'énonce (documents, instructions, commentaires de code), vérifiez lequel le système respecte (un script qui existe, la configuration en cours), citez celui-là avec sa date, et corrigez alors le texte périmé ou signalez-le à celui qui en est responsable (voir les leçons 9 et 11).
 
 ### 43. Relire du début à la fin après de nombreuses corrections
 
@@ -160,7 +162,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 58. Une consigne faite de plusieurs morceaux se voit avant d'être assemblée
 
-`from: 2875c4ef` · `by: ai`
+`from: a9b819ef` · `by: ai`
 
 **L'idée.** Quand ce que vous enseignez s'assemble à partir de plusieurs morceaux (une formule à cinq arguments, une commande avec plusieurs options), les dicter l'un après l'autre pendant qu'ils sont tapés fait perdre l'apprenant : il doit comprendre chaque morceau et l'assemblage en même temps. D'abord chaque morceau est montré en train de faire son travail dans les données, avec son nom et son sens bien visibles ; ensuite, il est assemblé.
 
@@ -170,13 +172,13 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Signal d'alarme.** « La voix nomme chaque argument au fur et à mesure qu'il apparaît. »
 
-**Que faire.** D'abord la question en mots. Ensuite chaque morceau montré dans les données, une couleur par morceau, avec son nom et ce qu'il signifie à côté. Puis le résultat calculé à la main. Seulement après, la consigne, construite par parties avec les mêmes couleurs et une pause entre les parties, la nouveauté en dernier. Ce n'est pas la même chose que la leçon 51 : ici chaque morceau peut déjà être connu, ce qui échoue, c'est l'ordre.
+**Que faire.** D'abord la question en mots. Ensuite chaque morceau montré dans les données, une couleur par morceau, avec son nom et ce qu'il signifie à côté. Puis le résultat calculé à la main. Seulement après, la consigne, construite par parties avec les mêmes couleurs et une pause entre les parties, la nouveauté en dernier. Ce n'est pas la même chose que la leçon 51 : ici chaque morceau peut déjà être connu, ce qui échoue, c'est l'ordre. Quelle voie porte le calcul, l'écran ou la voix, relève de la leçon 99.
 
 ### 64. Ancrer un concept dans ce que le lecteur a déjà vécu, pas dans la façon dont il se calcule
 
-`from: 8ff766c9` · `by: ai`
+`from: 176d3db0` · `by: ai`
 
-**L'idée.** Pour présenter un concept difficile à quelqu'un qui le découvre (un apprenant, un responsable qui lit un rapport, un utilisateur qui lit une info-bulle), ancrez l'intuition dans quelque chose que la personne a déjà vécu, en utilisant les vraies données du cas. La procédure qui le calcule (une simulation, un tirage au sort, la formule) vient après, ou jamais. La procédure est exacte pour quelqu'un qui comprend déjà le concept ; un débutant la vit comme un tour de passe-passe et cesse de faire confiance au résultat.
+**L'idée.** Pour présenter un concept difficile à quelqu'un qui le découvre (un apprenant, un responsable qui lit un rapport, un utilisateur qui lit une info-bulle), ancrez l'intuition dans quelque chose que la personne a déjà vécu, en utilisant les vraies données du cas. La procédure qui le calcule (une simulation, un tirage au sort, la formule) vient après, ou jamais (pour un lecteur qui rencontrera le concept ailleurs, son nom et sa définition viennent plus tard, mais ils ne sont jamais omis : voir la leçon 98). La procédure est exacte pour quelqu'un qui comprend déjà le concept ; un débutant la vit comme un tour de passe-passe et cesse de faire confiance au résultat.
 
 **Exemple.** Une leçon enseignait la p-value avec un test par permutation : mélanger les étiquettes des groupes des mêmes données 300 fois et compter combien de fois l'écart apparaît. Elle utilisait aussi un test bilatéral pour une question unilatérale (« est-ce que ça vend davantage ? »). Trois relecteurs l'ont approuvée au fil de plusieurs tours : elle était correcte et bien construite. Le responsable du cours l'a refusée, parce que personne ne fait de mélanges imaginaires. La version qui a fonctionné s'ouvrait sur les vraies journées de vente (une journée aussi forte était déjà arrivée ; une aussi forte n'était jamais arrivée), ajoutait une comparaison que tout le monde a vécue (croiser votre mère est normal si elle habite à un pâté de maisons), tirait le seuil des mêmes données, et utilisait une seule queue, parce que la vraie question ne regardait que vers le haut.
 
@@ -202,7 +204,7 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 ### 86. En montrant l'avancement, séparez ce qui peut être utilisé de ce qui n'est qu'écrit
 
-`from: 617f9b1c` · `by: ai`
+`from: 8969af22` · `by: ai`
 
 **L'idée.** « Terminé » ne veut pas dire la même chose pour celui qui construit et pour celui qui va utiliser. Si un point d'avancement mélange ce qui est écrit (plans, scripts, spécifications) avec ce qui est construit (ce qui s'ouvre et s'utilise), la personne croit voir quelque chose qui n'existe pas encore, et se perd quand elle ne le trouve pas.
 
@@ -214,7 +216,37 @@ Ce qui s'applique quand vous écrivez pour d'autres : documentation, manuels, te
 
 **Signal d'alarme.** « Les 16 sont terminés » · « c'est approuvé » sans dire sous quelle forme · montrer une ancienne version pour illustrer une nouvelle · « prêt » juste après une fusion de branche · une commande de déploiement sans nom d'environnement.
 
-**Que faire.** Dans chaque compte rendu d'avancement, une ligne par couche : ce qui est écrit, ce qui est construit et ce qui peut être utilisé, avec le lien vers ce qui peut être utilisé. Si une ancienne version est montrée pour donner une idée, dites-le avant de la montrer. Décrire un système tel qu'il fonctionne aujourd'hui est la leçon 37 ; un mot qui a deux sens est la leçon 2 ; le verbe qui distingue une intention d'une mesure est la leçon 19. Pour un site publié, « utilisable » veut dire vu en fonctionnement à l'adresse réelle : lisez l'environnement que le déploiement a affiché et demandez la page là-bas. Tout ce qui est moins que cela est « partiel », noté comme en attente le même tour, avec ce qui bloque (voir les leçons 18 et 27).
+**Que faire.** Dans chaque compte rendu d'avancement, une ligne par couche : ce qui est écrit, ce qui est construit et ce qui peut être utilisé, avec le lien vers ce qui peut être utilisé. Si une ancienne version est montrée pour donner une idée, dites-le avant de la montrer. Décrire un système tel qu'il fonctionne aujourd'hui est la leçon 37 ; un mot qui a deux sens est la leçon 2 ; le verbe qui distingue une intention d'une mesure est la leçon 19. Pour un site publié, « utilisable » veut dire vu en fonctionnement à l'adresse réelle : lisez l'environnement que le déploiement a affiché et demandez la page là-bas. Tout ce qui est moins que cela est « partiel », noté comme en attente le même tour, avec ce qui bloque (voir les leçons 18 et 27). Les fichiers hors git que le déploiement doit emporter font l'objet de la leçon 100.
+
+### 98. Montrer un concept n'est pas l'expliquer : chaque concept central reçoit son vrai nom, sa définition et son moment d'emploi
+
+`from: 8e620bcf` · `by: ai`
+
+**L'idée.** Ce qui montre un concept ou s'en sert (une histoire, un exemple travaillé, un exercice, un jeu, une démo) se prend pour son explication. L'apprenant fait le calcul, ou joue avec l'idée, sans jamais voir son nom, sa définition formelle, ni quand l'employer et quand non. Les concepts centraux, qui ont toujours un exercice ou une histoire, sont justement ceux qui restent sans explication.
+
+**Exemple.** Un cours pour public technique avait sa couche narrative retirée (des personnages avec des demandes), mais sa règle « le concept avant la définition » était restée. Une leçon de regroupement enseignait comment mesurer la diagonale entre deux clients, sans jamais dire « distance euclidienne » ni montrer la formule. La relecture ne l'a pas signalé, car sa liste de contrôle ne demandait jamais les formules ; la personne l'a vu à la première capture et l'a qualifié de remplissage. Les noms de personnes laissés dans les fichiers de données et les jeux du cours relèvent de la leçon 11.
+
+**Autre exemple.** Le plan vidéo d'un cours technique de 88 leçons a omis la vidéo pour presque chaque modèle, avec « le jeu est déjà le visuel » ou « le simulateur le montre déjà ». Il restait environ 22 vidéos distinctes, dont la moitié de tutoriels d'outils, et aucune pour la régression, les arbres de décision, le boosting, les k-moyennes ou un réseau de neurones complet. La personne l'a remarqué en relisant la liste des vidéos.
+
+**Question détectrice.** Pour chaque concept central : où est-il nommé et énoncé en entier (sa formule, son schéma ou sa signature ; ce qu'il résout ; quand ne pas l'employer), et pas seulement montré ou utilisé ? Si une explication a été omise, la raison est-elle qu'un exercice ou une histoire la montre déjà ?
+
+**Signal d'alarme.** « J'ai déjà retiré les personnages », dit à propos du seul texte · une leçon de maths sans formule · une liste « pas de vidéo, et pourquoi » dont la raison la plus répétée est qu'une autre pièce montre déjà l'idée.
+
+**Que faire.** Écrivez chaque concept central en quatre morceaux : son vrai nom, sa définition formelle (une formule avec chaque symbole expliqué, un schéma, une signature), un exemple minimal aux étiquettes neutres (Client A, Client B), et son piège. Ne laissez une explication de côté que si elle répond à une question que la matière soulève plus tard, et alors déplacez-la là-bas ; ne la supprimez jamais pour un concept central parce qu'un exercice le montre déjà. Avant de clore un plan, comptez les concepts centraux sans explication et montrez la liste à la personne qui pilote le cours. Mettez un nom ou une définition manquants dans la liste de contrôle de la relecture (voir la leçon 91), et vérifiez que chaque formule s'affiche. Une intuition d'abord relève de la leçon 64 ; le nom et la définition viennent quand même après.
+
+### 99. Ce que montre l'écran, la voix ne le lit pas à voix haute : elle dit ce que cela signifie
+
+`from: 3287d1ab` · `by: ai`
+
+**L'idée.** Quand une règle demande que chaque nombre montre d'où il vient, la solution de facilité dans une pièce narrée est de faire lire chaque opération à voix haute (« dix-sept fois deux, plus vingt-sept fois huit… »). Le calcul parlé mange le temps et l'attention dont le sens a besoin. Le calcul s'affiche à l'écran, complet et rapide ; la voix dit ce qu'on calcule, le résultat et ce qu'il signifie, et le temps gagné va à l'interprétation et à davantage d'exemples. Il en va de même pour un présentateur qui lit chaque chiffre d'une diapositive.
+
+**Exemple.** Une série de courtes vidéos sur les métriques de classification avait été réécrite selon la règle « chaque nombre montre son origine », déjà équilibrée par « un calcul complet, lentement ; seulement les résultats pour le reste ». La voix dictait encore un calcul complet par vidéo. En les regardant en silence avec les sous-titres, la personne a constaté que les vidéos passaient plus de temps sur les calculs que sur le sens : une seule passe rapide suffisait, et davantage d'interprétation et d'exemples était attendu. La règle disait « lentement », mais pas si cela se faisait à l'écran ou à voix haute. C'était le second excès : deux jours plus tôt, la plainte était l'inverse, des chiffres énoncés sans origine.
+
+**Question détectrice.** Dans ce script, la voix lit-elle une opération nombre par nombre, ou dit-elle seulement ce qui est calculé et son résultat ? Passe-t-elle plus de secondes sur le calcul que sur ce que signifie le résultat et sur les exemples ?
+
+**Signal d'alarme.** Une ligne de narration avec deux opérateurs de suite (« fois… plus… fois… ») · une règle qui dit comment se fait un calcul sans dire par quel canal il passe : entendu ou vu.
+
+**Que faire.** Séparez les canaux : le calcul s'écrit à l'écran ; la voix porte l'idée, le résultat et son interprétation. Cela ne défait pas la leçon VIDEO-1 : la voix nomme ce que montre l'image, elle ne relit pas ce que l'image porte déjà. Quand on corrige une règle qui a dépassé dans un sens, écrivez aussi sa limite dans l'autre sens, en nommant le canal, et faites vérifier par la relecture qu'aucun calcul n'est dicté. L'ordre dans lequel les pièces sont vues relève de la leçon 58.
 
 ### AI-1. Si vous restreignez l'endroit où le modèle peut écrire, il écrit là où vous le laissez
 

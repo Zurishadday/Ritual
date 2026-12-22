@@ -4,7 +4,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 11. Remover um gráfico não remove a afirmação que ele fazia
 
-`from: 979d410a` · `by: ai`
+`from: cafdc80a` · `by: ai`
 
 **A ideia.** Se você tirou algo porque os dados não eram confiáveis, a mesma afirmação provavelmente ainda está em outros textos, escrita com outras palavras.
 
@@ -22,7 +22,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Sinal de alerta.** “Eu já tirei o gráfico.” · “Os números são os mesmos.” · “Aquela opção já estava bem pensada, só estou adaptando.” · “Eu copio como está, já foi revisado.”
 
-**O que fazer.** Busque por assunto, não por identificador. Ecos não têm nome de variável. Quando duas numerações coexistem, cite com um prefixo que nomeie a lista (“v2 #46”, “biblioteca #46”), e busque toda citação da faixa alterada em todos os arquivos, e não só no que você renumerou (ver a lição 8). Quando a base de uma proposta muda, escreva a nova premissa em uma linha e, abaixo dela, cada peça construída sobre a antiga com “encaixa” ou “não encaixa”; recomende só as que encaixam, e refaça as demais a partir da nova premissa. Quando um conteúdo passa para outro meio ou para um todo novo, liste o que o antigo tinha e o novo não tem (áudio, passos numerados, botões, os módulos deixados de fora), transforme essa lista numa busca em todos os textos, e rode-a no que já foi passado (ver a lição 76).
+**O que fazer.** Busque por assunto, não por identificador. Ecos não têm nome de variável. Quando duas numerações coexistem, cite com um prefixo que nomeie a lista (“v2 #46”, “biblioteca #46”), e busque toda citação da faixa alterada em todos os arquivos, e não só no que você renumerou (ver a lição 8). Quando a base de uma proposta muda, escreva a nova premissa em uma linha e, abaixo dela, cada peça construída sobre a antiga com “encaixa” ou “não encaixa”; recomende só as que encaixam, e refaça as demais a partir da nova premissa. Quando um conteúdo passa para outro meio ou para um todo novo, liste o que o antigo tinha e o novo não tem (áudio, passos numerados, botões, os módulos deixados de fora), transforme essa lista numa busca em todos os textos, e rode-a no que já foi passado (ver a lição 76). Quem cita depois uma decisão de um texto que a mudança deixou passar é a lição 42.
 
 ### 37. Documente o que existe, não o que você gostaria que existisse
 
@@ -78,17 +78,19 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 42. Trabalhe na versão atual
 
-`from: 2618ac78` · `by: ai`
+`from: 87c21750` · `by: ai`
 
-**A ideia.** Uma revisão feita sobre uma cópia antiga traz de volta erros que já tinham sido corrigidos.
+**A ideia.** Uma revisão feita sobre uma cópia antiga traz de volta erros que já tinham sido corrigidos. O mesmo vale para uma decisão: um texto que ainda afirma a anterior também é uma cópia antiga, e quem o cita afirma algo falso com total confiança.
 
 **Exemplo.** Uma reorganização do manual foi feita sobre uma versão de semanas antes. Ela voltou a dizer que a ferramenta “abre com um duplo clique”, o que já não era verdade.
 
-**Pergunta detectora.** A versão que estou editando é a mais recente ou a que eu tinha aberto?
+**Outro exemplo.** Ao explicar por que faltavam vídeos no site no ar, o agente disse “eles vão para o provedor de streaming, na fase 2”, lendo as instruções do projeto e um comentário de componente. O plano técnico dizia, havia semanas, “armazenamento de objetos, não o provedor de streaming”, e o script de upload já existia. A explicação estava errada e atrasou a correção.
 
-**Sinal de alerta.** “Estou com a versão aberta desde ontem.”
+**Pergunta detectora.** A versão que estou editando é a mais recente ou a que eu tinha aberto? Uma decisão que eu cito: o texto que li é a declaração mais recente dela, e o sistema bate com ela?
 
-**O que fazer.** Pegue a estrutura que a revisão propõe e despeje nela o conteúdo mais recente, e não o contrário.
+**Sinal de alerta.** “Estou com a versão aberta desde ontem.” · Uma decisão citada a partir de um arquivo, sem data.
+
+**O que fazer.** Pegue a estrutura que a revisão propõe e despeje nela o conteúdo mais recente, e não o contrário. Antes de citar uma decisão, busque todo texto que a afirma (documentação, instruções, comentários de código), veja qual deles o sistema segue (um script que existe, a configuração em execução), cite esse com a data, e corrija o texto desatualizado na hora ou anote-o para quem cuida dele (ver as lições 9 e 11).
 
 ### 43. Releia do início ao fim depois de muitas correções
 
@@ -160,7 +162,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 58. Uma instrução feita de várias peças é vista antes de ser montada
 
-`from: 2875c4ef` · `by: ai`
+`from: a9b819ef` · `by: ai`
 
 **A ideia.** Quando o que você ensina é montado a partir de várias peças (uma fórmula com cinco argumentos, um comando com várias opções), ditá-las uma após a outra enquanto são digitadas faz o aluno se perder: ele precisa entender cada peça e a montagem ao mesmo tempo. Primeiro cada peça é mostrada fazendo o seu trabalho nos dados, com o nome e o significado à vista; depois ela é montada.
 
@@ -170,13 +172,13 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Sinal de alerta.** “A voz nomeia cada argumento à medida que ele aparece.”
 
-**O que fazer.** Primeiro a pergunta em palavras. Depois cada peça mostrada nos dados, uma cor para cada, com o nome e o significado ao lado. Depois o resultado calculado à mão. Só então a instrução, montada em partes com as mesmas cores e uma pausa entre elas, com a novidade por último. Não é o mesmo que a lição 51: aqui cada peça pode já ser conhecida, e o que falha é a ordem.
+**O que fazer.** Primeiro a pergunta em palavras. Depois cada peça mostrada nos dados, uma cor para cada, com o nome e o significado ao lado. Depois o resultado calculado à mão. Só então a instrução, montada em partes com as mesmas cores e uma pausa entre elas, com a novidade por último. Não é o mesmo que a lição 51: aqui cada peça pode já ser conhecida, e o que falha é a ordem. Qual canal leva a aritmética, a tela ou a voz, é a lição 99.
 
 ### 64. Ancore um conceito em algo que o leitor já viveu, e não em como ele é calculado
 
-`from: 8ff766c9` · `by: ai`
+`from: 176d3db0` · `by: ai`
 
-**A ideia.** Para apresentar um conceito difícil a quem ainda não o conhece (um aluno, um gerente lendo um relatório, um usuário lendo uma dica de ferramenta), ancore a intuição em algo que a pessoa já viveu, usando os próprios dados reais do caso. O procedimento que o calcula (uma simulação, um embaralhamento, a fórmula) vem depois, ou nunca. O procedimento é exato para quem já entende o conceito; quem está chegando o sente como um truque e deixa de confiar no resultado.
+**A ideia.** Para apresentar um conceito difícil a quem ainda não o conhece (um aluno, um gerente lendo um relatório, um usuário lendo uma dica de ferramenta), ancore a intuição em algo que a pessoa já viveu, usando os próprios dados reais do caso. O procedimento que o calcula (uma simulação, um embaralhamento, a fórmula) vem depois, ou nunca (para quem vai encontrar o conceito em outro lugar, o nome e a definição vêm depois, não nunca: ver a lição 98). O procedimento é exato para quem já entende o conceito; quem está chegando o sente como um truque e deixa de confiar no resultado.
 
 **Exemplo.** Uma lição ensinou o valor-p por meio de um teste de permutação: embaralhar os rótulos de grupo dos mesmos dados 300 vezes e contar quantas vezes a diferença aparece. Ela também usava um teste bicaudal para uma pergunta unicaudal (“será que vende mais?”). Três revisores aprovaram-na em várias rodadas: estava correta e bem construída. O responsável pelo curso a rejeitou, porque ninguém faz embaralhamentos imaginários. A versão que funcionou começou com os dias reais de venda (um dia tão alto já tinha acontecido; um tão alto nunca), acrescentou uma comparação que todos já viveram (dar de cara com a mãe na rua é normal se ela mora a um quarteirão de você), derivou o limite a partir dos mesmos dados e usou uma cauda só, porque a pergunta real só olhava para um lado.
 
@@ -202,7 +204,7 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 86. Ao mostrar o progresso, separe o que se pode usar do que só está escrito
 
-`from: 617f9b1c` · `by: ai`
+`from: 8969af22` · `by: ai`
 
 **A ideia.** “Pronto” significa coisas diferentes para quem constrói e para quem vai usar. Se um relatório de progresso mistura o que está escrito (planos, roteiros, especificações) com o que está construído (o que abre e pode ser usado), a pessoa acredita que vê algo que ainda não existe, e se perde quando não consegue encontrá-lo.
 
@@ -214,7 +216,37 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 **Sinal de alerta.** “Todos os 16 estão prontos” · “está aprovado” sem dizer em que forma · mostrar uma versão antiga para ilustrar uma nova · “pronto” logo depois de mesclar uma branch · um comando de deploy sem nome de ambiente.
 
-**O que fazer.** Em cada relatório de progresso, uma linha por camada: o que está escrito, o que está construído e o que pode ser usado, com o link para o que pode ser usado. Se uma versão antiga for mostrada para dar uma ideia, diga isso antes de mostrá-la. Descrever um sistema como ele funciona hoje é a lição 37; uma palavra com dois sentidos é a lição 2; o verbo que separa uma intenção de uma medição é a lição 19. Para um site publicado, “pode ser usado” quer dizer visto funcionando no endereço real: leia o ambiente que o deploy imprimiu e peça a página ali. Qualquer coisa aquém disso é “parcial”, anotada como pendente no mesmo turno, com o que a bloqueia (ver as lições 18 e 27).
+**O que fazer.** Em cada relatório de progresso, uma linha por camada: o que está escrito, o que está construído e o que pode ser usado, com o link para o que pode ser usado. Se uma versão antiga for mostrada para dar uma ideia, diga isso antes de mostrá-la. Descrever um sistema como ele funciona hoje é a lição 37; uma palavra com dois sentidos é a lição 2; o verbo que separa uma intenção de uma medição é a lição 19. Para um site publicado, “pode ser usado” quer dizer visto funcionando no endereço real: leia o ambiente que o deploy imprimiu e peça a página ali. Qualquer coisa aquém disso é “parcial”, anotada como pendente no mesmo turno, com o que a bloqueia (ver as lições 18 e 27). Arquivos fora do git que o deploy precisa levar são a lição 100.
+
+### 98. Mostrar um conceito não é explicá-lo: cada conceito central ganha seu nome real, sua definição e quando usar
+
+`from: 8e620bcf` · `by: ai`
+
+**A ideia.** Algo que mostra ou usa um conceito (uma história, um exemplo resolvido, um exercício, um jogo, uma demonstração) é tomado como se fosse a explicação. O aluno faz o cálculo, ou brinca com a ideia, sem nunca ver o nome dela, sua definição formal, nem quando usar e quando não usar. Os conceitos centrais, que sempre têm um exercício ou uma história, são exatamente os que ficam sem explicação.
+
+**Exemplo.** Um curso para público técnico teve a camada de histórias removida (personagens com pedidos), mas a regra “conceito antes da definição” continuou. Uma aula de agrupamento ensinava a medir a diagonal entre dois clientes e nunca dizia “distância euclidiana” nem mostrava a fórmula. A revisão não apontou, porque a lista dela nunca pedia fórmulas; a pessoa dona do curso viu na primeira captura e chamou aquilo de enchimento. Os nomes de pessoas que ficaram nos arquivos de dados e nos jogos do curso são a lição 11.
+
+**Outro exemplo.** O plano de vídeos de um curso técnico de 88 aulas dispensou o vídeo de quase todo modelo com “o jogo já é o visual” ou “o simulador já mostra isso”. Sobraram cerca de 22 vídeos distintos, metade deles tutoriais de ferramenta, e nenhum para regressão, árvores de decisão, boosting, k-means ou uma rede neural completa. A pessoa dona percebeu ao revisar a lista de vídeos.
+
+**Pergunta detectora.** Para cada conceito central: onde ele é nomeado e declarado por inteiro (sua fórmula, esquema ou assinatura; o que resolve; quando não usar), e não só mostrado ou usado? Se uma explicação foi deixada de fora, o motivo é que um exercício ou uma história já a mostra?
+
+**Sinal de alerta.** “Já tirei os personagens”, dito só sobre a prosa · uma aula de matemática sem fórmula · uma lista de “sem vídeo, por quê” cujo motivo mais repetido é que outra peça já mostra a ideia.
+
+**O que fazer.** Escreva cada conceito central em quatro partes: seu nome real, sua definição formal (uma fórmula com cada símbolo explicado, um esquema, uma assinatura), um exemplo mínimo com rótulos neutros (Cliente A, Cliente B), e sua armadilha. Deixe uma explicação de fora só se ela responder a uma pergunta que o material levanta depois, e então mova-a para lá; nunca a tire de um conceito central só porque um exercício já o mostra. Antes de fechar um plano, conte os conceitos centrais sem explicação e mostre a lista à pessoa dona. Coloque nome ou definição faltando na lista de verificação do revisor (ver a lição 91), e confira se cada fórmula renderiza. Uma intuição antes é a lição 64; o nome e a definição ainda vêm depois dela.
+
+### 99. O que a tela mostra, a voz não lê em voz alta: ela diz o que aquilo significa
+
+`from: 3287d1ab` · `by: ai`
+
+**A ideia.** Quando uma regra pede que cada número mostre de onde vem, o jeito fácil num conteúdo narrado é fazer a voz ler cada operação em voz alta (“dezessete vezes dois mais vinte e sete vezes oito…”). A aritmética falada consome o tempo e a atenção que o significado precisa. O cálculo vai para a tela, completo e rápido; a voz diz o que está sendo calculado, o resultado e o que ele significa, e o tempo economizado vai para a interpretação e para mais exemplos. O mesmo vale para quem apresenta e lê cada número de um slide.
+
+**Exemplo.** Um conjunto de vídeos curtos sobre métricas de classificação foi reescrito sob a regra “cada número mostra sua origem”, já equilibrada com “um cálculo completo, devagar; só resultados para o resto”. A voz ainda ditava um cálculo completo por vídeo. Assistindo sem som e com legendas, a pessoa dona disse que os vídeos gastavam mais tempo em cálculos do que em significado: uma passada rápida bastava, e ela queria mais interpretação e mais exemplos. A regra dizia “devagar”, mas não dizia se na tela ou em voz alta. Era a segunda oscilação: dois dias antes, a reclamação tinha sido o contrário, números sem origem.
+
+**Pergunta detectora.** Neste roteiro, a voz lê algum cálculo número por número, ou só diz o que é calculado e o resultado? Ela gasta mais segundos com aritmética do que com o que o resultado significa e com os exemplos?
+
+**Sinal de alerta.** Uma linha de narração com dois operadores seguidos (“vezes… mais… vezes…”) · uma regra que diz como um cálculo é feito sem dizer por qual canal ele vai: ouvido ou visto.
+
+**O que fazer.** Separe os canais: a aritmética é escrita na tela; a voz leva a ideia, o resultado e a interpretação. Isso não desfaz a lição VIDEO-1: a voz nomeia o que o quadro mostra, não lê em voz alta o que o quadro já traz. Ao corrigir uma regra que passou do ponto para um lado, escreva também o limite para o outro lado, nomeando o canal, e faça a revisão checar se há aritmética ditada. A ordem em que as peças são vistas é a lição 58.
 
 ### AI-1. Se você restringe onde o modelo pode escrever, ele escreve onde você deixar
 

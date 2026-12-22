@@ -276,7 +276,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 ### VIDEO-1. Dans une vidéo, chaque action tombe au moment où la narration la nomme
 
-`from: 0fa6dd51` · `by: ai`
+`from: 724d163f` · `by: ai`
 
 **L'idée.** Quand l'écran fait quelque chose avant ou après que la voix le dit, le spectateur regarde ce qu'il n'entend pas et entend ce qu'il ne voit pas. Un clic qui précède son mot enseigne le clic sans son nom.
 
@@ -290,7 +290,7 @@ Ce qui s'applique quand une personne va voir ou utiliser ce que vous construisez
 
 **Signal d'alarme.** « Ça le dit à peu près là » · « c'est une fraction de la scène, ça tombe juste » · « l'image rend ça clair ».
 
-**Que faire.** Si la voix ne donne aucun horodatage par mot, placez chaque action selon la position de son mot dans la phrase (les caractères qui le précèdent), et vérifiez-la dans la vidéo entière à sa vitesse réelle, pas sur des images fixes. Si le moteur de voix fournit des horodatages par mot, placez les actions dessus. Changer de voix ou reformuler une phrase déplace chaque mot : revérifiez la scène. Terminez chaque nouvelle idée par une courte pause sur image fixe, d'environ une seconde, et jugez-la aussi à vitesse réelle. Ce que dit la voix se vérifie sur l'image au moment où elle passe (rendez cette image exacte) ; le moment où chaque action tombe se vérifie à vitesse réelle. Là où la voix et l'image ne concordent pas, changez l'une des deux. La narration dit où est fait chaque nouveau geste, et nomme chaque symbole la première fois qu'il apparaît.
+**Que faire.** Si la voix ne donne aucun horodatage par mot, placez chaque action selon la position de son mot dans la phrase (les caractères qui le précèdent), et vérifiez-la dans la vidéo entière à sa vitesse réelle, pas sur des images fixes. Si le moteur de voix fournit des horodatages par mot, placez les actions dessus. Changer de voix ou reformuler une phrase déplace chaque mot : revérifiez la scène. Terminez chaque nouvelle idée par une courte pause sur image fixe, d'environ une seconde, et jugez-la aussi à vitesse réelle. Ce que dit la voix se vérifie sur l'image au moment où elle passe (rendez cette image exacte) ; le moment où chaque action tombe se vérifie à vitesse réelle. Là où la voix et l'image ne concordent pas, changez l'une des deux. La narration dit où est fait chaque nouveau geste, et nomme chaque symbole la première fois qu'il apparaît. Nommer ce que montre l'image n'est pas relire les chiffres qu'elle porte déjà (leçon 99).
 
 ### VIDEO-2. Dans une vidéo, ce qui change sans être montré est signalé
 

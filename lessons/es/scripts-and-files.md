@@ -130,17 +130,19 @@ Lo que aplica cuando un programa escribe, genera, transforma o mueve archivos y 
 
 ### 48. Si un archivo sale de un generador, el arreglo va en el generador
 
-`from: 17fcef8c` · `by: author`
+`from: 3a8eb6fe` · `by: ai`
 
 **La idea.** Cuando un archivo se arma con un script o desde otras piezas, el archivo es una salida, no el original. Lo que se corrige directo en él se pierde la próxima vez que se genere, sin aviso.
 
 **Ejemplo.** Una nota se armaba con las secciones que entregaba cada persona. Tres filas se corrigieron directo en la nota, y al volver a armarla desde las entregas regresaron las tres filas viejas. En otra pieza, un revisor corrigió a mano el texto alternativo de una página que salía de una plantilla; quien la escribió volvió a generarla y el arreglo desapareció.
 
-**Pregunta detectora.** ¿Este archivo lo escribe algo más (un script, una plantilla, un armado de piezas)? Si lo vuelvo a generar, ¿mi cambio sigue ahí?
+**Otro ejemplo.** Unos agentes que aplicaban una revisión visual editaron a mano nueve imágenes que dibujan unos scripts. Tres días después otros agentes volvieron a correr esos scripts para aplicar sugerencias nuevas, y las nueve imágenes regresaron a su estado de antes del arreglo; los agentes dijeron «el script ya tenía el arreglo», y no era cierto.
 
-**Señal de alarma.** «Lo arreglé directo en el archivo» · «nada más lo regeneré».
+**Pregunta detectora.** ¿Este archivo lo escribe algo más (un script, una plantilla, un armado de piezas)? Si lo vuelvo a generar, ¿mi cambio sigue ahí? Cuando le paso esto a un agente, ¿el brief dice que el arreglo va en el generador? Cuando vuelve el trabajo, ¿algún archivo regenerado regresó a una versión confirmada anterior?
 
-**Qué hacer.** Antes de corregir un archivo, averigua de dónde sale. Corrige la fuente (la plantilla, el script, la entrega) y vuelve a generar; si tienes que corregir la salida, corrige también la fuente en el mismo paso. Quien revisa algo generado avisa qué cambió para que pase a la fuente. Y antes de rehacer un archivo desde sus fuentes, compáralo con lo que va a salir: lo que difiera es un arreglo que se perdería.
+**Señal de alarma.** «Lo arreglé directo en el archivo» · «nada más lo regeneré» · «el generador ya tenía el arreglo» · regenerar archivos cambiados que no estaban en la lista.
+
+**Qué hacer.** Antes de corregir un archivo, averigua de dónde sale. Corrige la fuente (la plantilla, el script, la entrega) y vuelve a generar; si tienes que corregir la salida, corrige también la fuente en el mismo paso. Quien revisa algo generado avisa qué cambió para que pase a la fuente. Y antes de rehacer un archivo desde sus fuentes, compáralo con lo que va a salir: lo que difiera es un arreglo que se perdería. Un brief que le entrega a un agente un arreglo para un archivo generado dice que se corrija el generador, que se vuelva a correr y que se muestre que la salida no cambió salvo en lo que el generador estampa (una fecha). Cuando vuelve el trabajo, compara cada archivo regenerado con el último commit: uno que coincide con su versión anterior al arreglo es un arreglo perdido (ver las lecciones 22 y 70).
 
 ### 56. Una actualización incremental no es reconstruir todo: revisa lo que elimina
 

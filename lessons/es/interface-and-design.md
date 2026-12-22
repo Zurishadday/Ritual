@@ -276,7 +276,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 ### VIDEO-1. En un video, cada acción cae cuando la narración la nombra
 
-`from: 0fa6dd51` · `by: ai`
+`from: 724d163f` · `by: ai`
 
 **La idea.** Cuando la pantalla hace algo antes o después de que la voz lo diga, quien mira ve lo que no está escuchando y escucha lo que no está viendo. Un clic que llega antes de su palabra enseña el clic sin su nombre.
 
@@ -290,7 +290,7 @@ Lo que aplica cuando una persona va a ver o usar lo que haces: pantallas, compon
 
 **Señal de alarma.** «Dice algo así por ahí» · «es una fracción de la escena, así que cuadra» · «la imagen lo deja claro».
 
-**Qué hacer.** Si la voz no da una marca de tiempo por palabra, ubica cada acción según dónde está su palabra en la frase (los caracteres que van antes de ella), y revísala en el video completo a su velocidad real, no en cuadros fijos. Si el motor de voz da marcas de tiempo por palabra, ubica las acciones con ellas. Cambiar la voz o reescribir una frase mueve cada palabra: revisa la escena otra vez. Cierra cada idea nueva con una pausa breve, de alrededor de un segundo, y júzgala también a velocidad real. Lo que dice la voz se revisa contra el cuadro donde suena (renderiza ese cuadro exacto); cuándo cae cada acción se revisa a velocidad real. Donde la voz y el cuadro no coinciden, cambia uno de los dos. La narración dice dónde se hace cada movimiento nuevo y nombra cada símbolo la primera vez que aparece.
+**Qué hacer.** Si la voz no da una marca de tiempo por palabra, ubica cada acción según dónde está su palabra en la frase (los caracteres que van antes de ella), y revísala en el video completo a su velocidad real, no en cuadros fijos. Si el motor de voz da marcas de tiempo por palabra, ubica las acciones con ellas. Cambiar la voz o reescribir una frase mueve cada palabra: revisa la escena otra vez. Cierra cada idea nueva con una pausa breve, de alrededor de un segundo, y júzgala también a velocidad real. Lo que dice la voz se revisa contra el cuadro donde suena (renderiza ese cuadro exacto); cuándo cae cada acción se revisa a velocidad real. Donde la voz y el cuadro no coinciden, cambia uno de los dos. La narración dice dónde se hace cada movimiento nuevo y nombra cada símbolo la primera vez que aparece. Nombrar lo que muestra el cuadro no es leer en voz alta las cifras que ya lleva (ver la lección 99).
 
 ### VIDEO-2. En un video, lo que cambia sin mostrarse se marca
 

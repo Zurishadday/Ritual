@@ -4,7 +4,7 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 ### 1. «No pude leer» no es «no hay nada»
 
-`from: fcaf6923` · `by: ai`
+`from: 854879ca` · `by: ai`
 
 **La idea.** Todo dato tiene tres estados: lo tengo, de verdad no hubo nada, y no sé. Los dos últimos se dibujan igual en una gráfica, como un cero, y significan lo contrario.
 
@@ -16,11 +16,13 @@ Lo que aplica cuando calculas, mides o muestras un número: tableros, reportes, 
 
 **Un cuarto ejemplo.** Un bucle contaba los archivos que cambiaba cada rama con `git diff --name-only <base> $branch`. Una rama tenía el mismo nombre que una carpeta; git se detuvo con «ambiguous argument: both revision and filename», nadie leyó el error, y el conteo decía «0 archivos» para una rama con trabajo reciente. Escrita como `refs/heads/$branch --`, dio 17.
 
+**Un quinto ejemplo.** Una revisión citó un aviso de «próximamente». Solo se buscó en los textos de las lecciones, sin coincidencias, y se le dijo a la persona que quien revisó había visto una versión vieja. La frase la escribe el componente de video cuando falta un archivo: quien revisó había visto exactamente la versión en vivo.
+
 **Pregunta detectora.** El número que voy a mostrar, o el «todo bien» que me voy a creer, ¿podría venir de una consulta que falló, de una tabla vacía, de un permiso denegado o de una salida que no leí completa (ver la 44)? ¿Y lo que voy a llamar falso o ausente solo falta en la fuente o en el momento que leí?
 
-**Señal de alarma.** «Si falla, lo dejo en cero y ya». · «No está en el manual, así que se lo inventó». · «No existe», con base en una sola captura · «0 archivos cambiados» en una rama con commits recientes.
+**Señal de alarma.** «Si falla, lo dejo en cero y ya». · «No está en el manual, así que se lo inventó». · «No existe», con base en una sola captura · «0 archivos cambiados» en una rama con commits recientes. · «No está en el contenido, así que vieron una versión vieja».
 
-**Qué hacer.** Si la lectura falla, muestra el error en la propia tarjeta, no un hueco ni un cero. Y un contador que dice «0 problemas» solo se cree si antes encontró un problema que le sembraste a propósito. Las instrucciones de un juez enumeran cada fuente que cuenta y dicen qué hacer con un dato que no aparezca en ninguna: marcarlo como «sin verificar» y preguntar, nunca calificarlo como falso. Un dato que la persona confirma entra de inmediato a la referencia. Marcar lo que no sabes al escribir es la lección 38. Antes de decir que algo no está, mira toda la secuencia alrededor de ese momento (cuadros cada medio segundo, el registro completo, la página después de cargar); si no puedes, escribe «no lo vi en el segundo 30», no «no existe» (ver la 27). En un bucle de comandos, revisa el código de salida de cada llamada, no solo el último, y confirma un 0 de otra forma antes de confiar en él; un nombre que puede significar dos cosas recibe la clave que solo tiene la correcta (lección 2: para git, `refs/heads/<branch>` y `--`).
+**Qué hacer.** Si la lectura falla, muestra el error en la propia tarjeta, no un hueco ni un cero. Y un contador que dice «0 problemas» solo se cree si antes encontró un problema que le sembraste a propósito. Las instrucciones de un juez enumeran cada fuente que cuenta y dicen qué hacer con un dato que no aparezca en ninguna: marcarlo como «sin verificar» y preguntar, nunca calificarlo como falso. Un dato que la persona confirma entra de inmediato a la referencia. Marcar lo que no sabes al escribir es la lección 38. Antes de decir que algo no está, mira toda la secuencia alrededor de ese momento (cuadros cada medio segundo, el registro completo, la página después de cargar); si no puedes, escribe «no lo vi en el segundo 30», no «no existe» (ver la 27). En un bucle de comandos, revisa el código de salida de cada llamada, no solo el último, y confirma un 0 de otra forma antes de confiar en él; un nombre que puede significar dos cosas recibe la clave que solo tiene la correcta (lección 2: para git, `refs/heads/<branch>` y `--`). Una frase que alguien cita y que una búsqueda no encuentra se busca en todo lo que construye lo que vio, código y componentes incluidos, o en la página en vivo, antes de decir que vio otra versión (ver la lección 16).
 
 ### 2. Dos cosas con el mismo nombre no son la misma cosa
 

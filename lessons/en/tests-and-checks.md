@@ -76,7 +76,7 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 **Warning sign.** "It found 48 differences, I already have the list" · "the test goes through all of them" · "the filtered run passed." · "0 issues" from a scan whose selection I didn't count. · "I reviewed X of Y in depth", relayed without the Y.
 
-**What to do.** Write down what the filter leaves out and check a sample of the excluded items by hand. And when you learn that a filter left you blind, look for the other similar filters you already wrote: a review that stripped all spaces from the code joined two words into one and rejected correct code, shortly after the same lesson had been learned from a different normalization. Before you read the verdict of a filtered test run, count what the filter selected (`--list`, or the runner's count of tests run), and filter by an id rather than by a name: a run that selected nothing has no verdict, and no verdict means "I don't know" (see lesson 44). Before you believe a scoped check, print how many elements or lines it took and one of them (its tag or its text), with the selector or the word copied from the page or from a real output line (see lesson 29). A folder is a filter too: work drafted outside the folder a validator reads was never validated, so run it there before handing it over. And so is a cap: for a sweep, ask for everything and prioritize afterwards yourself; each agent reports how many items it read in full out of the total, and partial coverage is said when the result is presented, or the rest is split across more agents.
+**What to do.** Write down what the filter leaves out and check a sample of the excluded items by hand. And when you learn that a filter left you blind, look for the other similar filters you already wrote: a review that stripped all spaces from the code joined two words into one and rejected correct code, shortly after the same lesson had been learned from a different normalization. Before you read the verdict of a filtered test run, count what the filter selected (`--list`, or the runner's count of tests run), and filter by an id rather than by a name: a run that selected nothing has no verdict, and no verdict means "I don't know" (see lesson 44). Before you believe a scoped check, print how many elements or lines it took and one of them (its tag or its text), with the selector or the word copied from the page or from a real output line (see lesson 29). A folder is a filter too: work drafted outside the folder a validator reads was never validated, so run it there before handing it over. And so is a cap: for a sweep, ask for everything and prioritize afterwards yourself; each agent reports how many items it read in full out of the total, and partial coverage is said when the result is presented, or the rest is split across more agents. A search that found nothing in one folder says nothing about the others (lesson 1).
 
 ### 17. Code that compiles is not code that runs
 
@@ -138,17 +138,19 @@ What applies when you check something: automated tests, validators, reviews, cal
 
 ### 34. Trust the symptom in a QA finding and measure the cause
 
-`origin: field · ~opus · 2026-08`
+`origin: field · ~opus · 2026-08` · `groups: interface-and-design`
 
-**The idea.** A QA report is usually right about the symptom and proposes a cause that is only a hypothesis.
+**The idea.** A QA report is usually right about the symptom and proposes a cause that is only a hypothesis. So is the fixer's own first guess.
 
 **Example.** A report asked to fix a chart that added up wrong, but that chart did not exist on screen: the data traveled without anything drawing it.
 
-**Detector question.** Can I reproduce the cause with my own measurement, or do I accept it because it sounds right?
+**Another example.** In a web app with three columns, the owner said the right panel looked cramped and asked to use the sides. Boxes and padding were removed inside the panel: its text went from 190 to 231 px wide, and the owner answered "looks the same". Their window was 1707 px wide; the page stopped at 1280 px and left about 210 px empty on each side, and the middle column was wider than its content. With a wider page on large screens and the middle column sized to its content, the text reached 511 px without shrinking any content.
 
-**Warning sign.** "The report already says what the cause is."
+**Detector question.** Can I reproduce the cause with my own measurement, or do I accept it because it sounds right? Did I measure it as the person sees it (their screen, the whole page), or only inside the piece I'm about to change?
 
-**What to do.** Measure before and after the fix. A fix that only partly improves the symptom is not closed yet. A person's complaint that comes with its cause ("why do I see X? it changed") is the same: read the record before acting on the cause (see lesson 38).
+**Warning sign.** "The report already says what the cause is." · "I'll remove some padding" · "Looks the same" after a fix.
+
+**What to do.** Measure before and after the fix. A fix that only partly improves the symptom is not closed yet. A person's complaint that comes with its cause ("why do I see X? it changed") is the same: read the record before acting on the cause (see lesson 38). When someone says something looks cramped or asks for more space, measure their window, the page margins and each column before touching anything, take the space from what is left over, and give the before and after numbers (see lesson 87).
 
 ### 55. Green on your machine is one machine's verdict
 

@@ -4,7 +4,7 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 ### 1. “Não consegui ler” não é “não há nada”
 
-`from: fcaf6923` · `by: ai`
+`from: 854879ca` · `by: ai`
 
 **A ideia.** Todo dado tem três estados: eu tenho, realmente não havia nada, e eu não sei. Os dois últimos são desenhados do mesmo jeito num gráfico, como zero, e significam o oposto.
 
@@ -16,11 +16,13 @@ O que vale quando você calcula, mede ou mostra um número: painéis, relatório
 
 **Um quarto exemplo.** Um laço contava os arquivos que cada branch alterou com `git diff --name-only <base> $branch`. Uma branch tinha o mesmo nome de uma pasta; o git parou com “ambiguous argument: both revision and filename”, ninguém leu o erro, e a contagem dizia “0 files” para uma branch com trabalho recente. Escrito como `refs/heads/$branch --`, deu 17.
 
+**Um quinto exemplo.** Uma revisão citou um aviso de “em breve”. Só os textos das lições foram pesquisados, sem nenhuma ocorrência, e foi dito à pessoa dona que quem revisou tinha visto uma versão antiga. A frase é escrita pelo componente de vídeo quando um arquivo está faltando: quem revisou tinha visto exatamente a versão no ar.
+
 **Pergunta detectora.** O número que estou prestes a mostrar, ou o “está tudo bem” em que estou prestes a acreditar, pode vir de uma consulta que falhou, de uma tabela vazia, de uma permissão negada ou de uma saída que não li por completo (ver a lição 44)? E o que estou prestes a chamar de falso ou de ausente é mesmo, ou só falta na fonte ou no momento em que eu li?
 
-**Sinal de alerta.** “Se falhar, eu coloco zero e sigo em frente.” · “Não está no manual, então foi inventado.” · “Não existe”, a partir de uma única captura de tela · “0 arquivos alterados” numa branch com commits recentes.
+**Sinal de alerta.** “Se falhar, eu coloco zero e sigo em frente.” · “Não está no manual, então foi inventado.” · “Não existe”, a partir de uma única captura de tela · “0 arquivos alterados” numa branch com commits recentes. · “Não está no conteúdo, então eles viram uma versão antiga.”
 
-**O que fazer.** Se a leitura falhar, mostre o erro no próprio cartão, e não uma lacuna nem um zero. E um contador que diz “0 problemas” só é confiável se antes encontrou um problema que você plantou de propósito. As instruções de um juiz listam todas as fontes que contam e dizem o que fazer com um fato que não está em nenhuma delas: marcá-lo como “não verificado” e perguntar, nunca avaliá-lo como falso. Um fato que a pessoa confirma entra na referência logo. Marcar o que você não sabe ao escrever é a lição 38. Antes de dizer que algo não está lá, olhe a sequência inteira em volta daquele momento (quadros a cada meio segundo, o log completo, a página depois que carrega); se não conseguir, escreva “não vi no segundo 30”, e não “não existe” (ver a lição 27). Em um laço de comandos, confira o código de saída de cada chamada, e não só o da última, e confirme um 0 de outra forma antes de confiar nele; um nome que pode significar duas coisas recebe uma chave que só o certo tem (lição 2: para o git, `refs/heads/<branch>` e `--`).
+**O que fazer.** Se a leitura falhar, mostre o erro no próprio cartão, e não uma lacuna nem um zero. E um contador que diz “0 problemas” só é confiável se antes encontrou um problema que você plantou de propósito. As instruções de um juiz listam todas as fontes que contam e dizem o que fazer com um fato que não está em nenhuma delas: marcá-lo como “não verificado” e perguntar, nunca avaliá-lo como falso. Um fato que a pessoa confirma entra na referência logo. Marcar o que você não sabe ao escrever é a lição 38. Antes de dizer que algo não está lá, olhe a sequência inteira em volta daquele momento (quadros a cada meio segundo, o log completo, a página depois que carrega); se não conseguir, escreva “não vi no segundo 30”, e não “não existe” (ver a lição 27). Em um laço de comandos, confira o código de saída de cada chamada, e não só o da última, e confirme um 0 de outra forma antes de confiar nele; um nome que pode significar duas coisas recebe uma chave que só o certo tem (lição 2: para o git, `refs/heads/<branch>` e `--`). Uma frase que alguém cita e que a busca não encontra é procurada em tudo o que constrói o que a pessoa viu, código e componentes incluídos, ou na página no ar, antes de dizer que ela viu outra versão (ver a lição 16).
 
 ### 2. Duas coisas com o mesmo nome não são a mesma coisa
 

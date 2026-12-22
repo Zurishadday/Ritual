@@ -22,7 +22,7 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **Warning sign.** "I already removed the chart." · "The numbers are the same." · "That option was already well thought out, I'm just adapting it." · "I copy it as is, it was already reviewed."
 
-**What to do.** Search by topic, not by identifier. Echoes don't have a variable name. When two numberings coexist, cite with a prefix that names the list ("v2 #46", "library #46"), and search every citation of the changed range in every file, not only in the one you renumbered (see lesson 8). When the base of a proposal changes, write the new premise in one line and, under it, each piece built on the old one with "fits" or "doesn't fit"; recommend only the ones that fit, and rebuild the rest from the new premise. When content moves to another medium or into a new whole, list what the old one had and the new one lacks (audio, numbered steps, buttons, the modules left out), turn that list into a search over every text, and run it on what was already moved (see lesson 76).
+**What to do.** Search by topic, not by identifier. Echoes don't have a variable name. When two numberings coexist, cite with a prefix that names the list ("v2 #46", "library #46"), and search every citation of the changed range in every file, not only in the one you renumbered (see lesson 8). When the base of a proposal changes, write the new premise in one line and, under it, each piece built on the old one with "fits" or "doesn't fit"; recommend only the ones that fit, and rebuild the rest from the new premise. When content moves to another medium or into a new whole, list what the old one had and the new one lacks (audio, numbered steps, buttons, the modules left out), turn that list into a search over every text, and run it on what was already moved (see lesson 76). Whoever later cites a decision from a text the change missed is lesson 42.
 
 ### 37. Document what's there, not what you wish were there
 
@@ -80,15 +80,17 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 `origin: field · ~sonnet · 2026-09` · `groups: git-and-process`
 
-**The idea.** A review done on an old copy brings back errors that had already been fixed.
+**The idea.** A review done on an old copy brings back errors that had already been fixed. The same goes for a decision: a text that still states the previous one is an old copy too, and whoever cites it states something false with full confidence.
 
 **Example.** A reorganization of the manual was done on a version from weeks earlier. It said again that the tool "opens with a double click," which was no longer true.
 
-**Detector question.** The version I'm editing, is it the most recent one or the one I had open?
+**Another example.** Explaining why videos were missing from the live site, the agent said "they go to the streaming provider, in phase 2", read from the project instructions and a component comment. The technical plan had said for weeks "object storage, not the streaming provider", and the upload script already existed. The explanation was wrong and delayed the fix.
 
-**Warning sign.** "I've had the version open since yesterday."
+**Detector question.** The version I'm editing, is it the most recent one or the one I had open? A decision I cite: is the text I read its latest statement, and does the system match it?
 
-**What to do.** Take the structure the review proposes and pour the most recent content into it, not the other way around.
+**Warning sign.** "I've had the version open since yesterday." · A decision cited from one file, with no date.
+
+**What to do.** Take the structure the review proposes and pour the most recent content into it, not the other way around. Before citing a decision, search every text that states it (docs, instructions, code comments), check which one the system matches (a script that exists, the running configuration), cite that one with its date, and fix the stale text then or note it for whoever owns it (see lessons 9 and 11).
 
 ### 43. Reread from start to finish after many corrections
 
@@ -170,13 +172,13 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **Warning sign.** "The voice names each argument as it appears."
 
-**What to do.** First the question in words. Then each piece shown in the data, one colour each, with its name and what it means beside it. Then the result worked out by hand. Only then the instruction, built in parts with the same colours and a pause between parts, with the new thing last. Not the same as lesson 51: here every piece may already be known, and what fails is the order.
+**What to do.** First the question in words. Then each piece shown in the data, one colour each, with its name and what it means beside it. Then the result worked out by hand. Only then the instruction, built in parts with the same colours and a pause between parts, with the new thing last. Not the same as lesson 51: here every piece may already be known, and what fails is the order. Which channel carries the arithmetic, the screen or the voice, is lesson 99.
 
 ### 64. Anchor a concept in something the reader has already experienced, not in how it is computed
 
 `origin: field · claude-opus-5-5 · 2026-10` · `groups: interface-and-design, numbers-and-data`
 
-**The idea.** To introduce a hard concept to someone new to it (a learner, a manager reading a report, a user reading a tooltip), anchor the intuition in something they have already experienced, using the case's own real data. The procedure that computes it (a simulation, a reshuffle, the formula) comes later, or not at all. The procedure is exact for someone who already understands the concept; a newcomer feels it as a trick and stops trusting the result.
+**The idea.** To introduce a hard concept to someone new to it (a learner, a manager reading a report, a user reading a tooltip), anchor the intuition in something they have already experienced, using the case's own real data. The procedure that computes it (a simulation, a reshuffle, the formula) comes later, or not at all (for a reader who will meet the concept elsewhere, its name and definition come later, not never: see lesson 98). The procedure is exact for someone who already understands the concept; a newcomer feels it as a trick and stops trusting the result.
 
 **Example.** A lesson taught the p-value through a permutation test: shuffle the group labels of the same data 300 times and count how often the difference shows up. It also used a two-sided test for a one-sided question ("does it sell more?"). Three reviewers approved it over several rounds: it was correct and well built. The course owner rejected it, because nobody runs imaginary shuffles. The version that worked opened with the real days of sales (a day this high had happened before; one that high never had), added a comparison everyone has lived (running into your mother is normal if she lives a block away), derived the cutoff from the same data, and used one tail, because the real question only looked up.
 
@@ -214,7 +216,37 @@ What applies when you write for others: documentation, manuals, screen text, con
 
 **Warning sign.** "All 16 are done" · "it's approved" without saying what form it has · showing an old version to illustrate a new one · "ready" right after merging a branch · a deploy command with no environment name.
 
-**What to do.** In each progress report, one row per layer: what is written, what is built and what can be used, with the link to what can be used. If an old version is shown to give an idea, say so before showing it. Describing a system as it works today is lesson 37; one word with two meanings is lesson 2; the verb that tells an intention from a measurement is lesson 19. For a published site, usable means seen working at the real address: read the environment the deploy printed and request the page there. Anything short of that is "partial", written down as pending that same turn, with what blocks it (see lessons 18 and 27).
+**What to do.** In each progress report, one row per layer: what is written, what is built and what can be used, with the link to what can be used. If an old version is shown to give an idea, say so before showing it. Describing a system as it works today is lesson 37; one word with two meanings is lesson 2; the verb that tells an intention from a measurement is lesson 19. For a published site, usable means seen working at the real address: read the environment the deploy printed and request the page there. Anything short of that is "partial", written down as pending that same turn, with what blocks it (see lessons 18 and 27). Files kept out of git that the deploy must carry are lesson 100.
+
+### 98. Showing a concept is not explaining it: each central one gets its real name, its definition and when to use it
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** Something that shows or uses a concept (a story, a worked example, an exercise, a game, a demo) gets taken for its explanation. The learner does the calculation, or plays with the idea, without ever seeing its name, its formal definition, or when to use it and when not. The central concepts, which always have an exercise or a story, are exactly the ones left unexplained.
+
+**Example.** A course for a technical audience had its story layer removed (characters with requests), but its rule "concept before definition" stayed. A clustering lesson taught how to measure the diagonal between two customers and never said "Euclidean distance" or showed the formula. The reviewer did not flag it because its checklist never asked for formulas; the owner saw it in the first screenshot and called it filler. The person names left in the course's data files and games are lesson 11.
+
+**Another example.** The video plan of an 88-lesson technical course skipped the video for almost every model with "the game is already the visual" or "the simulator already shows it". About 22 distinct videos were left, half of them tool walkthroughs, and none for regression, decision trees, boosting, k-means or a full neural network. The owner noticed while reviewing the video list.
+
+**Detector question.** For each central concept: where is it named and stated whole (its formula, schema or signature; what it solves; when not to use it), not only shown or used? If an explanation was left out, is the reason that an exercise or a story already shows it?
+
+**Warning sign.** "I already removed the characters", said about the prose only · a math lesson with no formula · a "no video, and why" list whose most repeated reason is that another piece already shows the idea.
+
+**What to do.** Write each central concept in four pieces: its real name, its formal definition (a formula with every symbol explained, a schema, a signature), a minimal example with neutral labels (Customer A, Customer B), and its trap. Leave an explanation out only if it answers a question the material raises later, and then move it there; never drop it for a central concept because an exercise already shows it. Before closing a plan, count the central concepts with no explanation and show the list to the owner. Put a missing name or definition in the reviewer's checklist (see lesson 91), and check that every formula renders. An intuition first is lesson 64; the name and the definition still come after it.
+
+### 99. What the screen shows, the voice does not read aloud: it says what it means
+
+`origin: field · claude-opus-5-5 · 2026-12` · `groups: interface-and-design`
+
+**The idea.** When a rule asks that every number show where it comes from, the easy way out in a narrated piece is to have the voice read every operation aloud ("seventeen times two plus twenty-seven times eight…"). Spoken arithmetic eats the time and attention the meaning needs. The calculation goes on screen, complete and quick; the voice says what is being computed, the result and what it means, and the time saved goes to interpretation and more examples. The same holds for a speaker reading every figure of a slide.
+
+**Example.** A set of short videos on classification metrics was rewritten under the rule "every number shows its origin", already balanced with "one complete calculation, slowly; only results for the rest". The voice still dictated one full calculation per video. Watching them muted with subtitles, the owner said the videos spent more time on calculations than on meaning: one quick pass was enough, and they wanted more interpretation and more examples. The rule said "slowly" but not whether on screen or aloud. It was the second swing: two days earlier the complaint had been the opposite, numbers stated with no origin.
+
+**Detector question.** In this script, does the voice read any operation number by number, or only say what is computed and its result? Does it spend more seconds on arithmetic than on what the result means and on examples?
+
+**Warning sign.** A narration line with two operators in a row ("times… plus… times…") · a rule that says how a calculation is done without saying which channel carries it: heard or seen.
+
+**What to do.** Split the channels: arithmetic is written on screen; the voice carries the idea, the result and its interpretation. This does not undo lesson VIDEO-1: the voice names what the frame shows, it does not read out what the frame already carries. When correcting a rule that overshot in one direction, write its limit in the other direction too, naming the channel, and have the review check for dictated arithmetic. The order in which pieces are seen is lesson 58.
 
 ### AI-1. If you restrict where the model may write, it writes wherever you let it
 

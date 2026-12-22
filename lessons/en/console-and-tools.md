@@ -18,11 +18,13 @@ What applies when you run commands, servers, tests, or captures, and when the to
 
 **A fifth example.** The morning after a build chain was stopped mid-way, every build failed with "module not found" about downloaded fonts, which looked like a network problem. Three runs were lost before the build cache folder was renamed and everything compiled again: the stop had left it half-written.
 
-**Detector question.** Am I looking at the system, or at a cache, a copy, or a tool that kept an old snapshot of it or changed it along the way? What did I cut half-way just before this started failing?
+**A sixth example.** The owner sent a screenshot: "Step 3 of 7" and the Next button disabled. On the local server that lesson had 8 steps and Next enabled, and the answer was "reload, your tab is stale". The owner had just opened it. The screenshot lacked the "review mode" banner the local server always shows: it was the published site, two days behind. The instrument at fault was the copy it was checked against.
 
-**Warning sign.** "I already fixed it and it's still the same" · "this time I really did type it right." · "I just deployed it, I can check now."
+**Detector question.** Am I looking at the system, or at a cache, a copy, or a tool that kept an old snapshot of it or changed it along the way? What did I cut half-way just before this started failing? Someone's screenshot: which mark in it says which copy it is, and is mine that copy?
 
-**What to do.** Take a second snapshot a few minutes later before you declare a disaster. If an instrument has already failed you the same way, replace it instead of watching it: a repeated slip isn't bad luck, it's the wrong tool. A console that transforms `\n` or `\\` along the way is no good for passing it code: the code goes in a file, written with a tool that doesn't touch it, and runs from there. And anything mechanical (a command that has already failed three times) gets blocked by a guard, not remembered. Before measuring a server, check which process holds its port. Before reading the history of a copy, check whether it is shallow (`git rev-parse --is-shallow-repository`), and if it is, ask the remote. After a deploy, wait until the site serves a marker only this version has (a class, a text, a `?v=` query), in a loop with an attempt limit, before measuring. After cutting a build, move its cache aside before the next run (it can be rebuilt); faced with a strange build error, compare the cache's time with the last time something was cut.
+**Warning sign.** "I already fixed it and it's still the same" · "this time I really did type it right." · "I just deployed it, I can check now." · "Your tab is stale" or "works for me", said without comparing one mark of their screenshot with my copy.
+
+**What to do.** Take a second snapshot a few minutes later before you declare a disaster. If an instrument has already failed you the same way, replace it instead of watching it: a repeated slip isn't bad luck, it's the wrong tool. A console that transforms `\n` or `\\` along the way is no good for passing it code: the code goes in a file, written with a tool that doesn't touch it, and runs from there. And anything mechanical (a command that has already failed three times) gets blocked by a guard, not remembered. Before measuring a server, check which process holds its port. Before reading the history of a copy, check whether it is shallow (`git rev-parse --is-shallow-repository`), and if it is, ask the remote. After a deploy, wait until the site serves a marker only this version has (a class, a text, a `?v=` query), in a loop with an attempt limit, before measuring. After cutting a build, move its cache aside before the next run (it can be rebuilt); faced with a strange build error, compare the cache's time with the last time something was cut. When someone sends a screenshot of a failure, find in it what tells the copies apart (the address, an environment banner, the version, a count that changed recently); if nothing does, ask for the address before diagnosing, and say which copy they see and what each copy has (see lessons 8 and 86). A tool's report that an action worked is lesson 97.
 
 ### 29. Check the command before handing it to someone else
 
@@ -187,3 +189,31 @@ What applies when you run commands, servers, tests, or captures, and when the to
 **Warning sign.** A file you "just created" is missing after an `rm` or `mv` with a similar name.
 
 **What to do.** Use names that differ by more than case, or print the output directly instead of saving it. If a file vanished after a delete, first check whether its name differed only in case. A difference between machines, case included, is lesson 55; two things under one name, the reverse mistake, is lesson 2.
+
+### 96. A run that outlasts the turn needs the machine awake and a sign that it advances
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** A task that outlasts the turn (an hour of tests, a render, a large download) depends on the machine staying awake and on its parent staying alive. If the machine suspends, the task neither fails nor reports: it just stands still, and the "finished" notification never arrives. Waiting to be told is not watching it.
+
+**Example.** An hour-long browser test suite was started in the background on a laptop in the evening, with nothing that kept the machine awake. The next morning its output file still carried the start time, 18 hours earlier, and nothing had been written since; nobody noticed until the person asked "are you done?". Whether the laptop slept or the run died with its parent (lesson 69) was never checked: either way, nothing showed the run advancing.
+
+**Detector question.** Will this run outlast my turn? What keeps the machine awake meanwhile, and how will I see it advancing (a growing file, a modification time) instead of waiting to be told?
+
+**Warning sign.** "It's still running" without having looked at when it last wrote anything · an hour-long task with no news the next day.
+
+**What to do.** Before starting it, ask for the machine to stay awake (the host's keep-awake option, or the OS setting). If the run only writes its result at the end, make it leave a progress signal too. Before saying it is still running, check the time of its last write and that its process is alive (see lessons 38 and 62); a notification that should fire on its own is lesson 25.
+
+### 97. A tool's "clicked" is not the page's state: read the choice back before the step that can't be undone
+
+`origin: field · claude-opus-5-5 · 2026-12`
+
+**The idea.** When automation picks an option in a menu, the click can fail to apply (the menu closed, the element changed) while the tool still reports success. If the next step is hard to undo, read on the page what is actually selected before taking it.
+
+**Example.** While creating a test repository, the automation chose "Private" in the visibility menu and the tool reported the click as done; the page still said "Public". It was noticed only because a screenshot was checked before pressing the create button; one more click and the repository would have been public.
+
+**Detector question.** Before this click that creates, publishes, deletes or sends something, did I read on the page itself (not in the click's report) that the option I chose is the one now selected?
+
+**Warning sign.** "Clicked on element" taken as proof that the option changed · choosing and confirming in the same batch of actions.
+
+**What to do.** Split the choice from the confirmation: choose, read back the selected value from the page (text or screenshot), and only then confirm. If it did not change, open the menu again and choose again. The same holds outside a browser: an API that answers 200 to a setting may have ignored it, so read the setting back before the step that depends on it. Asking the person before a hard-to-undo step is lesson 30; doubting the tool you look through is lesson 27.

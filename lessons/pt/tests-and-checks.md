@@ -58,7 +58,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 16. O filtro do seu verificador costuma deixar de fora exatamente o que importa
 
-`from: 0951f89e` · `by: ai`
+`from: 6b66bbff` · `by: ai`
 
 **A ideia.** Toda revisão automática filtra pelo que é “relevante”, e esse filtro pode deixá-la cega justamente onde está o problema.
 
@@ -76,7 +76,7 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 **Sinal de alerta.** “Encontrou 48 diferenças, já tenho a lista” · “o teste percorre todas elas” · “a execução filtrada passou” · “0 problemas” de uma varredura cuja seleção eu não contei. · “Revisei X de Y em profundidade”, repassado sem o Y.
 
-**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44). Antes de acreditar numa verificação limitada, imprima quantos elementos ou linhas ela pegou e um deles (a tag ou o texto), com o seletor ou a palavra copiados da página ou de uma linha de saída real (ver a lição 29). Uma pasta também é um filtro: um trabalho redigido fora da pasta que o validador lê nunca foi validado, então rode-o lá antes de entregar. E um limite também é: numa varredura, peça tudo e priorize depois por conta própria; cada agente informa quantos itens leu por inteiro do total, e a cobertura parcial é dita quando o resultado é apresentado, ou o restante é dividido entre mais agentes.
+**O que fazer.** Anote o que o filtro deixa de fora e confira à mão uma amostra dos itens excluídos. E quando descobrir que um filtro te deixou cego, procure os outros filtros parecidos que você já escreveu: uma revisão que tirava todos os espaços do código juntava duas palavras numa só e rejeitava código correto, logo depois de a mesma lição ter sido aprendida com outra normalização. Antes de ler o veredito de uma execução filtrada, conte o que o filtro selecionou (`--list`, ou a contagem de testes rodados pelo executor), e filtre por um id, e não por um nome: uma execução que não selecionou nada não tem veredito, e sem veredito significa “não sei” (ver a lição 44). Antes de acreditar numa verificação limitada, imprima quantos elementos ou linhas ela pegou e um deles (a tag ou o texto), com o seletor ou a palavra copiados da página ou de uma linha de saída real (ver a lição 29). Uma pasta também é um filtro: um trabalho redigido fora da pasta que o validador lê nunca foi validado, então rode-o lá antes de entregar. E um limite também é: numa varredura, peça tudo e priorize depois por conta própria; cada agente informa quantos itens leu por inteiro do total, e a cobertura parcial é dita quando o resultado é apresentado, ou o restante é dividido entre mais agentes. Uma busca que não achou nada em uma pasta não diz nada sobre as outras (lição 1).
 
 ### 17. Código que compila não é código que roda
 
@@ -138,17 +138,19 @@ O que vale quando você verifica algo: testes automatizados, validadores, revis�
 
 ### 34. Confie no sintoma de um achado de QA e meça a causa
 
-`from: e54fde62` · `by: ai`
+`from: 0a2fe681` · `by: ai`
 
-**A ideia.** Um relatório de QA costuma acertar no sintoma e propor uma causa que é só hipótese.
+**A ideia.** Um relatório de QA costuma acertar no sintoma e propor uma causa que é só hipótese. A primeira suposição de quem corrige também é assim.
 
 **Exemplo.** Um relatório pedia para corrigir um gráfico que somava errado, mas esse gráfico não existia na tela: os dados passavam sem nada que os desenhasse.
 
-**Pergunta detectora.** Consigo reproduzir a causa com a minha própria medição, ou aceito porque soa certo?
+**Outro exemplo.** Em um app web de três colunas, alguém disse que o painel da direita parecia apertado e pediu para usar as laterais. Caixas e espaçamentos internos do painel foram removidos: o texto do painel passou de 190 para 231 px de largura, e a resposta foi “continua igual”. A janela tinha 1707 px de largura; a página parava em 1280 px e deixava cerca de 210 px vazios de cada lado, e a coluna do meio era mais larga que o conteúdo. Com uma página mais larga em telas grandes e a coluna do meio dimensionada ao conteúdo, o texto chegou a 511 px sem encolher nenhum conteúdo.
 
-**Sinal de alerta.** “O relatório já diz qual é a causa.”
+**Pergunta detectora.** Consigo reproduzir a causa com a minha própria medição, ou aceito porque soa certo? Medi como a pessoa a vê, na tela dela e na página inteira, ou só dentro da peça que estou prestes a mudar?
 
-**O que fazer.** Meça antes e depois da correção. Uma correção que melhora só em parte o sintoma ainda não está fechada. A queixa de uma pessoa que já vem com a causa (“por que eu vejo X? mudou”) é a mesma: leia o registro antes de agir sobre a causa (ver a lição 38).
+**Sinal de alerta.** “O relatório já diz qual é a causa.” · “Vou tirar um pouco do espaçamento” · “Continua igual” depois de uma correção.
+
+**O que fazer.** Meça antes e depois da correção. Uma correção que melhora só em parte o sintoma ainda não está fechada. A queixa de uma pessoa que já vem com a causa (“por que eu vejo X? mudou”) é a mesma: leia o registro antes de agir sobre a causa (ver a lição 38). Quando alguém diz que algo parece apertado ou pede mais espaço, meça a janela da pessoa, as margens da página e cada coluna antes de mexer em qualquer coisa, tire o espaço do que sobra, e dê os números de antes e depois (ver a lição 87).
 
 ### 55. Verde na sua máquina é o veredito de uma máquina só
 

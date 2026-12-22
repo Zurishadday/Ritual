@@ -17,6 +17,8 @@
 - **64.** [Anchor a concept in something the reader has already experienced, not in how it is computed](writing-and-docs.md#64-anchor-a-concept-in-something-the-reader-has-already-experienced-not-in-how-it-is-computed)
 - **81.** [Each piece is read alone: review in the unit the user lives in](writing-and-docs.md#81-each-piece-is-read-alone-review-in-the-unit-the-user-lives-in)
 - **86.** [When showing progress, separate what can be used from what is only written](writing-and-docs.md#86-when-showing-progress-separate-what-can-be-used-from-what-is-only-written)
+- **98.** [Showing a concept is not explaining it: each central one gets its real name, its definition and when to use it](writing-and-docs.md#98-showing-a-concept-is-not-explaining-it-each-central-one-gets-its-real-name-its-definition-and-when-to-use-it)
+- **99.** [What the screen shows, the voice does not read aloud: it says what it means](writing-and-docs.md#99-what-the-screen-shows-the-voice-does-not-read-aloud-it-says-what-it-means)
 - **AI-1.** [If you restrict where the model may write, it writes wherever you let it](writing-and-docs.md#ai-1-if-you-restrict-where-the-model-may-write-it-writes-wherever-you-let-it)
 - **AI-2.** [A rule written as a checklist gets executed as a checklist, even after the other person answered](writing-and-docs.md#ai-2-a-rule-written-as-a-checklist-gets-executed-as-a-checklist-even-after-the-other-person-answered)
 - **AI-4.** [A model's instructions don't carry their own changelog](writing-and-docs.md#ai-4-a-models-instructions-dont-carry-their-own-changelog)
@@ -121,6 +123,8 @@
 - **82.** [A tool that empties its folder on start takes what others saved there](console-and-tools.md#82-a-tool-that-empties-its-folder-on-start-takes-what-others-saved-there)
 - **83.** [A program started from code with its input left open can wait for input that never comes](console-and-tools.md#83-a-program-started-from-code-with-its-input-left-open-can-wait-for-input-that-never-comes)
 - **88.** [On Windows and macOS, "AR.txt" and "ar.txt" are the same file](console-and-tools.md#88-on-windows-and-macos-artxt-and-artxt-are-the-same-file)
+- **96.** [A run that outlasts the turn needs the machine awake and a sign that it advances](console-and-tools.md#96-a-run-that-outlasts-the-turn-needs-the-machine-awake-and-a-sign-that-it-advances)
+- **97.** [A tool's "clicked" is not the page's state: read the choice back before the step that can't be undone](console-and-tools.md#97-a-tools-clicked-is-not-the-pages-state-read-the-choice-back-before-the-step-that-cant-be-undone)
 
 ## Git and process
 
@@ -134,3 +138,4 @@
 - **70.** [An open-ended brief drifts to what is easiest to criticize: the goal and the scope belong in the brief](git-and-process.md#70-an-open-ended-brief-drifts-to-what-is-easiest-to-criticize-the-goal-and-the-scope-belong-in-the-brief)
 - **76.** [An approval covers the piece it was given for](git-and-process.md#76-an-approval-covers-the-piece-it-was-given-for)
 - **92.** [What the owner approves in the conversation is written down as a task the same day](git-and-process.md#92-what-the-owner-approves-in-the-conversation-is-written-down-as-a-task-the-same-day)
+- **100.** [Deploying ships only what the build folder has: files outside git need their own upload and check](git-and-process.md#100-deploying-ships-only-what-the-build-folder-has-files-outside-git-need-their-own-upload-and-check)

@@ -130,17 +130,19 @@ Ce qui s'applique quand un programme écrit, génère, transforme ou déplace de
 
 ### 48. Si un fichier vient d'un générateur, la correction va dans le générateur
 
-`from: 17fcef8c` · `by: ai`
+`from: 3a8eb6fe` · `by: ai`
 
 **L'idée.** Quand un fichier est assemblé par un script ou à partir d'autres pièces, le fichier est une sortie, pas l'original. Tout ce qui est corrigé directement dedans est perdu à la prochaine génération, sans aucun avertissement.
 
 **Exemple.** Une note était assemblée à partir des sections remises par chacun. Trois lignes avaient été corrigées directement dans la note, et quand elle a été reconstruite à partir des contributions, les trois anciennes lignes sont revenues. Dans une autre pièce, un relecteur avait corrigé à la main le texte alternatif d'une page issue d'un modèle ; son auteur a régénéré la page, et la correction a disparu.
 
-**Question détectrice.** Ce fichier est-il écrit par autre chose (un script, un modèle, un assemblage de pièces) ? Si je le régénère, ma modification sera-t-elle toujours là ?
+**Autre exemple.** Des agents qui appliquaient une revue visuelle ont corrigé à la main neuf images dessinées par des scripts. Trois jours plus tard, d'autres agents ont relancé ces scripts pour appliquer de nouvelles suggestions, et les neuf images sont revenues à leur état d'avant la correction ; les agents ont annoncé « le script avait déjà la correction », ce qui était faux.
 
-**Signal d'alarme.** « Je l'ai corrigé directement dans le fichier » · « je viens de le régénérer ».
+**Question détectrice.** Ce fichier est-il écrit par autre chose (un script, un modèle, un assemblage de pièces) ? Si je le régénère, ma modification sera-t-elle toujours là ? Quand je confie cela à un agent, la consigne dit-elle que la correction va dans le générateur ? Quand le travail revient, un fichier régénéré est-il revenu à une version antérieure enregistrée dans git ?
 
-**Que faire.** Avant de corriger un fichier, découvrez d'où il vient. Corrigez la source (le modèle, le script, la contribution) et régénérez ; si vous devez corriger la sortie, corrigez aussi la source dans la même étape. Celui qui relit une sortie générée dit ce qui a changé pour que ce soit reporté dans la source. Et avant de reconstruire un fichier à partir de ses sources, comparez-le avec ce qui va en sortir : tout ce qui diffère est une correction qui serait perdue.
+**Signal d'alarme.** « Je l'ai corrigé directement dans le fichier » · « je viens de le régénérer ». · « Le générateur avait déjà la correction » · une régénération qui modifie des fichiers absents de la liste.
+
+**Que faire.** Avant de corriger un fichier, découvrez d'où il vient. Corrigez la source (le modèle, le script, la contribution) et régénérez ; si vous devez corriger la sortie, corrigez aussi la source dans la même étape. Celui qui relit une sortie générée dit ce qui a changé pour que ce soit reporté dans la source. Et avant de reconstruire un fichier à partir de ses sources, comparez-le avec ce qui va en sortir : tout ce qui diffère est une correction qui serait perdue. Une consigne qui confie à un agent la correction d'un fichier généré demande de corriger le générateur, de le relancer, et de montrer que la sortie ne change que par ce que le générateur inscrit (une date). Quand le travail revient, comparez chaque fichier régénéré avec le dernier commit : celui qui correspond à sa version d'avant la correction est une correction perdue (voir les leçons 22 et 70).
 
 ### 56. Une mise à jour incrémentale n'est pas une reconstruction : lisez ce qu'elle supprime
 

@@ -276,7 +276,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 ### VIDEO-1. Em um vídeo, cada ação cai quando a narração a nomeia
 
-`from: 0fa6dd51` · `by: ai`
+`from: 724d163f` · `by: ai`
 
 **A ideia.** Quando a tela faz algo antes ou depois de a voz dizer, o espectador olha para o que não está ouvindo e ouve o que não está vendo. Um clique que acontece antes da palavra que o nomeia ensina o clique sem o nome.
 
@@ -290,7 +290,7 @@ O que vale quando uma pessoa vai ver ou usar o que você construiu: telas, compo
 
 **Sinal de alerta.** “Diz isso mais ou menos aí” · “é uma fração da cena, encaixa” · “a imagem deixa claro”.
 
-**O que fazer.** Se a voz não dá a marcação de tempo de cada palavra, posicione cada ação pelo lugar que a palavra dela ocupa na frase (os caracteres antes dela), e confira no vídeo completo, na velocidade real, e não em quadros parados. Se o motor de voz dá marcações de tempo por palavra, posicione as ações nelas. Trocar a voz ou reescrever uma frase desloca todas as palavras: confira a cena de novo. Feche cada ideia nova com uma pausa parada curta, de cerca de um segundo, e julgue também na velocidade real. O que a voz diz é conferido contra o quadro em que ela toca (renderize exatamente esse quadro); quando cada ação cai é conferido na velocidade real. Onde a voz e o quadro não batem, mude um dos dois. A narração diz onde cada movimento novo é feito, e nomeia cada símbolo na primeira vez em que aparece.
+**O que fazer.** Se a voz não dá a marcação de tempo de cada palavra, posicione cada ação pelo lugar que a palavra dela ocupa na frase (os caracteres antes dela), e confira no vídeo completo, na velocidade real, e não em quadros parados. Se o motor de voz dá marcações de tempo por palavra, posicione as ações nelas. Trocar a voz ou reescrever uma frase desloca todas as palavras: confira a cena de novo. Feche cada ideia nova com uma pausa parada curta, de cerca de um segundo, e julgue também na velocidade real. O que a voz diz é conferido contra o quadro em que ela toca (renderize exatamente esse quadro); quando cada ação cai é conferido na velocidade real. Onde a voz e o quadro não batem, mude um dos dois. A narração diz onde cada movimento novo é feito, e nomeia cada símbolo na primeira vez em que aparece. Nomear o que o quadro mostra não é ler em voz alta os números que ele já traz (lição 99).
 
 ### VIDEO-2. Em um vídeo, o que muda sem aparecer é marcado
 

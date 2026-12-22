@@ -19,6 +19,8 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **64.** [Ancore um conceito em algo que o leitor já viveu, e não em como ele é calculado](writing-and-docs.md#64-ancore-um-conceito-em-algo-que-o-leitor-já-viveu-e-não-em-como-ele-é-calculado)
 - **81.** [Cada peça é lida sozinha: revise na unidade em que o usuário vive](writing-and-docs.md#81-cada-peça-é-lida-sozinha-revise-na-unidade-em-que-o-usuário-vive)
 - **86.** [Ao mostrar o progresso, separe o que se pode usar do que só está escrito](writing-and-docs.md#86-ao-mostrar-o-progresso-separe-o-que-se-pode-usar-do-que-só-está-escrito)
+- **98.** [Mostrar um conceito não é explicá-lo: cada conceito central ganha seu nome real, sua definição e quando usar](writing-and-docs.md#98-mostrar-um-conceito-não-é-explicá-lo-cada-conceito-central-ganha-seu-nome-real-sua-definição-e-quando-usar)
+- **99.** [O que a tela mostra, a voz não lê em voz alta: ela diz o que aquilo significa](writing-and-docs.md#99-o-que-a-tela-mostra-a-voz-não-lê-em-voz-alta-ela-diz-o-que-aquilo-significa)
 - **AI-1.** [Se você restringe onde o modelo pode escrever, ele escreve onde você deixar](writing-and-docs.md#ai-1-se-você-restringe-onde-o-modelo-pode-escrever-ele-escreve-onde-você-deixar)
 - **AI-2.** [Uma regra escrita como lista de verificação é executada como lista de verificação, mesmo depois de a outra pessoa ter respondido](writing-and-docs.md#ai-2-uma-regra-escrita-como-lista-de-verificação-é-executada-como-lista-de-verificação-mesmo-depois-de-a-outra-pessoa-ter-respondido)
 - **AI-4.** [As instruções de um modelo não trazem o próprio changelog](writing-and-docs.md#ai-4-as-instruções-de-um-modelo-não-trazem-o-próprio-changelog)
@@ -123,6 +125,8 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **82.** [Uma ferramenta que esvazia a pasta ao iniciar leva o que outros salvaram ali](console-and-tools.md#82-uma-ferramenta-que-esvazia-a-pasta-ao-iniciar-leva-o-que-outros-salvaram-ali)
 - **83.** [Um programa iniciado pelo código com a entrada aberta pode ficar esperando uma entrada que nunca chega](console-and-tools.md#83-um-programa-iniciado-pelo-código-com-a-entrada-aberta-pode-ficar-esperando-uma-entrada-que-nunca-chega)
 - **88.** [No Windows e no macOS, “AR.txt” e “ar.txt” são o mesmo arquivo](console-and-tools.md#88-no-windows-e-no-macos-artxt-e-artxt-são-o-mesmo-arquivo)
+- **96.** [Uma execução que passa do turno precisa de máquina acordada e de um sinal de que avança](console-and-tools.md#96-uma-execução-que-passa-do-turno-precisa-de-máquina-acordada-e-de-um-sinal-de-que-avança)
+- **97.** [O “clicado” de uma ferramenta não é o estado da página: leia a escolha de volta antes do passo que não se desfaz](console-and-tools.md#97-o-clicado-de-uma-ferramenta-não-é-o-estado-da-página-leia-a-escolha-de-volta-antes-do-passo-que-não-se-desfaz)
 
 ## Git e processo
 
@@ -136,3 +140,4 @@ Traduzidas do inglês. As marcadas com `by: ai` foram traduzidas por uma IA e ag
 - **70.** [Um pedido aberto deriva para o que é mais fácil de criticar: o objetivo e o escopo devem estar no pedido](git-and-process.md#70-um-pedido-aberto-deriva-para-o-que-é-mais-fácil-de-criticar-o-objetivo-e-o-escopo-devem-estar-no-pedido)
 - **76.** [Uma aprovação vale para a peça para a qual foi dada](git-and-process.md#76-uma-aprovação-vale-para-a-peça-para-a-qual-foi-dada)
 - **92.** [O que o dono aprova na conversa vira tarefa escrita no mesmo dia](git-and-process.md#92-o-que-o-dono-aprova-na-conversa-vira-tarefa-escrita-no-mesmo-dia)
+- **100.** [O deploy envia só o que a pasta de build tem: arquivos fora do git precisam de envio e verificação próprios](git-and-process.md#100-o-deploy-envia-só-o-que-a-pasta-de-build-tem-arquivos-fora-do-git-precisam-de-envio-e-verificação-próprios)

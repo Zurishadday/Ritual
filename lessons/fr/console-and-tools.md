@@ -4,7 +4,7 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 ### 27. Douter de l'instrument avant de douter du système
 
-`from: 9369276d` · `by: ai`
+`from: 2de081bf` · `by: ai`
 
 **L'idée.** Si un chiffre n'a pas changé alors qu'il aurait dû, ou a changé juste au moment où vous le regardiez, soupçonnez dans cet ordre : le cache, un autre processus qui écrit dans la même table, l'outil à travers lequel vous regardez, et seulement en dernier lieu le système lui-même.
 
@@ -18,11 +18,13 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 
 **Un cinquième exemple.** Le lendemain du jour où une chaîne de compilation avait été arrêtée en plein milieu, chaque build échouait avec « module not found » à propos de polices téléchargées, ce qui ressemblait à un problème de réseau. Trois exécutions ont été perdues avant que le dossier du cache de compilation soit renommé et que tout compile à nouveau : l'arrêt l'avait laissé à moitié écrit.
 
-**Question détectrice.** Est-ce que je regarde le système, ou un cache, une copie, ou un outil qui a gardé un ancien instantané de celui-ci ou l'a modifié en cours de route ? Qu'ai-je interrompu à mi-parcours juste avant que ça commence à échouer ?
+**Un sixième exemple.** La personne a envoyé une capture : « Étape 3 sur 7 » et le bouton « Suivant » désactivé. Sur le serveur local, cette leçon avait 8 étapes et « Suivant » était actif ; la réponse a été « rechargez, votre onglet est périmé ». La personne venait de l'ouvrir. La capture ne contenait pas la bannière « mode relecture » que le serveur local affiche toujours : c'était le site publié, en retard de deux jours. L'instrument en cause était la copie à laquelle on comparait.
 
-**Signal d'alarme.** « Je l'ai déjà corrigé et c'est toujours pareil » · « cette fois, je l'ai vraiment bien tapé » · « je viens de déployer, je peux vérifier maintenant ».
+**Question détectrice.** Est-ce que je regarde le système, ou un cache, une copie, ou un outil qui a gardé un ancien instantané de celui-ci ou l'a modifié en cours de route ? Qu'ai-je interrompu à mi-parcours juste avant que ça commence à échouer ? Devant la capture de quelqu'un : quelle marque y indique de quelle copie il s'agit, et est-ce bien la copie que je vérifie qui est celle de la capture ?
 
-**Que faire.** Prenez un second instantané quelques minutes plus tard avant de déclarer un désastre. Si un instrument vous a déjà trompé de la même façon, remplacez-le au lieu de continuer à le surveiller : un raté qui se répète n'est pas de la malchance, c'est le mauvais outil. Une console qui transforme `\n` ou `\\` en cours de route ne convient pas pour lui passer du code : le code va dans un fichier, écrit avec un outil qui n'y touche pas, et s'exécute depuis là. Et tout ce qui est mécanique (une commande qui a déjà échoué trois fois) se bloque par un garde-fou, il ne se retient pas de mémoire. Avant de mesurer un serveur, vérifiez quel processus occupe son port. Avant de lire l'historique d'une copie, vérifiez si elle est superficielle (`git rev-parse --is-shallow-repository`), et si c'est le cas, interrogez le dépôt distant. Après un déploiement, attendez que le site renvoie un marqueur que cette seule version possède (une classe, un texte, un paramètre `?v=`), dans une boucle avec un nombre maximal de tentatives, avant de mesurer. Après avoir interrompu un build, mettez son cache de côté avant le lancement suivant (il peut être reconstruit) ; face à une erreur de build étrange, comparez l'heure du cache à la dernière fois où quelque chose a été interrompu.
+**Signal d'alarme.** « Je l'ai déjà corrigé et c'est toujours pareil » · « cette fois, je l'ai vraiment bien tapé » · « je viens de déployer, je peux vérifier maintenant » · « Votre onglet est périmé » ou « chez moi ça marche », dit sans comparer une marque de leur capture avec ma copie.
+
+**Que faire.** Prenez un second instantané quelques minutes plus tard avant de déclarer un désastre. Si un instrument vous a déjà trompé de la même façon, remplacez-le au lieu de continuer à le surveiller : un raté qui se répète n'est pas de la malchance, c'est le mauvais outil. Une console qui transforme `\n` ou `\\` en cours de route ne convient pas pour lui passer du code : le code va dans un fichier, écrit avec un outil qui n'y touche pas, et s'exécute depuis là. Et tout ce qui est mécanique (une commande qui a déjà échoué trois fois) se bloque par un garde-fou, il ne se retient pas de mémoire. Avant de mesurer un serveur, vérifiez quel processus occupe son port. Avant de lire l'historique d'une copie, vérifiez si elle est superficielle (`git rev-parse --is-shallow-repository`), et si c'est le cas, interrogez le dépôt distant. Après un déploiement, attendez que le site renvoie un marqueur que cette seule version possède (une classe, un texte, un paramètre `?v=`), dans une boucle avec un nombre maximal de tentatives, avant de mesurer. Après avoir interrompu un build, mettez son cache de côté avant le lancement suivant (il peut être reconstruit) ; face à une erreur de build étrange, comparez l'heure du cache à la dernière fois où quelque chose a été interrompu. Quand quelqu'un envoie une capture d'une panne, trouvez-y ce qui distingue les copies (l'adresse, une bannière d'environnement, la version, un compteur qui a récemment changé) ; si rien ne le fait, demandez l'adresse avant de diagnostiquer, et dites quelle copie la personne voit et ce que contient chacune (voir les leçons 8 et 86). Le rapport d'un outil selon lequel une action a réussi relève de la leçon 97.
 
 ### 29. Vérifier la commande avant de la transmettre à quelqu'un d'autre
 
@@ -187,3 +189,31 @@ Ce qui s'applique quand vous lancez des commandes, des serveurs, des tests ou de
 **Signal d'alarme.** Un fichier que vous venez de créer a disparu après un `rm` ou un `mv` avec un nom proche.
 
 **Que faire.** Utilisez des noms qui diffèrent par plus que la casse, ou affichez la sortie directement au lieu de l'enregistrer. Si un fichier a disparu après une suppression, vérifiez d'abord si son nom ne différait que par la casse. Une différence entre machines, casse comprise, relève de la leçon 55 ; deux choses sous un même nom, l'erreur inverse, de la leçon 2.
+
+### 96. Une exécution qui dépasse le tour a besoin d'une machine éveillée et d'un signe qu'elle avance
+
+`from: 1b96031b` · `by: ai`
+
+**L'idée.** Une tâche qui dépasse le tour (une heure de tests, un rendu, un gros téléchargement) dépend de deux choses : que la machine reste éveillée et que son processus parent reste en vie. Si la machine se met en veille, la tâche n'échoue pas et ne signale rien : elle reste figée, et la notification de fin n'arrive jamais. Attendre qu'on vous prévienne n'est pas la surveiller.
+
+**Exemple.** Une suite de tests de navigateur d'une heure avait été lancée en arrière-plan sur un ordinateur portable, le soir, sans rien pour garder la machine éveillée. Le lendemain matin, son fichier de sortie portait encore l'heure de démarrage, 18 heures plus tôt, et rien n'avait été écrit depuis ; personne ne s'en est aperçu avant que la personne demande « c'est fini ? ». Il n'a jamais été vérifié si l'ordinateur s'était endormi ou si la tâche était morte avec son parent (leçon 69) : dans les deux cas, rien ne montrait qu'elle avançait.
+
+**Question détectrice.** Cette exécution va-t-elle dépasser mon tour ? Qu'est-ce qui garde la machine éveillée entre-temps, et comment verrai-je qu'elle avance (un fichier qui grossit, une date de modification) au lieu d'attendre qu'on me le dise ?
+
+**Signal d'alarme.** « Ça tourne encore » sans avoir regardé quand elle a écrit pour la dernière fois · une tâche d'une heure sans nouvelle le lendemain.
+
+**Que faire.** Avant de la lancer, demandez que la machine reste éveillée (l'option de maintien éveillé de l'hôte, ou le réglage du système). Si l'exécution n'écrit son résultat qu'à la fin, faites-la aussi laisser un signe de progression. Avant de dire qu'elle tourne encore, vérifiez l'heure de sa dernière écriture et que son processus est vivant (voir les leçons 38 et 62) ; une notification qui doit partir toute seule est la leçon 25.
+
+### 97. Le « cliqué » d'un outil n'est pas l'état de la page : relisez le choix avant l'étape qui ne peut pas se défaire
+
+`from: 1e2408ac` · `by: ai`
+
+**L'idée.** Quand une automatisation choisit une option dans un menu, le clic peut ne pas s'appliquer (le menu s'est fermé, l'élément a changé) tandis que l'outil signale quand même un succès. Si l'étape suivante est difficile à défaire, lisez sur la page ce qui est réellement sélectionné avant de la faire.
+
+**Exemple.** En créant un dépôt de test, l'automatisation a choisi « Privé » dans le menu de visibilité, et l'outil a signalé le clic comme fait ; la page indiquait toujours « Public ». On ne l'a remarqué qu'en vérifiant une capture avant d'appuyer sur le bouton de création : un clic de plus, et le dépôt aurait été public.
+
+**Question détectrice.** Avant ce clic qui crée, publie, supprime ou envoie quelque chose, ai-je lu sur la page elle-même (et non dans le rapport du clic) que l'option choisie est bien celle qui est sélectionnée maintenant ?
+
+**Signal d'alarme.** « Clic effectué sur l'élément » pris pour la preuve que l'option a changé · choisir et confirmer dans le même lot d'actions.
+
+**Que faire.** Séparez le choix de la confirmation : choisissez, relisez la valeur sélectionnée sur la page (texte ou capture), et seulement ensuite confirmez. Si elle n'a pas changé, rouvrez le menu et choisissez à nouveau. Hors d'un navigateur, c'est pareil : une API qui répond 200 à un réglage a pu l'ignorer ; relisez donc le réglage avant l'étape qui en dépend. Demander à la personne avant une étape difficile à défaire est la leçon 30 ; se méfier de l'outil à travers lequel on regarde est la leçon 27.

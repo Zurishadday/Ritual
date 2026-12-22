@@ -4,7 +4,7 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 ### 1. « Je n'ai pas pu le lire » n'est pas « il n'y a rien »
 
-`from: fcaf6923` · `by: ai`
+`from: 854879ca` · `by: ai`
 
 **L'idée.** Chaque donnée a trois états : je l'ai, il n'y avait vraiment rien, et je ne sais pas. Les deux derniers se dessinent de la même façon sur un graphique, comme un zéro, alors qu'ils signifient le contraire.
 
@@ -16,11 +16,13 @@ Ce qui s'applique quand vous calculez, mesurez ou affichez un nombre : tableaux 
 
 **Un quatrième exemple.** Une boucle comptait les fichiers modifiés par chaque branche avec `git diff --name-only <base> $branch`. Une branche portait le même nom qu'un dossier ; git s'est arrêté sur « ambiguous argument: both revision and filename », personne n'a lu l'erreur, et le compte affichait « 0 fichier » pour une branche avec des travaux récents. Écrit `refs/heads/$branch --`, il donnait 17.
 
+**Un cinquième exemple.** Une relecture citait un avis « bientôt disponible ». Seuls les textes des leçons avaient été cherchés, sans aucun résultat, et on a dit à la personne que la relecture avait vu une ancienne version. Cette phrase est écrite par le composant vidéo quand un fichier manque : la relecture avait vu exactement la version en ligne.
+
 **Question détectrice.** Le chiffre que je m'apprête à afficher, ou le « tout va bien » que je m'apprête à croire, pourrait-il venir d'une requête échouée, d'une table vide, d'une autorisation refusée, ou d'un résultat que je n'ai pas lu en entier (voir la leçon 44) ? Et ce que je m'apprête à déclarer faux est-il vraiment absent de la source, ou seulement absent au moment où je le lis ?
 
-**Signal d'alarme.** « Si ça échoue, je mets zéro et je passe à autre chose. » · « Ce n'est pas dans le manuel, donc c'était inventé. » · « Ça n'existe pas », d'après une seule capture d'écran · « 0 fichier modifié » sur une branche avec des commits récents.
+**Signal d'alarme.** « Si ça échoue, je mets zéro et je passe à autre chose. » · « Ce n'est pas dans le manuel, donc c'était inventé. » · « Ça n'existe pas », d'après une seule capture d'écran · « 0 fichier modifié » sur une branche avec des commits récents. · « Ce n'est pas dans le contenu, donc ils ont vu une ancienne version. »
 
-**Que faire.** Si la lecture échoue, affichez l'erreur sur la carte elle-même, et non un vide ou un zéro. Et un compteur qui affiche « 0 problème » n'est digne de confiance que s'il a d'abord trouvé un problème que vous aviez placé exprès. Les consignes d'un juge listent chaque source qui compte et disent quoi faire d'un fait trouvé dans aucune d'elles : le marquer « non vérifié » et demander, sans jamais le noter comme faux. Un fait que la personne confirme entre tout de suite dans la référence. Marquer ce qu'on ne sait pas au moment d'écrire, c'est la leçon 38. Avant d'affirmer qu'une chose n'est pas là, regardez toute la séquence autour de ce moment (une image toutes les demi-secondes, le journal complet, la page après son chargement) ; si vous ne le pouvez pas, écrivez « je ne l'ai pas vu à la seconde 30 », pas « ça n'existe pas » (voir la leçon 27). Dans une boucle de commandes, vérifiez le code de sortie de chaque appel, pas seulement celui du dernier, et confirmez un 0 autrement avant de lui faire confiance ; un nom qui peut désigner deux choses reçoit la clé que seule la bonne possède (leçon 2 : pour git, `refs/heads/<branch>` et `--`).
+**Que faire.** Si la lecture échoue, affichez l'erreur sur la carte elle-même, et non un vide ou un zéro. Et un compteur qui affiche « 0 problème » n'est digne de confiance que s'il a d'abord trouvé un problème que vous aviez placé exprès. Les consignes d'un juge listent chaque source qui compte et disent quoi faire d'un fait trouvé dans aucune d'elles : le marquer « non vérifié » et demander, sans jamais le noter comme faux. Un fait que la personne confirme entre tout de suite dans la référence. Marquer ce qu'on ne sait pas au moment d'écrire, c'est la leçon 38. Avant d'affirmer qu'une chose n'est pas là, regardez toute la séquence autour de ce moment (une image toutes les demi-secondes, le journal complet, la page après son chargement) ; si vous ne le pouvez pas, écrivez « je ne l'ai pas vu à la seconde 30 », pas « ça n'existe pas » (voir la leçon 27). Dans une boucle de commandes, vérifiez le code de sortie de chaque appel, pas seulement celui du dernier, et confirmez un 0 autrement avant de lui faire confiance ; un nom qui peut désigner deux choses reçoit la clé que seule la bonne possède (leçon 2 : pour git, `refs/heads/<branch>` et `--`). Une phrase qu'on cite et qu'une recherche ne trouve pas se cherche dans tout ce qui construit ce qu'ils ont vu, code et composants compris, ou vue sur la page en ligne, avant de dire qu'ils ont vu une autre version (voir la leçon 16).
 
 ### 2. Deux choses qui portent le même nom ne sont pas la même chose
 

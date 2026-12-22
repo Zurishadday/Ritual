@@ -58,7 +58,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 16. Le filtre de votre contrôle exclut généralement exactement ce qui compte
 
-`from: 0951f89e` · `by: ai`
+`from: 6b66bbff` · `by: ai`
 
 **L'idée.** Chaque revue automatique filtre ce qui est « pertinent », et ce filtre peut la rendre aveugle précisément là où se trouve le problème.
 
@@ -76,7 +76,7 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 **Signal d'alarme.** « Il a trouvé 48 différences, j'ai déjà la liste » · « le test passe par toutes » · « l'exécution filtrée a réussi ». · « 0 problème » dans une analyse dont je n'ai pas compté la sélection. · « J'ai relu X sur Y en profondeur », transmis sans le Y.
 
-**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44). Avant de croire une vérification restreinte, affichez combien d'éléments ou de lignes elle a prises et l'un d'eux (sa balise ou son texte), avec le sélecteur ou le mot recopié de la page ou d'une vraie ligne de sortie (voir la leçon 29). Un dossier est aussi un filtre : un travail rédigé hors du dossier qu'un validateur lit n'a jamais été validé, donc lancez-le là-bas avant de le remettre. Un plafond l'est aussi : pour un balayage, demandez tout et hiérarchisez ensuite vous-même ; chaque agent indique combien d'éléments il a lus en entier sur le total, et une couverture partielle se dit au moment de présenter le résultat, ou le reste est réparti sur davantage d'agents.
+**Que faire.** Notez ce que le filtre laisse de côté et vérifiez à la main un échantillon des éléments exclus. Et quand vous découvrez qu'un filtre vous a rendu aveugle, cherchez les autres filtres semblables que vous avez déjà écrits : une revue qui retirait tous les espaces du code collait deux mots en un seul et rejetait du code correct, peu après que la même leçon avait été tirée d'une normalisation différente. Avant de lire le verdict d'une exécution filtrée, comptez ce que le filtre a sélectionné (`--list`, ou le décompte de tests exécutés de l'outil), et filtrez par identifiant plutôt que par nom : une exécution qui n'a rien sélectionné n'a pas de verdict, et pas de verdict veut dire « je ne sais pas » (voir la leçon 44). Avant de croire une vérification restreinte, affichez combien d'éléments ou de lignes elle a prises et l'un d'eux (sa balise ou son texte), avec le sélecteur ou le mot recopié de la page ou d'une vraie ligne de sortie (voir la leçon 29). Un dossier est aussi un filtre : un travail rédigé hors du dossier qu'un validateur lit n'a jamais été validé, donc lancez-le là-bas avant de le remettre. Un plafond l'est aussi : pour un balayage, demandez tout et hiérarchisez ensuite vous-même ; chaque agent indique combien d'éléments il a lus en entier sur le total, et une couverture partielle se dit au moment de présenter le résultat, ou le reste est réparti sur davantage d'agents. Une recherche qui ne trouve rien dans un dossier ne dit rien des autres (leçon 1).
 
 ### 17. Du code qui compile n'est pas du code qui s'exécute
 
@@ -138,17 +138,19 @@ Ce qui s'applique quand vous vérifiez quelque chose : tests automatisés, valid
 
 ### 34. Croire le symptôme d'un constat QA et mesurer la cause
 
-`from: e54fde62` · `by: ai`
+`from: 0a2fe681` · `by: ai`
 
-**L'idée.** Un rapport QA a généralement raison sur le symptôme, mais propose une cause qui n'est qu'une hypothèse.
+**L'idée.** Un rapport QA a généralement raison sur le symptôme, mais propose une cause qui n'est qu'une hypothèse. La première supposition de celui qui corrige en est une aussi.
 
 **Exemple.** Un rapport demandait de corriger un graphique dont les totaux étaient faux, mais ce graphique n'existait pas à l'écran : les données transitaient sans rien pour les dessiner.
 
-**Question détectrice.** Puis-je reproduire la cause avec ma propre mesure, ou l'accepter parce qu'elle semble juste ?
+**Autre exemple.** Dans une application web à trois colonnes, la personne a dit que le panneau de droite paraissait à l'étroit et a demandé d'utiliser les côtés. On a retiré les encadrés et le remplissage à l'intérieur du panneau : son texte est passé de 190 à 231 px de large, et la personne a répondu « ça a l'air pareil ». Sa fenêtre faisait 1707 px de large ; la page s'arrêtait à 1280 px et laissait environ 210 px vides de chaque côté, et la colonne du milieu était plus large que son contenu. Avec une page plus large sur les grands écrans et la colonne du milieu dimensionnée sur son contenu, le texte a atteint 511 px sans réduire aucun contenu.
 
-**Signal d'alarme.** « Le rapport dit déjà quelle est la cause. »
+**Question détectrice.** Puis-je reproduire la cause avec ma propre mesure, ou l'accepter parce qu'elle semble juste ? Ai-je mesuré comme la personne le voit (son écran, la page entière), ou seulement à l'intérieur de la pièce que je vais modifier ?
 
-**Que faire.** Mesurez avant et après la correction. Une correction qui n'améliore qu'en partie le symptôme n'est pas encore close. Une plainte de personne qui arrive avec sa cause (« pourquoi est-ce que je vois X ? ça a changé ») relève de la même règle : lisez la fiche avant d'agir sur la cause (voir la leçon 38).
+**Signal d'alarme.** « Le rapport dit déjà quelle est la cause. » · « Je vais retirer un peu de remplissage » · « ça a l'air pareil » après une correction.
+
+**Que faire.** Mesurez avant et après la correction. Une correction qui n'améliore qu'en partie le symptôme n'est pas encore close. Une plainte de personne qui arrive avec sa cause (« pourquoi est-ce que je vois X ? ça a changé ») relève de la même règle : lisez la fiche avant d'agir sur la cause (voir la leçon 38). Quand quelqu'un dit qu'un élément paraît à l'étroit ou demande plus de place, mesurez sa fenêtre, les marges de la page et chaque colonne avant de toucher à quoi que ce soit, prenez la place sur ce qui reste, et donnez les chiffres avant et après (voir la leçon 87).
 
 ### 55. Le vert sur votre machine n'est que le verdict d'une seule machine
 

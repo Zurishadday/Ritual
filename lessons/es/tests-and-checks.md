@@ -58,7 +58,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 16. El filtro de tu verificador suele excluir justo lo que importa
 
-`from: 0951f89e` · `by: ai`
+`from: 6b66bbff` · `by: ai`
 
 **La idea.** Toda revisión automática filtra lo «relevante», y ese filtro puede dejarla ciega exactamente donde está el problema.
 
@@ -76,7 +76,7 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 **Señal de alarma.** «Encontró 48 diferencias, ya tengo la lista» · «la prueba recorre todas» · «la corrida filtrada pasó» · «0 problemas» de un escaneo cuya selección no conté · «revisé X de Y a fondo», dicho sin el total de Y.
 
-**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44). Antes de creerle a una revisión acotada, imprime cuántos elementos o líneas tomó y uno de ellos (su etiqueta o su texto), con el selector o la palabra copiados de la página o de una línea de salida real (ver la 29). Una carpeta también es un filtro: un trabajo redactado fuera de la carpeta que lee un validador nunca se validó, así que córrelo allí antes de entregarlo. Y un límite también lo es: para un barrido, pide todo y prioriza después tú mismo; cada agente informa cuántos elementos leyó completos del total, y la cobertura parcial se dice al presentar el resultado, o el resto se reparte entre más agentes.
+**Qué hacer.** Escribe qué deja fuera el filtro y revisa a mano una muestra de lo excluido. Y cuando aprendas que un filtro te dejó ciego, busca los otros filtros parecidos que ya escribiste: una revisión que quitaba todos los espacios del código pegó dos palabras en una, y rechazó código correcto, poco después de que se aprendiera la misma lección con otra normalización. Antes de leer el veredicto de una corrida filtrada, cuenta lo que el filtro seleccionó (`--list`, o el conteo de pruebas que corrió el ejecutor), y filtra por un identificador en lugar de por un nombre: una corrida que no seleccionó nada no tiene veredicto, y sin veredicto se dice «no sé» (ver la 44). Antes de creerle a una revisión acotada, imprime cuántos elementos o líneas tomó y uno de ellos (su etiqueta o su texto), con el selector o la palabra copiados de la página o de una línea de salida real (ver la 29). Una carpeta también es un filtro: un trabajo redactado fuera de la carpeta que lee un validador nunca se validó, así que córrelo allí antes de entregarlo. Y un límite también lo es: para un barrido, pide todo y prioriza después tú mismo; cada agente informa cuántos elementos leyó completos del total, y la cobertura parcial se dice al presentar el resultado, o el resto se reparte entre más agentes. Una búsqueda que no encontró nada en una carpeta no dice nada de las demás (ver la lección 1).
 
 ### 17. Que el código compile no es que corra
 
@@ -138,17 +138,19 @@ Lo que aplica cuando compruebas algo: pruebas automáticas, validadores, revisio
 
 ### 34. A un hallazgo de QA créele el síntoma y mide la causa
 
-`from: e54fde62` · `by: ai`
+`from: 0a2fe681` · `by: ai`
 
-**La idea.** Un reporte de calidad suele acertar en el síntoma y proponer una causa que es solo una hipótesis.
+**La idea.** Un reporte de calidad suele acertar en el síntoma y proponer una causa que es solo una hipótesis. Tampoco lo es la primera suposición de quien lo arregla.
 
 **Ejemplo.** Un reporte pidió arreglar una gráfica que sumaba mal, pero esa gráfica no existía en la pantalla: el dato viajaba sin que nada lo dibujara.
 
-**Pregunta detectora.** ¿Puedo reproducir la causa con mi propia medición, o la acepto porque suena bien?
+**Otro ejemplo.** En una aplicación web de tres columnas, alguien dijo que el panel derecho se veía apretado y pidió usar los lados. Se quitaron cajas y relleno dentro del panel: su texto pasó de 190 a 231 px de ancho, y la respuesta fue «se ve igual». Su ventana medía 1707 px; la página se detenía en 1280 px y dejaba unos 210 px vacíos a cada lado, y la columna del medio era más ancha que su contenido. Con una página más ancha en pantallas grandes y la columna del medio ajustada a su contenido, el texto llegó a 511 px sin reducir ningún contenido.
 
-**Señal de alarma.** «El reporte ya dice cuál es la causa».
+**Pregunta detectora.** ¿Puedo reproducir la causa con mi propia medición, o la acepto porque suena bien? ¿La medí como la ve la persona (su pantalla, la página entera), o solo dentro de la pieza que voy a cambiar?
 
-**Qué hacer.** Mide antes y después del arreglo. Un arreglo que mejora el síntoma a medias todavía no está cerrado. La queja de una persona que trae su causa («¿por qué veo X? cambió») es lo mismo: lee el registro antes de actuar sobre la causa (ver la lección 38).
+**Señal de alarma.** «El reporte ya dice cuál es la causa» · «voy a quitar algo de relleno» · «se ve igual» después de un arreglo.
+
+**Qué hacer.** Mide antes y después del arreglo. Un arreglo que mejora el síntoma a medias todavía no está cerrado. La queja de una persona que trae su causa («¿por qué veo X? cambió») es lo mismo: lee el registro antes de actuar sobre la causa (ver la lección 38). Cuando alguien diga que algo se ve apretado o pida más espacio, mide su ventana, los márgenes de la página y cada columna antes de tocar nada; toma el espacio de lo que sobra, y da los números de antes y después (ver la lección 87).
 
 ### 55. El verde en tu máquina es el veredicto de una sola máquina
 

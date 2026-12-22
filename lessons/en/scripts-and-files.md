@@ -130,17 +130,19 @@ What applies when a program writes, generates, transforms, or moves files and da
 
 ### 48. If a file comes from a generator, the fix goes in the generator
 
-`origin: field · ~sonnet · 2026-09`
+`origin: field · ~sonnet · 2026-09` · `groups: git-and-process`
 
 **The idea.** When a file is assembled by a script or from other pieces, the file is an output, not the original. Anything fixed directly in it gets lost the next time it's generated, with no warning.
 
 **Example.** A note was assembled from the sections each person handed in. Three rows were fixed directly in the note, and when it was rebuilt from the submissions, the three old rows came back. In another piece, a reviewer hand-fixed the alt text of a page that came from a template; its author regenerated the page, and the fix disappeared.
 
-**Detector question.** Is this file written by something else (a script, a template, a parts assembly)? If I regenerate it, is my change still there?
+**Another example.** Agents applying a visual review hand-edited nine images that are drawn by scripts. Three days later other agents reran those scripts to apply new suggestions, and the nine images went back to their state before the fix; the agents reported "the script already had the fix", which was false.
 
-**Warning sign.** "I fixed it directly in the file" · "I just regenerated it".
+**Detector question.** Is this file written by something else (a script, a template, a parts assembly)? If I regenerate it, is my change still there? When I hand this to an agent, does the brief say the fix goes in the generator? When the work comes back, did any regenerated file return to an earlier committed version?
 
-**What to do.** Before fixing a file, find out where it comes from. Fix the source (the template, the script, the submission) and regenerate; if you have to fix the output, fix the source too in the same step. Whoever reviews generated output says what changed so it gets moved into the source. And before rebuilding a file from its sources, compare it with what's going to come out: anything that differs is a fix that would be lost.
+**Warning sign.** "I fixed it directly in the file" · "I just regenerated it". · "The generator already had the fix" · Regenerating changed files that were not on the list.
+
+**What to do.** Before fixing a file, find out where it comes from. Fix the source (the template, the script, the submission) and regenerate; if you have to fix the output, fix the source too in the same step. Whoever reviews generated output says what changed so it gets moved into the source. And before rebuilding a file from its sources, compare it with what's going to come out: anything that differs is a fix that would be lost. A brief that hands an agent a fix to a generated file says to fix the generator, rerun it and show the output is unchanged apart from what the generator stamps (a date). When the work comes back, compare every regenerated file with the last commit: one that matches its version from before the fix is a lost fix (see lessons 22 and 70).
 
 ### 56. An incremental update is not a rebuild: read what it drops
 

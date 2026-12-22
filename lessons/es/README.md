@@ -19,6 +19,8 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **64.** [Ancla un concepto en algo que el lector ya vivió, no en cómo se calcula](writing-and-docs.md#64-ancla-un-concepto-en-algo-que-el-lector-ya-vivió-no-en-cómo-se-calcula)
 - **81.** [Cada pieza se lee sola: revisa en la unidad en que vive el usuario](writing-and-docs.md#81-cada-pieza-se-lee-sola-revisa-en-la-unidad-en-que-vive-el-usuario)
 - **86.** [Al mostrar avance, separa lo que se puede usar de lo que solo está escrito](writing-and-docs.md#86-al-mostrar-avance-separa-lo-que-se-puede-usar-de-lo-que-solo-está-escrito)
+- **98.** [Mostrar un concepto no es explicarlo: cada concepto central recibe su nombre real, su definición y cuándo usarlo](writing-and-docs.md#98-mostrar-un-concepto-no-es-explicarlo-cada-concepto-central-recibe-su-nombre-real-su-definición-y-cuándo-usarlo)
+- **99.** [Lo que muestra la pantalla, la voz no lo lee en voz alta: dice lo que significa](writing-and-docs.md#99-lo-que-muestra-la-pantalla-la-voz-no-lo-lee-en-voz-alta-dice-lo-que-significa)
 - **AI-1.** [Si restringes dónde puede escribir el modelo, escribe donde lo dejes](writing-and-docs.md#ai-1-si-restringes-dónde-puede-escribir-el-modelo-escribe-donde-lo-dejes)
 - **AI-2.** [Una regla escrita como lista se ejecuta como lista, aun después de que la otra persona respondió](writing-and-docs.md#ai-2-una-regla-escrita-como-lista-se-ejecuta-como-lista-aun-después-de-que-la-otra-persona-respondió)
 - **AI-4.** [Las instrucciones de un modelo no llevan su propio registro de cambios](writing-and-docs.md#ai-4-las-instrucciones-de-un-modelo-no-llevan-su-propio-registro-de-cambios)
@@ -123,6 +125,8 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **82.** [Una herramienta que vacía su carpeta al arrancar se lleva lo que otros guardaron ahí](console-and-tools.md#82-una-herramienta-que-vacía-su-carpeta-al-arrancar-se-lleva-lo-que-otros-guardaron-ahí)
 - **83.** [Un programa que arranca desde código con la entrada abierta puede esperar una entrada que nunca llega](console-and-tools.md#83-un-programa-que-arranca-desde-código-con-la-entrada-abierta-puede-esperar-una-entrada-que-nunca-llega)
 - **88.** [En Windows y macOS, «AR.txt» y «ar.txt» son el mismo archivo](console-and-tools.md#88-en-windows-y-macos-artxt-y-artxt-son-el-mismo-archivo)
+- **96.** [Un trabajo que dura más que el turno necesita que la máquina siga despierta y una señal de que avanza](console-and-tools.md#96-un-trabajo-que-dura-más-que-el-turno-necesita-que-la-máquina-siga-despierta-y-una-señal-de-que-avanza)
+- **97.** [Lo «clicado» de una herramienta no es el estado de la página: lee la elección de vuelta antes del paso que no se puede deshacer](console-and-tools.md#97-lo-clicado-de-una-herramienta-no-es-el-estado-de-la-página-lee-la-elección-de-vuelta-antes-del-paso-que-no-se-puede-deshacer)
 
 ## Git y proceso
 
@@ -136,3 +140,4 @@ Traducidas del inglés. Las que dicen `by: ai` las tradujo una IA y esperan la r
 - **70.** [Un encargo abierto deriva hacia lo más fácil de criticar: el objetivo y el alcance van en el encargo](git-and-process.md#70-un-encargo-abierto-deriva-hacia-lo-más-fácil-de-criticar-el-objetivo-y-el-alcance-van-en-el-encargo)
 - **76.** [Una aprobación cubre la pieza para la que se dio](git-and-process.md#76-una-aprobación-cubre-la-pieza-para-la-que-se-dio)
 - **92.** [Lo que el dueño aprueba en la conversación se anota como tarea el mismo día](git-and-process.md#92-lo-que-el-dueño-aprueba-en-la-conversación-se-anota-como-tarea-el-mismo-día)
+- **100.** [Desplegar sube solo lo que hay en la carpeta de compilación: los archivos fuera de git necesitan su propia subida y comprobación](git-and-process.md#100-desplegar-sube-solo-lo-que-hay-en-la-carpeta-de-compilación-los-archivos-fuera-de-git-necesitan-su-propia-subida-y-comprobación)

@@ -4,7 +4,7 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 11. Retirar una gráfica no retira lo que afirmaba
 
-`from: 979d410a` · `by: ai`
+`from: cafdc80a` · `by: ai`
 
 **La idea.** Si quitas algo porque el dato no era confiable, esa misma afirmación probablemente vive en otros textos, escrita con otras palabras.
 
@@ -22,7 +22,7 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 **Señal de alarma.** «Ya quité la gráfica» · «Los números son los mismos» · «Esa opción ya estaba bien pensada, solo la adapto» · «la copio tal cual, ya fue revisada».
 
-**Qué hacer.** Busca por tema, no por identificador. Los ecos no tienen nombre de variable. Cuando conviven dos numeraciones, cita con un prefijo que diga de qué lista es («v2 #46», «biblioteca #46»), y busca toda cita del rango cambiado en todos los archivos, no solo en el que renumeraste (ver la 8). Cuando cambia la base de una propuesta, escribe la nueva premisa en una línea y, debajo, cada pieza construida sobre la vieja con «encaja» o «no encaja»; recomienda solo las que encajan, y rehaz las demás desde la nueva premisa. Cuando un contenido pasa a otro medio o a un conjunto nuevo, haz una lista de lo que tenía el anterior y le falta al nuevo (audio, pasos numerados, botones, los módulos que se dejaron fuera), convierte esa lista en una búsqueda sobre todos los textos y córrela sobre lo que ya se movió (ver la lección 76).
+**Qué hacer.** Busca por tema, no por identificador. Los ecos no tienen nombre de variable. Cuando conviven dos numeraciones, cita con un prefijo que diga de qué lista es («v2 #46», «biblioteca #46»), y busca toda cita del rango cambiado en todos los archivos, no solo en el que renumeraste (ver la 8). Cuando cambia la base de una propuesta, escribe la nueva premisa en una línea y, debajo, cada pieza construida sobre la vieja con «encaja» o «no encaja»; recomienda solo las que encajan, y rehaz las demás desde la nueva premisa. Cuando un contenido pasa a otro medio o a un conjunto nuevo, haz una lista de lo que tenía el anterior y le falta al nuevo (audio, pasos numerados, botones, los módulos que se dejaron fuera), convierte esa lista en una búsqueda sobre todos los textos y córrela sobre lo que ya se movió (ver la lección 76). Quien cite después una decisión de un texto que el cambio no alcanzó, está en la lección 42.
 
 ### 37. Documenta lo que hay, no lo que quisieras que hubiera
 
@@ -78,17 +78,19 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 42. Trabaja sobre la versión vigente
 
-`from: 2618ac78` · `by: author`
+`from: 87c21750` · `by: ai`
 
-**La idea.** Una revisión hecha sobre una copia vieja trae de regreso errores que ya se habían corregido.
+**La idea.** Una revisión hecha sobre una copia vieja trae de regreso errores que ya se habían corregido. Lo mismo pasa con una decisión: un texto que aún enuncia la anterior también es una copia vieja, y quien la cite afirma algo falso con plena confianza.
 
 **Ejemplo.** Una reorganización del manual se hizo sobre una versión de semanas atrás y volvió a decir que la herramienta «se abre con doble clic», algo que ya no era cierto.
 
-**Pregunta detectora.** Lo que estoy editando, ¿es la versión más reciente o la que tenía abierta?
+**Otro ejemplo.** Al explicar por qué faltaban videos en el sitio en vivo, el agente dijo «van al proveedor de streaming, en la fase 2», leído de las instrucciones del proyecto y de un comentario de componente. El plan técnico llevaba semanas diciendo «almacenamiento de objetos, no el proveedor de streaming», y el script de subida ya existía. La explicación estaba mal y retrasó el arreglo.
 
-**Señal de alarma.** «Tengo la versión abierta desde ayer».
+**Pregunta detectora.** Lo que estoy editando, ¿es la versión más reciente o la que tenía abierta? Una decisión que cito: ¿el texto que leí es su enunciado más reciente, y el sistema coincide con él?
 
-**Qué hacer.** Aprovecha la estructura que propone la revisión y vacía en ella el contenido más reciente, no al revés.
+**Señal de alarma.** «Tengo la versión abierta desde ayer» · una decisión citada desde un solo archivo, sin fecha.
+
+**Qué hacer.** Aprovecha la estructura que propone la revisión y vacía en ella el contenido más reciente, no al revés. Antes de citar una decisión, busca cada texto que la enuncie (documentos, instrucciones, comentarios de código), revisa cuál coincide con el sistema (un script que existe, la configuración que corre), cítala con su fecha, y corrige entonces el texto viejo o anótalo para quien lo mantiene (ver las lecciones 9 y 11).
 
 ### 43. Relee de punta a punta después de muchas correcciones
 
@@ -160,7 +162,7 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 58. Una instrucción hecha de muchas piezas se ve antes de armarla
 
-`from: 2875c4ef` · `by: ai`
+`from: a9b819ef` · `by: ai`
 
 **La idea.** Cuando lo que enseñas se arma con varias piezas (una fórmula con cinco argumentos, un comando con varias opciones), dictarlas una tras otra mientras se escriben hace que quien aprende se pierda: tiene que entender cada pieza y el armado a la vez. Primero cada pieza se muestra haciendo su trabajo en los datos, con su nombre y su significado a la vista; luego se arma.
 
@@ -170,13 +172,13 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 **Señal de alarma.** «La voz nombra cada argumento según aparece».
 
-**Qué hacer.** Primero la pregunta en palabras. Luego cada pieza mostrada en los datos, un color para cada una, con su nombre y lo que significa al lado. Después el resultado calculado a mano. Solo entonces la instrucción, armada en partes con los mismos colores y una pausa entre partes, con lo nuevo al final. No es lo mismo que la lección 51: aquí cada pieza puede ya ser conocida, y lo que falla es el orden.
+**Qué hacer.** Primero la pregunta en palabras. Luego cada pieza mostrada en los datos, un color para cada una, con su nombre y lo que significa al lado. Después el resultado calculado a mano. Solo entonces la instrucción, armada en partes con los mismos colores y una pausa entre partes, con lo nuevo al final. No es lo mismo que la lección 51: aquí cada pieza puede ya ser conocida, y lo que falla es el orden. Qué canal lleva la aritmética, la pantalla o la voz, es la lección 99.
 
 ### 64. Ancla un concepto en algo que el lector ya vivió, no en cómo se calcula
 
-`from: 8ff766c9` · `by: ai`
+`from: 176d3db0` · `by: ai`
 
-**La idea.** Para introducir un concepto difícil a quien es nuevo en él (quien aprende, un gerente que lee un reporte, un usuario que lee un tooltip), ancla la intuición en algo que ya vivió, con los datos reales del caso. El procedimiento que lo calcula (una simulación, una reordenación, la fórmula) va después, o no va. El procedimiento es exacto para quien ya entiende el concepto; quien llega por primera vez lo siente como un truco y deja de confiar en el resultado.
+**La idea.** Para introducir un concepto difícil a quien es nuevo en él (quien aprende, un gerente que lee un reporte, un usuario que lee un tooltip), ancla la intuición en algo que ya vivió, con los datos reales del caso. El procedimiento que lo calcula (una simulación, una reordenación, la fórmula) va después, o no va (para quien vaya a encontrar el concepto en otra parte, su nombre y su definición llegan después, pero llegan: ver la lección 98). El procedimiento es exacto para quien ya entiende el concepto; quien llega por primera vez lo siente como un truco y deja de confiar en el resultado.
 
 **Ejemplo.** Una lección enseñaba el valor p con una prueba de permutación: barajar las etiquetas de los grupos de los mismos datos 300 veces y contar con qué frecuencia aparecía la diferencia. Además usaba una prueba de dos colas para una pregunta de una sola cola («¿vende más?»). Tres revisores la aprobaron a lo largo de varias rondas: era correcta y estaba bien construida. El responsable del curso la rechazó, porque nadie hace barajadas imaginarias. La versión que funcionó abrió con los días reales de venta (un día así de alto ya había ocurrido; uno tan alto nunca), agregó una comparación que todos han vivido (cruzarte con tu madre es normal si vive a una cuadra), derivó el corte de los mismos datos, y usó una sola cola, porque la pregunta real solo buscaba un aumento.
 
@@ -202,7 +204,7 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 86. Al mostrar avance, separa lo que se puede usar de lo que solo está escrito
 
-`from: 617f9b1c` · `by: ai`
+`from: 8969af22` · `by: ai`
 
 **La idea.** «Terminado» significa cosas distintas para quien construye y para quien lo va a usar. Si un reporte de avance mezcla lo que está escrito (planes, guiones, especificaciones) con lo que está construido (lo que abre y se puede usar), la persona cree que ya puede ver algo que todavía no existe, y se pierde cuando no lo encuentra.
 
@@ -214,7 +216,37 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 **Señal de alarma.** «Los 16 están listos» · «está aprobado» sin decir qué forma tiene · mostrar una versión vieja para ilustrar una nueva · «listo» justo después de fusionar una rama · un comando de despliegue sin nombre de entorno.
 
-**Qué hacer.** En cada reporte de avance, una fila por capa: qué está escrito, qué está construido y qué se puede usar, con el enlace a lo que se puede usar. Si para dar una idea se muestra una versión vieja, dilo antes de mostrarla. Describir un sistema tal como funciona hoy es la lección 37; una palabra con dos significados es la lección 2; el verbo que distingue una intención de una medición es la lección 19. Para un sitio publicado, «usable» es visto funcionando en la dirección real: lee el entorno que imprimió el despliegue y pide la página ahí. Cualquier cosa menos que eso es «parcial», anotada como pendiente ese mismo turno, con lo que lo bloquea (ver las lecciones 18 y 27).
+**Qué hacer.** En cada reporte de avance, una fila por capa: qué está escrito, qué está construido y qué se puede usar, con el enlace a lo que se puede usar. Si para dar una idea se muestra una versión vieja, dilo antes de mostrarla. Describir un sistema tal como funciona hoy es la lección 37; una palabra con dos significados es la lección 2; el verbo que distingue una intención de una medición es la lección 19. Para un sitio publicado, «usable» es visto funcionando en la dirección real: lee el entorno que imprimió el despliegue y pide la página ahí. Cualquier cosa menos que eso es «parcial», anotada como pendiente ese mismo turno, con lo que lo bloquea (ver las lecciones 18 y 27). Los archivos fuera de git que el despliegue debe llevar son la lección 100.
+
+### 98. Mostrar un concepto no es explicarlo: cada concepto central recibe su nombre real, su definición y cuándo usarlo
+
+`from: 8e620bcf` · `by: ai`
+
+**La idea.** Algo que muestra o usa un concepto (una historia, un ejemplo resuelto, un ejercicio, un juego, una demo) se toma por su explicación. La persona hace el cálculo, o juega con la idea, sin llegar a ver nunca su nombre, su definición formal, ni cuándo usarlo y cuándo no. Los conceptos centrales, que siempre tienen un ejercicio o una historia, son justamente los que quedan sin explicar.
+
+**Ejemplo.** Un curso para público técnico tenía quitada su capa de historias (personajes con peticiones), pero se mantuvo su regla «concepto antes que definición». Una lección de agrupamiento enseñaba a medir la diagonal entre dos clientes y nunca decía «distancia euclidiana» ni mostraba la fórmula. La revisión no lo marcó porque su lista nunca pedía fórmulas; la persona responsable lo vio en la primera captura y lo llamó relleno. Los nombres de personas que quedan en los archivos de datos y juegos del curso son la lección 11.
+
+**Otro ejemplo.** El plan de videos de un curso técnico de 88 lecciones omitió el video en casi todos los modelos con «el juego ya es lo visual» o «el simulador ya lo muestra». Quedaron unos 22 videos distintos, la mitad recorridos de herramientas, y ninguno para regresión, árboles de decisión, boosting, k-means o una red neuronal completa. Lo notó quien revisaba la lista de videos.
+
+**Pregunta detectora.** Para cada concepto central: ¿dónde se nombra y se enuncia completo (su fórmula, esquema o firma; qué resuelve; cuándo no usarlo), y no solo se muestra o se usa? Si se dejó fuera una explicación, ¿la razón es que un ejercicio o una historia ya lo muestra?
+
+**Señal de alarma.** «Ya quité los personajes», dicho solo sobre la prosa · una lección de matemáticas sin fórmula · una lista de «sin video, y por qué» cuya razón más repetida es que otra pieza ya muestra la idea.
+
+**Qué hacer.** Escribe cada concepto central en cuatro piezas: su nombre real, su definición formal (una fórmula con cada símbolo explicado, un esquema, una firma), un ejemplo mínimo con etiquetas neutras (Cliente A, Cliente B), y su trampa. Deja una explicación fuera solo si responde a una pregunta que el material plantea después, y entonces muévela ahí; nunca la quites de un concepto central solo porque un ejercicio ya lo muestra. Antes de cerrar un plan, cuenta los conceptos centrales sin explicación y enséñale la lista a la persona responsable. Pon el nombre o la definición que falte en la lista de revisión (ver la lección 91), y comprueba que cada fórmula se renderiza. Una intuición primero es la lección 64; el nombre y la definición igual llegan después de ella.
+
+### 99. Lo que muestra la pantalla, la voz no lo lee en voz alta: dice lo que significa
+
+`from: 3287d1ab` · `by: ai`
+
+**La idea.** Cuando una regla pide que cada número muestre de dónde sale, la salida fácil en una pieza narrada es que la voz lea en voz alta cada operación («diecisiete por dos más veintisiete por ocho…»). La aritmética hablada se come el tiempo y la atención que necesita el significado. El cálculo va en pantalla, completo y rápido; la voz dice qué se calcula, el resultado y qué significa, y el tiempo ahorrado va a la interpretación y a más ejemplos. Lo mismo vale para quien lee en voz alta cada cifra de una diapositiva.
+
+**Ejemplo.** Un conjunto de videos cortos sobre métricas de clasificación se reescribió bajo la regla «cada número muestra su origen», ya equilibrada con «un cálculo completo, despacio; solo resultados para el resto». La voz seguía dictando un cálculo completo por video. Al verlos en silencio con subtítulos, la persona dijo que los videos gastaban más tiempo en cálculos que en significado: bastaba una pasada rápida, y querían más interpretación y más ejemplos. La regla decía «despacio», pero no si en pantalla o en voz alta. Era el segundo bandazo: dos días antes la queja había sido la contraria, cifras sin origen.
+
+**Pregunta detectora.** En este guion, ¿la voz lee algún número de operación uno por uno, o solo dice qué se calcula y su resultado? ¿Gasta más segundos en la aritmética que en lo que significa el resultado y en los ejemplos?
+
+**Señal de alarma.** Una línea narrada con dos operadores seguidos («por… más… por…») · una regla que dice cómo se hace un cálculo sin decir por qué canal va: oído o visto.
+
+**Qué hacer.** Separa los canales: la aritmética se escribe en pantalla; la voz lleva la idea, el resultado y su interpretación. Esto no anula la lección VIDEO-1: la voz nombra lo que muestra el cuadro, no lee en voz alta lo que el cuadro ya lleva. Al corregir una regla que se pasó hacia un lado, escribe también su límite hacia el otro, nombrando el canal, y haz que la revisión busque aritmética dictada. El orden en que se ven las piezas es la lección 58.
 
 ### AI-1. Si restringes dónde puede escribir el modelo, escribe donde lo dejes
 
