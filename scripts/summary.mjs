@@ -22,6 +22,8 @@ const readJsonl = (file) => {
 };
 const short = (s, n = 110) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 const when = (d) => String(d ?? "").slice(5, 16).replace("T", " ");
+// How many lessons the library took, still with their full text, before the summary says to compact them.
+export const MERGED_WITH_TEXT = 10;
 
 /** The marks: the shared one of earlier versions (last-ritual.txt, it still counts for every session) and one per session. */
 function readMarks(local) {
@@ -164,6 +166,12 @@ export function summary(project, { now = new Date(), session = process.env.CLAUD
   // The project's own lessons on their way to the library: none should stay here by being forgotten.
   const own = ownLessons(project);
   if (own.length) lines.push("", `${statusLine(localStatus(own, project))} (shared ones checked with share.mjs status)`);
+  // markMerged keeps a merged lesson's parts as history; the hooks skip them, but whoever reads the files still pays for them.
+  const heavy = own.filter((l) => l.merged && Object.keys(l.parts).length);
+  if (heavy.length >= MERGED_WITH_TEXT) {
+    const kb = Math.round(heavy.reduce((n, l) => n + Buffer.byteLength(l.text), 0) / 1024);
+    lines.push(`  ${heavy.length} lesson(s) merged into the library still carry their full text (~${kb} KB): compact each to its heading, data line and «Merged into N.» (git keeps the history).`);
+  }
   return lines.join("\n");
 }
 
@@ -256,6 +264,19 @@ export function selftest() {
       if (!r.includes(expected)) bad.push(`the summary does not say «${expected}»`);
     if (r.includes("old")) bad.push("the summary includes an error from before the last ritual");
     if (r.includes("check y")) bad.push("the summary lists a candidate that is already done");
+    // Lessons the library took keep their text, and pile up: past MERGED_WITH_TEXT the summary says so; compacted ones don't count.
+    const lessonsDir = path.join(tmp, ".ritual", "lessons");
+    mkdirSync(lessonsDir, { recursive: true });
+    const merged = (i, body) => `### P-${i}. Lesson ${i}\n\n\`origin: field · claude-opus-5-5 · 2026-10\`\n\nMerged into 1.\n\n${body}`;
+    const full = "**The idea.** x\n\n**Example.** y\n\n**Detector question.** z?\n\n**Warning sign.** w\n\n**What to do.** v\n";
+    const write = (n, body) => writeFileSync(path.join(lessonsDir, "console-and-tools.md"), `# Console\n\n${Array.from({ length: n }, (_, i) => merged(i + 1, body)).join("\n")}`);
+    write(MERGED_WITH_TEXT, full);
+    if (!summary(tmp, { session: null }).includes(`${MERGED_WITH_TEXT} lesson(s) merged into the library still carry their full text`)) bad.push("many merged lessons with their full text are not pointed out");
+    write(MERGED_WITH_TEXT, "");
+    if (summary(tmp, { session: null }).includes("still carry their full text")) bad.push("compacted merged lessons are pointed out as if they had their text");
+    write(MERGED_WITH_TEXT - 1, full);
+    if (summary(tmp, { session: null }).includes("still carry their full text")) bad.push(`fewer than ${MERGED_WITH_TEXT} merged lessons with text are pointed out`);
+    rmSync(lessonsDir, { recursive: true, force: true });
     if (groups(tmp, { session: null }).join() !== "interface-and-design,console-and-tools") bad.push(`--groups gave ${groups(tmp, { session: null }).join()}`);
     // More open candidates than the summary lists: it says how many it left out, so none is lost by being eleventh.
     const many = Array.from({ length: 12 }, (_, i) => `| ${i + 1} | check ${i + 1} | 13 | open | 2026-10-02 |`).join("\n");
