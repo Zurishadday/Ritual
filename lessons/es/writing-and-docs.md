@@ -220,19 +220,21 @@ Lo que aplica cuando escribes para otros: documentación, manuales, textos de pa
 
 ### 98. Mostrar un concepto no es explicarlo: cada concepto central recibe su nombre real, su definición y cuándo usarlo
 
-`from: 8e620bcf` · `by: ai`
+`from: ff3a10d7` · `by: ai`
 
-**La idea.** Algo que muestra o usa un concepto (una historia, un ejemplo resuelto, un ejercicio, un juego, una demo) se toma por su explicación. La persona hace el cálculo, o juega con la idea, sin llegar a ver nunca su nombre, su definición formal, ni cuándo usarlo y cuándo no. Los conceptos centrales, que siempre tienen un ejercicio o una historia, son justamente los que quedan sin explicar.
+**La idea.** Algo que muestra o usa un concepto (una historia, un ejemplo resuelto, un ejercicio, un juego, una demo) se toma por su explicación. La persona hace el cálculo, o juega con la idea, sin llegar a ver nunca su nombre, su definición formal, ni cuándo usarlo y cuándo no. Los conceptos centrales, que siempre tienen un ejercicio o una historia, son justamente los que quedan sin explicar. El error contrario es igual de real: el nombre y la definición van donde la persona vaya a usar el concepto, no en cada pieza que lo mencione.
 
 **Ejemplo.** Un curso para público técnico tenía quitada su capa de historias (personajes con peticiones), pero se mantuvo su regla «concepto antes que definición». Una lección de agrupamiento enseñaba a medir la diagonal entre dos clientes y nunca decía «distancia euclidiana» ni mostraba la fórmula. La revisión no lo marcó porque su lista nunca pedía fórmulas; la persona responsable lo vio en la primera captura y lo llamó relleno. Los nombres de personas que quedan en los archivos de datos y juegos del curso son la lección 11.
 
 **Otro ejemplo.** El plan de videos de un curso técnico de 88 lecciones omitió el video en casi todos los modelos con «el juego ya es lo visual» o «el simulador ya lo muestra». Quedaron unos 22 videos distintos, la mitad recorridos de herramientas, y ninguno para regresión, árboles de decisión, boosting, k-means o una red neuronal completa. Lo notó quien revisaba la lista de videos.
 
+**Un ejemplo más.** En el mismo curso, una regla escrita tras la primera corrección decía, en efecto, «cada concepto con su nombre técnico y su fórmula». Luego se aplicó a los videos introductorios, que se llenaron de términos y fórmulas que la persona aún no podía usar, y la siguiente queja de la persona responsable fue la contraria.
+
 **Pregunta detectora.** Para cada concepto central: ¿dónde se nombra y se enuncia completo (su fórmula, esquema o firma; qué resuelve; cuándo no usarlo), y no solo se muestra o se usa? Si se dejó fuera una explicación, ¿la razón es que un ejercicio o una historia ya lo muestra?
 
-**Señal de alarma.** «Ya quité los personajes», dicho solo sobre la prosa · una lección de matemáticas sin fórmula · una lista de «sin video, y por qué» cuya razón más repetida es que otra pieza ya muestra la idea.
+**Señal de alarma.** «Ya quité los personajes», dicho solo sobre la prosa · una lección de matemáticas sin fórmula · una lista de «sin video, y por qué» cuya razón más repetida es que otra pieza ya muestra la idea. · Una introducción o un primer video lleno de términos y fórmulas que la persona aún no puede usar.
 
-**Qué hacer.** Escribe cada concepto central en cuatro piezas: su nombre real, su definición formal (una fórmula con cada símbolo explicado, un esquema, una firma), un ejemplo mínimo con etiquetas neutras (Cliente A, Cliente B), y su trampa. Deja una explicación fuera solo si responde a una pregunta que el material plantea después, y entonces muévela ahí; nunca la quites de un concepto central solo porque un ejercicio ya lo muestra. Antes de cerrar un plan, cuenta los conceptos centrales sin explicación y enséñale la lista a la persona responsable. Pon el nombre o la definición que falte en la lista de revisión (ver la lección 91), y comprueba que cada fórmula se renderiza. Una intuición primero es la lección 64; el nombre y la definición igual llegan después de ella.
+**Qué hacer.** Escribe cada concepto central en cuatro piezas: su nombre real, su definición formal (una fórmula con cada símbolo explicado, un esquema, una firma), un ejemplo mínimo con etiquetas neutras (Cliente A, Cliente B), y su trampa. Deja una explicación fuera solo si responde a una pregunta que el material plantea después, y entonces muévela ahí; nunca la quites de un concepto central solo porque un ejercicio ya lo muestra. Antes de cerrar un plan, cuenta los conceptos centrales sin explicación y enséñale la lista a la persona responsable. Pon el nombre o la definición que falte en la lista de revisión (ver la lección 91), y comprueba que cada fórmula se renderiza. Una intuición primero es la lección 64; el nombre y la definición igual llegan después de ella. El límite del otro lado: una pieza que solo introduce un concepto o muestra por qué importa lo nombra a lo sumo, sin definirlo, y la fórmula espera al paso donde la persona la usa (ver la lección 99).
 
 ### 99. Lo que muestra la pantalla, la voz no lo lee en voz alta: dice lo que significa
 

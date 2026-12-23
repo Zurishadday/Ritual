@@ -220,19 +220,21 @@ O que vale quando você escreve para outras pessoas: documentação, manuais, te
 
 ### 98. Mostrar um conceito não é explicá-lo: cada conceito central ganha seu nome real, sua definição e quando usar
 
-`from: 8e620bcf` · `by: ai`
+`from: ff3a10d7` · `by: ai`
 
-**A ideia.** Algo que mostra ou usa um conceito (uma história, um exemplo resolvido, um exercício, um jogo, uma demonstração) é tomado como se fosse a explicação. O aluno faz o cálculo, ou brinca com a ideia, sem nunca ver o nome dela, sua definição formal, nem quando usar e quando não usar. Os conceitos centrais, que sempre têm um exercício ou uma história, são exatamente os que ficam sem explicação.
+**A ideia.** Algo que mostra ou usa um conceito (uma história, um exemplo resolvido, um exercício, um jogo, uma demonstração) é tomado como se fosse a explicação. O aluno faz o cálculo, ou brinca com a ideia, sem nunca ver o nome dela, sua definição formal, nem quando usar e quando não usar. Os conceitos centrais, que sempre têm um exercício ou uma história, são exatamente os que ficam sem explicação. O erro contrário é igualmente real: o nome e a definição vão para onde o aluno vai usar o conceito, não para toda peça que o menciona.
 
 **Exemplo.** Um curso para público técnico teve a camada de histórias removida (personagens com pedidos), mas a regra “conceito antes da definição” continuou. Uma aula de agrupamento ensinava a medir a diagonal entre dois clientes e nunca dizia “distância euclidiana” nem mostrava a fórmula. A revisão não apontou, porque a lista dela nunca pedia fórmulas; a pessoa dona do curso viu na primeira captura e chamou aquilo de enchimento. Os nomes de pessoas que ficaram nos arquivos de dados e nos jogos do curso são a lição 11.
 
 **Outro exemplo.** O plano de vídeos de um curso técnico de 88 aulas dispensou o vídeo de quase todo modelo com “o jogo já é o visual” ou “o simulador já mostra isso”. Sobraram cerca de 22 vídeos distintos, metade deles tutoriais de ferramenta, e nenhum para regressão, árvores de decisão, boosting, k-means ou uma rede neural completa. A pessoa dona percebeu ao revisar a lista de vídeos.
 
+**Mais um exemplo.** Num mesmo curso, uma regra escrita depois da primeira correção dizia, em essência, “todo conceito com seu nome técnico e sua fórmula”. Ela foi então aplicada aos vídeos introdutórios, que se encheram de termos e fórmulas que o aluno ainda não conseguia usar, e a próxima reclamação da pessoa dona foi a oposta.
+
 **Pergunta detectora.** Para cada conceito central: onde ele é nomeado e declarado por inteiro (sua fórmula, esquema ou assinatura; o que resolve; quando não usar), e não só mostrado ou usado? Se uma explicação foi deixada de fora, o motivo é que um exercício ou uma história já a mostra?
 
-**Sinal de alerta.** “Já tirei os personagens”, dito só sobre a prosa · uma aula de matemática sem fórmula · uma lista de “sem vídeo, por quê” cujo motivo mais repetido é que outra peça já mostra a ideia.
+**Sinal de alerta.** “Já tirei os personagens”, dito só sobre a prosa · uma aula de matemática sem fórmula · uma lista de “sem vídeo, por quê” cujo motivo mais repetido é que outra peça já mostra a ideia · uma introdução ou um primeiro vídeo cheio de termos e fórmulas que o aluno ainda não consegue usar.
 
-**O que fazer.** Escreva cada conceito central em quatro partes: seu nome real, sua definição formal (uma fórmula com cada símbolo explicado, um esquema, uma assinatura), um exemplo mínimo com rótulos neutros (Cliente A, Cliente B), e sua armadilha. Deixe uma explicação de fora só se ela responder a uma pergunta que o material levanta depois, e então mova-a para lá; nunca a tire de um conceito central só porque um exercício já o mostra. Antes de fechar um plano, conte os conceitos centrais sem explicação e mostre a lista à pessoa dona. Coloque nome ou definição faltando na lista de verificação do revisor (ver a lição 91), e confira se cada fórmula renderiza. Uma intuição antes é a lição 64; o nome e a definição ainda vêm depois dela.
+**O que fazer.** Escreva cada conceito central em quatro partes: seu nome real, sua definição formal (uma fórmula com cada símbolo explicado, um esquema, uma assinatura), um exemplo mínimo com rótulos neutros (Cliente A, Cliente B), e sua armadilha. Deixe uma explicação de fora só se ela responder a uma pergunta que o material levanta depois, e então mova-a para lá; nunca a tire de um conceito central só porque um exercício já o mostra. Antes de fechar um plano, conte os conceitos centrais sem explicação e mostre a lista à pessoa dona. Coloque nome ou definição faltando na lista de verificação do revisor (ver a lição 91), e confira se cada fórmula renderiza. Uma intuição antes é a lição 64; o nome e a definição ainda vêm depois dela. O limite do outro lado: uma peça que só apresenta um conceito ou mostra por que ele importa, no máximo, nomeia o conceito, sem defini-lo, e a fórmula espera pelo passo em que o aluno a usa (ver a lição 99).
 
 ### 99. O que a tela mostra, a voz não lê em voz alta: ela diz o que aquilo significa
 
